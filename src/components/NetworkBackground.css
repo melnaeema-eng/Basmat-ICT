@@ -1,0 +1,42 @@
+/* A single shared background behind every route. Keep interactive panels opaque. */
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+#root > .basmat-network-background {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 12% 14%, #f4f8ff 0%, transparent 65%),
+              linear-gradient(135deg, #e7effb, #dce9f8 60%, #e9f2fc);
+}
+
+#root:has(> .min-h-screen[class*="bg-[#03152f]"]) > .basmat-network-background {
+  background: radial-gradient(ellipse at 84% 25%, #2454a2 0%, transparent 60%),
+              linear-gradient(140deg, #10275e, #173a83 65%, #12316d);
+}
+
+#root > .min-h-screen,
+#root > .erp-shell,
+#root > .erp-shell > main,
+#root > .min-h-screen > main,
+#root > .min-h-screen > main > section:is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-gray-50,.bg-gray-100) {
+  background: transparent;
+}
+
+/* Report content and print output keep their original styling. */
+@media print {
+  #root > .basmat-network-background {
+    display: none !important;
+  }
+  #root {
+    min-height: 0;
+    isolation: auto;
+  }
+}
