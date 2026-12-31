@@ -30,9 +30,20 @@
   background: transparent;
 }
 
+/* The homepage hero is opaque in the original layout. Keep its animation behind content. */
+#home > .basmat-network-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 /* Report content and print output keep their original styling. */
 @media print {
-  #root > .basmat-network-background {
+  #root > .basmat-network-background,
+  #home > .basmat-network-hero {
     display: none !important;
   }
   #root {

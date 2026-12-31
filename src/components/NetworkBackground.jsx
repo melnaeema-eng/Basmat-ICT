@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './NetworkBackground.css'
 
-export default function NetworkBackground() {
+export default function NetworkBackground({ hero = false }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -25,14 +25,14 @@ export default function NetworkBackground() {
           const b = points[j]
           const distance = Math.hypot(a.x - b.x, a.y - b.y)
           if (distance >= reach) continue
-          context.strokeStyle = `rgba(91, 147, 218, ${0.4 * (1 - distance / reach)})`
+          context.strokeStyle = `rgba(91, 147, 218, ${(hero ? 0.55 : 0.4) * (1 - distance / reach)})`
           context.lineWidth = 0.85
           context.beginPath()
           context.moveTo(a.x, a.y)
           context.lineTo(b.x, b.y)
           context.stroke()
         }
-        context.fillStyle = 'rgba(91, 147, 218, .58)'
+        context.fillStyle = hero ? 'rgba(91, 147, 218, .72)' : 'rgba(91, 147, 218, .58)'
         context.beginPath()
         context.arc(a.x, a.y, a.radius, 0, Math.PI * 2)
         context.fill()
@@ -46,7 +46,7 @@ export default function NetworkBackground() {
       canvas.width = Math.max(1, Math.round(width * ratio))
       canvas.height = Math.max(1, Math.round(height * ratio))
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const count = Math.max(14, Math.min(64, Math.round(width * height / 27000)))
+      const count = Math.max(14, Math.min(64, Math.round(width * height / (hero ? 17500 : 27000))))
       points = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -90,6 +90,8 @@ export default function NetworkBackground() {
       }
     }
 
+    const observer = hero && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null
+    observer?.observe(canvas)
     resize()
     syncMotion()
     window.addEventListener('resize', resize, { passive: true })
@@ -97,12 +99,13 @@ export default function NetworkBackground() {
     motion.addEventListener('change', syncMotion)
 
     return () => {
+      observer?.disconnect()
       if (frame !== null) window.cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', syncMotion)
       motion.removeEventListener('change', syncMotion)
     }
-  }, [])
+  }, [hero])
 
-  return <canvas ref={canvasRef} className="basmat-network-background" aria-hidden="true" />
+  return <canvas ref={canvasRef} className={hero ? "basmat-network-background basmat-network-hero" : "basmat-network-background"} aria-hidden="true" />
 }

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import NetworkBackground from "../NetworkBackground";
 import {
   FaArrowLeft,
   FaBuildingShield,
@@ -28,6 +29,8 @@ export default function Hero() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-[#e96f20]/40 to-transparent" />
       <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
       <div className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-orange-100/60 blur-3xl" />
+
+      <NetworkBackground hero />
 
       <div className="company-container relative grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <motion.div
