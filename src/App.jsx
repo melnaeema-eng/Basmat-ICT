@@ -1,3 +1,4 @@
+import { useLanguage } from "./contexts/LanguageContext.jsx";
 import {
   BrowserRouter,
   Outlet,
@@ -97,6 +98,7 @@ import VerifyQuotation from "./pages/VerifyQuotation/VerifyQuotation";
 import VerifyInvoice from "./pages/VerifyInvoice/VerifyInvoice";
 
 export default function App() {
+  const { t, direction } = useLanguage();
   return (
     <BrowserRouter>
       <AdminAuthProvider>
@@ -214,8 +216,8 @@ export default function App() {
               path="*"
               element={
                 <PlaceholderPage
-                  title="الصفحة غير موجودة"
-                  subtitle="الرابط المطلوب غير موجود أو جرى نقله."
+                  title={t("الصفحة غير موجودة")}
+                  subtitle={t("الرابط المطلوب غير موجود أو جرى نقله.")}
                 />
               }
             />

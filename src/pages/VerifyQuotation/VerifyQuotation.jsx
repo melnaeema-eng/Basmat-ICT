@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -51,6 +52,7 @@ function money(value, currency) {
 }
 
 export default function VerifyQuotation() {
+  const { t, direction } = useLanguage();
   const { token } = useParams();
   const [loading, setLoading] = useState(true);
   const [record, setRecord] = useState(null);
@@ -88,24 +90,23 @@ export default function VerifyQuotation() {
 
   if (loading) {
     return (
-      <div dir="rtl" className="mx-auto max-w-4xl px-4 py-16 text-center">
+      <div dir={direction} className="mx-auto max-w-4xl px-4 py-16 text-center">
         <FaShieldHalved className="mx-auto text-5xl text-[#071d49]" />
-        <p className="mt-5 font-black text-slate-600">جارٍ التحقق من عرض السعر...</p>
+        <p className="mt-5 font-black text-slate-600">{t("جارٍ التحقق من عرض السعر...")}</p>
       </div>
     );
   }
 
   if (error || !record) {
     return (
-      <div dir="rtl" className="mx-auto max-w-3xl px-4 py-16">
+      <div dir={direction} className="mx-auto max-w-3xl px-4 py-16">
         <div className="rounded-3xl border border-red-200 bg-red-50 p-8 text-center">
           <FaCircleExclamation className="mx-auto text-5xl text-red-600" />
-          <h1 className="mt-5 text-2xl font-black text-red-800">تعذر التحقق من عرض السعر</h1>
-          <p className="mt-3 text-red-700">{error}</p>
+          <h1 className="mt-5 text-2xl font-black text-red-800">{t("تعذر التحقق من عرض السعر")}</h1>
+          <p className="mt-3 text-red-700">{t(error)}</p>
         </div>
         <Link to="/" className="mx-auto mt-6 flex w-fit items-center gap-2 font-black text-[#071d49]">
-          <FaHouse /> العودة إلى الموقع
-        </Link>
+          <FaHouse /> {t("العودة إلى الموقع")}</Link>
       </div>
     );
   }
@@ -114,13 +115,11 @@ export default function VerifyQuotation() {
   const StateIcon = config.icon;
 
   return (
-    <div dir="rtl" className="mx-auto max-w-4xl px-4 py-12">
+    <div dir={direction} className="mx-auto max-w-4xl px-4 py-12">
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
         <header className="border-b-4 border-[#071d49] p-7 text-center">
-          <img src="/logo.png" alt="بصمة النوابغ" className="mx-auto h-20 w-20 object-contain" />
-          <h1 className="mt-3 text-2xl font-black text-[#071d49]">
-            التحقق من صحة عرض السعر
-          </h1>
+          <img src="/logo.png" alt={t("بصمة النوابغ")} className="mx-auto h-20 w-20 object-contain" />
+          <h1 className="mt-3 text-2xl font-black text-[#071d49]">{t("التحقق من صحة عرض السعر")}</h1>
           <p className="mt-1 text-sm font-bold text-slate-500">
             Basmat Alnawabigh ICT — Quotation Verification
           </p>
@@ -133,21 +132,18 @@ export default function VerifyQuotation() {
           </div>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2">
-            <Info label="رقم العرض / Quotation No." value={record.quotation_no} ltr />
-            <Info label="رمز التحقق / Verification Code" value={record.verification_code} ltr />
-            <Info label="العميل / Customer" value={record.customer_name || "—"} />
-            <Info label="الشركة / Company" value={record.company_name || "—"} />
-            <Info label="الموضوع / Subject" value={record.subject || "—"} />
-            <Info label="تاريخ الإصدار / Issue Date" value={record.issue_date || "—"} ltr />
-            <Info label="صالح حتى / Valid Until" value={record.valid_until || "—"} ltr />
-            <Info label="الإجمالي شامل الضريبة / Total" value={money(record.total_amount, record.currency)} ltr />
+            <Info label={t("رقم العرض / Quotation No.")} value={record.quotation_no} ltr />
+            <Info label={t("رمز التحقق / Verification Code")} value={record.verification_code} ltr />
+            <Info label={t("العميل / Customer")} value={record.customer_name || "—"} />
+            <Info label={t("الشركة / Company")} value={record.company_name || "—"} />
+            <Info label={t("الموضوع / Subject")} value={record.subject || "—"} />
+            <Info label={t("تاريخ الإصدار / Issue Date")} value={record.issue_date || "—"} ltr />
+            <Info label={t("صالح حتى / Valid Until")} value={record.valid_until || "—"} ltr />
+            <Info label={t("الإجمالي شامل الضريبة / Total")} value={money(record.total_amount, record.currency)} ltr />
           </div>
 
           <div className="mt-7 rounded-2xl bg-slate-50 p-4 text-center text-sm leading-7 text-slate-600">
-            <FaFileInvoice className="mx-auto mb-2 text-xl text-[#071d49]" />
-            هذه الصفحة تتحقق مباشرة من سجل عرض السعر في نظام بصمة النوابغ.
-            لا تعتمد على صورة QR وحدها إذا كانت نتيجة التحقق هنا غير صحيحة أو منتهية أو ملغاة.
-          </div>
+            <FaFileInvoice className="mx-auto mb-2 text-xl text-[#071d49]" />{t("هذه الصفحة تتحقق مباشرة من سجل عرض السعر في نظام بصمة النوابغ. لا تعتمد على صورة QR وحدها إذا كانت نتيجة التحقق هنا غير صحيحة أو منتهية أو ملغاة.")}</div>
         </main>
       </div>
     </div>
@@ -155,11 +151,12 @@ export default function VerifyQuotation() {
 }
 
 function Info({ label, value, ltr = false }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-2xl border border-slate-200 p-4">
-      <p className="text-xs font-black text-slate-500">{label}</p>
+      <p className="text-xs font-black text-slate-500">{t(label)}</p>
       <p dir={ltr ? "ltr" : undefined} className={`mt-2 font-black text-[#071d49] ${ltr ? "text-right" : ""}`}>
-        {value}
+        {t(value)}
       </p>
     </div>
   );

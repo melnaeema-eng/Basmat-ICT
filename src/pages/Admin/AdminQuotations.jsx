@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaFileInvoiceDollar,
@@ -19,6 +20,7 @@ const statusLabels = {
 };
 
 export default function AdminQuotations() {
+  const { t, direction } = useLanguage();
   const [quotations, setQuotations] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
@@ -71,13 +73,11 @@ export default function AdminQuotations() {
   }, [quotations, searchTerm]);
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              عروض الأسعار
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("عروض الأسعار")}</h1>
             <p className="mt-3 text-slate-600">
               إنشاء ومتابعة عروض الأسعار للعملاء.
             </p>
@@ -90,9 +90,7 @@ export default function AdminQuotations() {
               disabled={loading}
               className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-5 py-3 font-black text-white disabled:opacity-60"
             >
-              <FaRotate />
-              تحديث
-            </button>
+              <FaRotate />{t("تحديث")}</button>
 
             <Link
               to="/admin/quotations/new"
@@ -153,7 +151,7 @@ export default function AdminQuotations() {
                     </p>
 
                     <p className="mt-1 text-sm text-slate-500">
-                      {quote.subject || "عرض سعر"}
+                      {t(quote.subject || "عرض سعر")}
                     </p>
                   </div>
 
@@ -165,13 +163,13 @@ export default function AdminQuotations() {
 
                 <div className="mt-6 grid grid-cols-2 gap-4">
                   <Info
-                    label="الإجمالي"
+                    label={t("الإجمالي")}
                     value={`${formatMoney(
                       quote.total_amount
                     )} ${quote.currency}`}
                   />
                   <Info
-                    label="التاريخ"
+                    label={t("التاريخ")}
                     value={formatDate(
                       quote.created_at
                     )}
@@ -182,9 +180,7 @@ export default function AdminQuotations() {
                   <Link
                     to={`/admin/quotations/${quote.id}`}
                     className="rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
-                  >
-                    فتح العرض
-                  </Link>
+                  >{t("فتح العرض")}</Link>
                 </div>
               </article>
             ))

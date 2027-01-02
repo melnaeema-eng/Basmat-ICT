@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import {
   FaChartColumn,
@@ -9,6 +10,7 @@ import {
 import { supabase } from "../../lib/supabase";
 
 export default function AdminAnalytics() {
+  const { t, direction } = useLanguage();
   const [data, setData] = useState({
     rfqs: [],
     consultations: [],
@@ -89,13 +91,11 @@ export default function AdminAnalytics() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10 md:px-8"
     >
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-4xl font-black text-[#071d49]">
-          التحليلات
-        </h1>
+        <h1 className="text-4xl font-black text-[#071d49]">{t("التحليلات")}</h1>
 
         <p className="mt-3 text-slate-600">
           مؤشرات المبيعات والطلبات والاستشارات.
@@ -130,7 +130,7 @@ export default function AdminAnalytics() {
             icon={
               <FaFileInvoiceDollar />
             }
-            label="عروض الأسعار"
+            label={t("عروض الأسعار")}
             value={
               loading
                 ? "..."
@@ -142,7 +142,7 @@ export default function AdminAnalytics() {
             icon={
               <FaMoneyBillTrendUp />
             }
-            label="قيمة العروض"
+            label={t("قيمة العروض")}
             value={
               loading
                 ? "..."

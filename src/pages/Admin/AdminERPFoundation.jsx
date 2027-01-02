@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   FaArrowTrendUp,
   FaBoxesStacked,
@@ -28,8 +29,9 @@ const modules = [
 ];
 
 export default function AdminERPFoundation() {
+  const { t, direction } = useLanguage();
   return (
-    <div dir="rtl" className="px-4 py-8 md:px-8">
+    <div dir={direction} className="px-4 py-8 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="overflow-hidden rounded-[2rem] bg-[#061a3a] p-7 text-white shadow-xl md:p-10">
           <div className="max-w-4xl">
@@ -45,10 +47,10 @@ export default function AdminERPFoundation() {
         </div>
 
         <div className="mt-7 grid gap-4 md:grid-cols-4">
-          <Kpi title="العميل" text="مصدر موحد للعميل عبر CRM والمشاريع والفوترة" icon={<FaUserTie />} />
-          <Kpi title="المشروع" text="مركز التكلفة والتنفيذ والمشتريات والإيراد" icon={<FaFolderTree />} />
-          <Kpi title="الموظف" text="هوية واحدة للصلاحيات والحضور والرواتب" icon={<FaPeopleGroup />} />
-          <Kpi title="المالية" text="تتلقى الحركة من العمليات بدل الإدخال المكرر" icon={<FaArrowTrendUp />} />
+          <Kpi title={t("العميل")} text="مصدر موحد للعميل عبر CRM والمشاريع والفوترة" icon={<FaUserTie />} />
+          <Kpi title={t("المشروع")} text="مركز التكلفة والتنفيذ والمشتريات والإيراد" icon={<FaFolderTree />} />
+          <Kpi title={t("الموظف")} text="هوية واحدة للصلاحيات والحضور والرواتب" icon={<FaPeopleGroup />} />
+          <Kpi title={t("المالية")} text="تتلقى الحركة من العمليات بدل الإدخال المكرر" icon={<FaArrowTrendUp />} />
         </div>
 
         <div className="mt-8">

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowTrendUp,
@@ -31,6 +32,7 @@ const emptyManual = {
 };
 
 export default function AdminAccounting() {
+  const { t, direction } = useLanguage();
   const [accounts, setAccounts] = useState([]);
   const [entries, setEntries] = useState([]);
   const [trial, setTrial] = useState([]);
@@ -247,7 +249,7 @@ export default function AdminAccounting() {
   );
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
@@ -265,9 +267,7 @@ export default function AdminAccounting() {
             disabled={loading}
             className="erp-btn-secondary"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         {message && (
@@ -283,7 +283,7 @@ export default function AdminAccounting() {
             icon={<FaArrowTrendUp />}
           />
           <Metric
-            title="المصروفات"
+            title={t("المصروفات")}
             value={plSummary.expense}
             icon={<FaReceipt />}
           />
@@ -348,7 +348,7 @@ export default function AdminAccounting() {
 
               <div className="mt-5 grid gap-4 md:grid-cols-2">
                 <Field
-                  label="التاريخ"
+                  label={t("التاريخ")}
                   type="date"
                   value={manual.entry_date}
                   onChange={(v) =>
@@ -357,7 +357,7 @@ export default function AdminAccounting() {
                 />
 
                 <Field
-                  label="المرجع"
+                  label={t("المرجع")}
                   value={manual.reference_no}
                   onChange={(v) =>
                     setManual((f) => ({ ...f, reference_no: v }))
@@ -389,7 +389,7 @@ export default function AdminAccounting() {
                 />
 
                 <Field
-                  label="المبلغ"
+                  label={t("المبلغ")}
                   type="number"
                   value={manual.amount}
                   onChange={(v) =>
@@ -398,9 +398,7 @@ export default function AdminAccounting() {
                 />
 
                 <label>
-                  <span className="mb-2 block text-sm font-black text-slate-600">
-                    المشروع
-                  </span>
+                  <span className="mb-2 block text-sm font-black text-slate-600">{t("المشروع")}</span>
                   <select
                     value={manual.project_id}
                     onChange={(e) =>
@@ -411,7 +409,7 @@ export default function AdminAccounting() {
                     }
                     className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm outline-none"
                   >
-                    <option value="">بدون مشروع</option>
+                    <option value="">{t("بدون مشروع")}</option>
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.project_no
@@ -423,9 +421,7 @@ export default function AdminAccounting() {
                 </label>
 
                 <label className="md:col-span-2">
-                  <span className="mb-2 block text-sm font-black text-slate-600">
-                    البيان
-                  </span>
+                  <span className="mb-2 block text-sm font-black text-slate-600">{t("البيان")}</span>
                   <textarea
                     rows="3"
                     value={manual.description}
@@ -454,7 +450,7 @@ export default function AdminAccounting() {
         {tab === "posting" && (
           <div className="mt-6 grid gap-6 xl:grid-cols-3">
             <SourceCard
-              title="الفواتير"
+              title={t("الفواتير")}
               icon={<FaFileInvoiceDollar />}
               rows={invoices}
               keyFor={(r) => `invoice:${r.invoice_no}`}
@@ -478,7 +474,7 @@ export default function AdminAccounting() {
             />
 
             <SourceCard
-              title="المصروفات"
+              title={t("المصروفات")}
               icon={<FaReceipt />}
               rows={expenses}
               keyFor={(r) => `expense:${r.expense_no}`}
@@ -511,7 +507,7 @@ export default function AdminAccounting() {
           <section className="erp-card mt-6 p-6">
             <SectionTitle
               icon={<FaBuildingColumns />}
-              title="شجرة الحسابات"
+              title={t("شجرة الحسابات")}
               text="الحسابات النظامية والقابلة للتوسع."
             />
 
@@ -519,11 +515,11 @@ export default function AdminAccounting() {
               <table className="w-full min-w-[750px] text-right">
                 <thead>
                   <tr>
-                    <th className="p-3">الكود</th>
-                    <th className="p-3">الحساب</th>
-                    <th className="p-3">النوع</th>
+                    <th className="p-3">{t("الكود")}</th>
+                    <th className="p-3">{t("الحساب")}</th>
+                    <th className="p-3">{t("النوع")}</th>
                     <th className="p-3">الطبيعة</th>
-                    <th className="p-3">الحالة</th>
+                    <th className="p-3">{t("الحالة")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -544,7 +540,7 @@ export default function AdminAccounting() {
                       <td className="p-3">{a.account_type}</td>
                       <td className="p-3">{a.normal_balance}</td>
                       <td className="p-3">
-                        {a.is_active ? "نشط" : "معطل"}
+                        {t(a.is_active ? "نشط" : "معطل")}
                       </td>
                     </tr>
                   ))}
@@ -558,7 +554,7 @@ export default function AdminAccounting() {
           <section className="erp-card mt-6 p-6">
             <SectionTitle
               icon={<FaScaleBalanced />}
-              title="ميزان المراجعة"
+              title={t("ميزان المراجعة")}
               text="من القيود المرحلة فقط."
             />
 
@@ -566,11 +562,11 @@ export default function AdminAccounting() {
               <table className="w-full min-w-[850px] text-right">
                 <thead>
                   <tr>
-                    <th className="p-3">الكود</th>
-                    <th className="p-3">الحساب</th>
+                    <th className="p-3">{t("الكود")}</th>
+                    <th className="p-3">{t("الحساب")}</th>
                     <th className="p-3">المدين</th>
                     <th className="p-3">الدائن</th>
-                    <th className="p-3">الرصيد</th>
+                    <th className="p-3">{t("الرصيد")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -659,16 +655,17 @@ function SectionTitle({ icon, title, text }) {
 }
 
 function EntryTable({ rows }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="mt-5 overflow-x-auto">
       <table className="w-full min-w-[850px] text-right">
         <thead>
           <tr>
             <th className="p-3">القيد</th>
-            <th className="p-3">التاريخ</th>
-            <th className="p-3">البيان</th>
-            <th className="p-3">المرجع</th>
-            <th className="p-3">الحالة</th>
+            <th className="p-3">{t("التاريخ")}</th>
+            <th className="p-3">{t("البيان")}</th>
+            <th className="p-3">{t("المرجع")}</th>
+            <th className="p-3">{t("الحالة")}</th>
           </tr>
         </thead>
         <tbody>
@@ -725,6 +722,7 @@ function SourceCard({
   onPost,
   busy,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <section className="erp-card p-6">
       <SectionTitle
@@ -735,9 +733,7 @@ function SourceCard({
 
       <div className="mt-5 max-h-[620px] space-y-2 overflow-y-auto pl-1">
         {rows.length === 0 ? (
-          <p className="py-8 text-center text-sm text-slate-400">
-            لا توجد بيانات.
-          </p>
+          <p className="py-8 text-center text-sm text-slate-400">{t("لا توجد بيانات.")}</p>
         ) : (
           rows.map((row) => {
             const posted = postedRefs.has(keyFor(row));
@@ -813,6 +809,7 @@ function AccountSelect({
   onChange,
   accounts,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <label>
       <span className="mb-2 block text-sm font-black text-slate-600">
@@ -824,7 +821,7 @@ function AccountSelect({
         required
         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm outline-none"
       >
-        <option value="">اختر الحساب</option>
+        <option value="">{t("اختر الحساب")}</option>
         {accounts
           .filter((a) => a.is_active)
           .map((a) => (

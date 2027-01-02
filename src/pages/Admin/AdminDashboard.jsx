@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import {
   FaBell,
@@ -22,6 +23,7 @@ const initialCounts = {
 };
 
 export default function AdminDashboard() {
+  const { t, direction } = useLanguage();
   const [counts, setCounts] = useState(initialCounts);
   const [recentActivity, setRecentActivity] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -83,44 +85,44 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">EXECUTIVE OVERVIEW</span>
-            <h1 className="erp-page-title">مرحبًا بك في BASMAT ERP</h1>
-            <p className="erp-page-subtitle">نظرة تشغيلية سريعة على المبيعات والعملاء والدعم وحركة النظام.</p>
+            <h1 className="erp-page-title">{t("مرحبًا بك في BASMAT ERP")}</h1>
+            <p className="erp-page-subtitle">{t("نظرة تشغيلية سريعة على المبيعات والعملاء والدعم وحركة النظام.")}</p>
           </div>
           <button type="button" onClick={loadCounts} disabled={loading} className="erp-btn-primary">
-            {loading ? "جارٍ التحديث..." : "تحديث البيانات"}
+            {t(loading ? "جارٍ التحديث..." : "تحديث البيانات")}
           </button>
         </section>
 
-        {errorMessage && <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">{errorMessage}</div>}
+        {errorMessage && <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">{t(errorMessage)}</div>}
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-          <StatCard icon={<FaEnvelope />} title="رسائل التواصل" value={counts.contacts} loading={loading} />
-          <StatCard icon={<FaFileInvoiceDollar />} title="طلبات عروض الأسعار" value={counts.quotes} loading={loading} />
-          <StatCard icon={<FaGift />} title="طلبات الاستشارات" value={counts.consultations} loading={loading} />
-          <StatCard icon={<FaHeadset />} title="طلبات الدعم المفتوحة" value={counts.openTickets} loading={loading} />
-          <StatCard icon={<FaTriangleExclamation />} title="طلبات الدعم العاجلة" value={counts.urgentTickets} loading={loading} />
-          <StatCard icon={<FaBell />} title="إشعارات غير مقروءة" value={counts.unreadNotifications} loading={loading} />
+          <StatCard icon={<FaEnvelope />} title={t("رسائل التواصل")} value={counts.contacts} loading={loading} />
+          <StatCard icon={<FaFileInvoiceDollar />} title={t("طلبات عروض الأسعار")} value={counts.quotes} loading={loading} />
+          <StatCard icon={<FaGift />} title={t("طلبات الاستشارات")} value={counts.consultations} loading={loading} />
+          <StatCard icon={<FaHeadset />} title={t("طلبات الدعم المفتوحة")} value={counts.openTickets} loading={loading} />
+          <StatCard icon={<FaTriangleExclamation />} title={t("طلبات الدعم العاجلة")} value={counts.urgentTickets} loading={loading} />
+          <StatCard icon={<FaBell />} title={t("إشعارات غير مقروءة")} value={counts.unreadNotifications} loading={loading} />
         </section>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <QuickLink to="/admin/support" title="الدعم الفني" text="متابعة التذاكر والردود والمرفقات." />
-          <QuickLink to="/admin/notifications" title="الإشعارات" text="مراجعة أحدث حركات العملاء." />
-          <QuickLink to="/admin/rfqs" title="طلبات عرض السعر" text="متابعة طلبات الأفراد والشركات." />
-          <QuickLink to="/admin/consultations" title="طلبات الاستشارات" text="متابعة الاستشارات والمرفقات." />
+          <QuickLink to="/admin/support" title={t("الدعم الفني")} text={t("متابعة التذاكر والردود والمرفقات.")} />
+          <QuickLink to="/admin/notifications" title={t("الإشعارات")} text={t("مراجعة أحدث حركات العملاء.")} />
+          <QuickLink to="/admin/rfqs" title={t("طلبات عرض السعر")} text={t("متابعة طلبات الأفراد والشركات.")} />
+          <QuickLink to="/admin/consultations" title={t("طلبات الاستشارات")} text={t("متابعة الاستشارات والمرفقات.")} />
         </section>
 
         <section className="erp-card mt-6 p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-black text-[#071d49]">آخر الحركات</h2>
-              <p className="mt-2 text-slate-600">أحدث إشعارات العملاء والدعم.</p>
+              <h2 className="text-2xl font-black text-[#071d49]">{t("آخر الحركات")}</h2>
+              <p className="mt-2 text-slate-600">{t("أحدث إشعارات العملاء والدعم.")}</p>
             </div>
-            <Link to="/admin/notifications" className="erp-btn-secondary">كل الإشعارات</Link>
+            <Link to="/admin/notifications" className="erp-btn-secondary">{t("كل الإشعارات")}</Link>
           </div>
 
           <div className="mt-5 divide-y divide-slate-100">
@@ -129,14 +131,14 @@ export default function AdminDashboard() {
                 <div>
                   <div className="flex items-center gap-2">
                     {!item.is_read && <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />}
-                    <h3 className="font-black text-[#071d49]">{item.title}</h3>
+                    <h3 className="font-black text-[#071d49]">{t(item.title)}</h3>
                   </div>
                   {item.message && <p className="mt-1 text-sm text-slate-600">{item.message}</p>}
                 </div>
                 <time className="shrink-0 text-xs text-slate-400">{new Intl.DateTimeFormat("ar-SA", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.created_at))}</time>
               </Link>
             ))}
-            {!loading && !recentActivity.length && <div className="py-8 text-center text-slate-500">لا توجد حركات حتى الآن.</div>}
+            {!loading && !recentActivity.length && <div className="py-8 text-center text-slate-500">{t("لا توجد حركات حتى الآن.")}</div>}
           </div>
         </section>
       </div>
@@ -145,10 +147,11 @@ export default function AdminDashboard() {
 }
 
 function QuickLink({ to, title, text }) {
+  const { t, direction } = useLanguage();
   return (
     <Link to={to} className="erp-card block p-5 transition hover:-translate-y-0.5 hover:border-slate-300">
-      <h3 className="text-[16px] font-black text-[#0f2747]">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-500">{text}</p>
+      <h3 className="text-[16px] font-black text-[#0f2747]">{t(title)}</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-500">{t(text)}</p>
     </Link>
   );
 }

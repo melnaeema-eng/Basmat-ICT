@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   FaBell,
   FaCalendarCheck,
@@ -171,6 +172,7 @@ const permissionForPath = (path) => {
 };
 
 export default function Sidebar({ menuOpen, onClose }) {
+  const { t, direction } = useLanguage();
   const { hasPermission, signOut } = useAdminAuth();
   const visibleGroups = groups.map(group => ({...group, items: group.items.filter(([,path]) => hasPermission(permissionForPath(path)))})).filter(group => group.items.length);
   return (
@@ -181,10 +183,10 @@ export default function Sidebar({ menuOpen, onClose }) {
       ].join(" ")}
     >
       <div className="flex min-h-24 items-center gap-3 border-b border-slate-100 px-5">
-        <img src="/logo.png" alt="بصمة النوابغ"
+        <img src="/logo.png" alt={t("بصمة النوابغ")}
           className="h-12 w-12 rounded-2xl border border-slate-100 bg-white object-contain p-1 shadow-sm" />
         <div>
-          <h1 className="text-[17px] font-black text-[#0f2747]">بصمة النوابغ</h1>
+          <h1 className="text-[17px] font-black text-[#0f2747]">{t("بصمة النوابغ")}</h1>
           <p className="mt-1 text-[10px] font-black tracking-[0.16em] text-slate-400">
             BASMAT ERP
           </p>
@@ -195,7 +197,7 @@ export default function Sidebar({ menuOpen, onClose }) {
         {visibleGroups.map((group, index) => (
           <div key={group.title} className={index ? "mt-8" : ""}>
             <p className="px-3 text-[11px] font-black tracking-wide text-slate-400">
-              {group.title}
+              {t(group.title)}
             </p>
 
             <div className="mt-4 space-y-2">
@@ -215,7 +217,7 @@ export default function Sidebar({ menuOpen, onClose }) {
                   }
                 >
                   <Icon className="text-[17px]" />
-                  {label}
+                  {t(label)}
                 </NavLink>
               ))}
             </div>
@@ -231,16 +233,12 @@ export default function Sidebar({ menuOpen, onClose }) {
             }}
             className="flex w-full items-center justify-center gap-3 rounded-xl bg-red-50 px-4 py-3 font-black text-red-700 hover:bg-red-100"
           >
-            <FaRightFromBracket />
-            تسجيل الخروج
-          </button>
+            <FaRightFromBracket />{t("تسجيل الخروج")}</button>
 
           <Link to="/"
             onClick={onClose}
             className="flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-bold text-slate-600 hover:border-slate-300 hover:bg-white">
-            <FaHouse />
-            العودة إلى الموقع
-          </Link>
+            <FaHouse />{t("العودة إلى الموقع")}</Link>
         </div>
       </nav>
     </aside>

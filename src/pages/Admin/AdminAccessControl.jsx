@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   useEffect,
   useMemo,
@@ -69,6 +70,7 @@ const permissions = [
 ];
 
 export default function AdminAccessControl() {
+  const { t, direction } = useLanguage();
   const [rows, setRows] = useState([]);
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -480,16 +482,14 @@ export default function AdminAccessControl() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10 md:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="flex items-center gap-3 text-4xl font-black text-[#071d49]">
-              <FaShieldHalved />
-              الصلاحيات والأدوار
-            </h1>
+              <FaShieldHalved />{t("الصلاحيات والأدوار")}</h1>
 
             <p className="mt-3 text-slate-600">
               إضافة وتعديل وتعطيل وأرشفة
@@ -501,9 +501,7 @@ export default function AdminAccessControl() {
             onClick={load}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         {message && (
@@ -559,12 +557,12 @@ export default function AdminAccessControl() {
               {existingInfo?.existing_user && (
                 <p className="mt-2 text-xs font-black text-green-700">
                   مستخدم موجود
-                  {existingInfo.customer_user
+                  {t(existingInfo.customer_user
                     ? " • عميل حالي"
-                    : ""}
-                  {existingInfo.staff_user
+                    : "")}
+                  {t(existingInfo.staff_user
                     ? " • لديه صلاحية موظف"
-                    : ""}
+                    : "")}
                 </p>
               )}
             </div>
@@ -614,27 +612,25 @@ export default function AdminAccessControl() {
               disabled={creating}
               className="rounded-xl bg-[#ff7417] px-5 py-3 font-black text-white disabled:opacity-60"
             >
-              {creating
+              {t(creating
                 ? "جارٍ الحفظ..."
                 : existingInfo?.existing_user
                 ? "منح صلاحية الموظف"
-                : "إنشاء حساب الموظف"}
+                : "إنشاء حساب الموظف")}
             </button>
           </form>
 
           {createdAccount && (
             <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
               <p className="font-black text-[#071d49]">
-                {createdAccount.existing
+                {t(createdAccount.existing
                   ? "تم استخدام الحساب الموجود"
-                  : "بيانات الدخول المؤقتة"}
+                  : "بيانات الدخول المؤقتة")}
               </p>
 
               <div className="mt-3 grid gap-3 md:grid-cols-3">
                 <div>
-                  <span className="text-sm text-slate-500">
-                    البريد
-                  </span>
+                  <span className="text-sm text-slate-500">{t("البريد")}</span>
                   <p
                     dir="ltr"
                     className="mt-1 text-right font-bold"
@@ -644,18 +640,14 @@ export default function AdminAccessControl() {
                 </div>
 
                 <div>
-                  <span className="text-sm text-slate-500">
-                    الدور
-                  </span>
+                  <span className="text-sm text-slate-500">{t("الدور")}</span>
                   <p className="mt-1 font-bold">
                     {createdAccount.role}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-sm text-slate-500">
-                    كلمة المرور
-                  </span>
+                  <span className="text-sm text-slate-500">{t("كلمة المرور")}</span>
 
                   {createdAccount.password ? (
                     <div
@@ -690,7 +682,7 @@ export default function AdminAccessControl() {
         <section className="mt-8 overflow-x-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="min-w-[850px]">
             <div className="grid grid-cols-[220px_repeat(5,1fr)] gap-2 border-b pb-3 font-black text-[#071d49]">
-              <div>الوحدة</div>
+              <div>{t("الوحدة")}</div>
 
               {roles.map(
                 ([role, label]) => (
@@ -751,9 +743,9 @@ export default function AdminAccessControl() {
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white"
           >
             <FaFloppyDisk />
-            {saving
+            {t(saving
               ? "جارٍ الحفظ..."
-              : "حفظ الصلاحيات"}
+              : "حفظ الصلاحيات")}
           </button>
         </section>
 
@@ -766,21 +758,11 @@ export default function AdminAccessControl() {
             <table className="w-full min-w-[1100px] text-right">
               <thead>
                 <tr className="border-b text-slate-500">
-                  <th className="p-3">
-                    الاسم
-                  </th>
-                  <th className="p-3">
-                    البريد
-                  </th>
-                  <th className="p-3">
-                    الدور
-                  </th>
-                  <th className="p-3">
-                    الحالة
-                  </th>
-                  <th className="p-3">
-                    الإجراءات
-                  </th>
+                  <th className="p-3">{t("الاسم")}</th>
+                  <th className="p-3">{t("البريد")}</th>
+                  <th className="p-3">{t("الدور")}</th>
+                  <th className="p-3">{t("الحالة")}</th>
+                  <th className="p-3">{t("الإجراءات")}</th>
                 </tr>
               </thead>
 
@@ -872,11 +854,11 @@ export default function AdminAccessControl() {
                               : "bg-amber-100 text-amber-800",
                           ].join(" ")}
                         >
-                          {a.is_archived
+                          {t(a.is_archived
                             ? "مؤرشف"
                             : a.is_active
                             ? "نشط"
-                            : "معطل"}
+                            : "معطل")}
                         </span>
                       </td>
 
@@ -890,7 +872,7 @@ export default function AdminAccessControl() {
                                   saveStaffEdit(a)
                                 }
                                 className="rounded-lg bg-green-100 p-3 text-green-800"
-                                title="حفظ"
+                                title={t("حفظ")}
                               >
                                 <FaFloppyDisk />
                               </button>
@@ -903,9 +885,7 @@ export default function AdminAccessControl() {
                                   )
                                 }
                                 className="rounded-lg bg-slate-100 px-3 py-2 font-bold"
-                              >
-                                إلغاء
-                              </button>
+                              >{t("إلغاء")}</button>
                             </>
                           ) : (
                             <button
@@ -914,7 +894,7 @@ export default function AdminAccessControl() {
                                 startEdit(a)
                               }
                               className="rounded-lg bg-blue-100 p-3 text-blue-800"
-                              title="تعديل"
+                              title={t("تعديل")}
                             >
                               <FaPen />
                             </button>
@@ -949,7 +929,7 @@ export default function AdminAccessControl() {
                                   )
                                 }
                                 className="rounded-lg bg-green-100 p-3 text-green-800"
-                                title="إعادة تفعيل"
+                                title={t("إعادة تفعيل")}
                               >
                                 <FaCircleCheck />
                               </button>
@@ -966,7 +946,7 @@ export default function AdminAccessControl() {
                                   )
                                 }
                                 className="rounded-lg bg-slate-200 p-3 text-slate-700"
-                                title="أرشفة"
+                                title={t("أرشفة")}
                               >
                                 <FaBoxArchive />
                               </button>
@@ -980,7 +960,7 @@ export default function AdminAccessControl() {
                                   )
                                 }
                                 className="rounded-lg bg-green-100 p-3 text-green-800"
-                                title="إعادة من الأرشيف"
+                                title={t("إعادة من الأرشيف")}
                               >
                                 <FaCircleCheck />
                               </button>

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 const technologyGroups = [
   {
     title: "الشبكات والبنية التحتية",
@@ -42,15 +43,14 @@ const technologyGroups = [
 ];
 
 export default function TechnologyEcosystem() {
+  const { t, direction } = useLanguage();
   return (
     <section id="technology" className="border-t border-slate-200 bg-[#f8fafc] py-20 md:py-24">
       <div className="company-container">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">TECHNOLOGY ECOSYSTEM</span>
-          <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">تقنيات عالمية ضمن حلولنا.</h2>
-          <p className="mt-4 text-sm leading-7 text-slate-500">
-            نختار التقنية وفق متطلبات المشروع والتوافق والأداء وقابلية التشغيل، لا وفق اسم المنتج فقط.
-          </p>
+          <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">{t("TECHNOLOGY ECOSYSTEM")}</span>
+          <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">{t("تقنيات عالمية ضمن حلولنا.")}</h2>
+          <p className="mt-4 text-sm leading-7 text-slate-500">{t("نختار التقنية وفق متطلبات المشروع والتوافق والأداء وقابلية التشغيل، لا وفق اسم المنتج فقط.")}</p>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -58,8 +58,8 @@ export default function TechnologyEcosystem() {
             <div key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-end justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <h3 className="font-black text-[#0f2747]">{group.title}</h3>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-slate-400">{group.subtitle}</p>
+                  <h3 className="font-black text-[#0f2747]">{t(group.title)}</h3>
+                  <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-slate-400">{t(group.subtitle)}</p>
                 </div>
               </div>
 
@@ -72,9 +72,7 @@ export default function TechnologyEcosystem() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-xs leading-6 text-slate-400">
-          العلامات المعروضة تمثل تقنيات نتعامل معها ولا تعني شراكة رسمية ما لم يُذكر ذلك صراحة.
-        </p>
+        <p className="mt-8 text-center text-xs leading-6 text-slate-400">{t("العلامات المعروضة تمثل تقنيات نتعامل معها ولا تعني شراكة رسمية ما لم يُذكر ذلك صراحة.")}</p>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowTrendUp,
@@ -29,6 +30,7 @@ const emptyExpense = {
 };
 
 export default function AdminFinance() {
+  const { t, direction } = useLanguage();
   const [invoices, setInvoices] = useState([]);
   const [payments, setPayments] = useState([]);
   const [expenses, setExpenses] = useState([]);
@@ -170,12 +172,12 @@ export default function AdminFinance() {
   );
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">FINANCE CONTROL</span>
-            <h1 className="erp-page-title">المالية والتحصيل</h1>
+            <h1 className="erp-page-title">{t("المالية والتحصيل")}</h1>
             <p className="erp-page-subtitle">
               الفواتير والتحصيل والمصروفات في رؤية مالية واحدة.
             </p>
@@ -187,9 +189,7 @@ export default function AdminFinance() {
             disabled={loading}
             className="erp-btn-secondary"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         {message && (
@@ -200,22 +200,22 @@ export default function AdminFinance() {
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <Metric
-            title="إجمالي الفوترة"
+            title={t("إجمالي الفوترة")}
             value={money(kpi.invoiced)}
             icon={<FaFileInvoiceDollar />}
           />
           <Metric
-            title="المحصل"
+            title={t("المحصل")}
             value={money(kpi.collected)}
             icon={<FaMoneyBillTransfer />}
           />
           <Metric
-            title="المتبقي"
+            title={t("المتبقي")}
             value={money(kpi.outstanding)}
             icon={<FaWallet />}
           />
           <Metric
-            title="المصروفات"
+            title={t("المصروفات")}
             value={money(kpi.expenseTotal)}
             icon={<FaReceipt />}
           />
@@ -244,11 +244,11 @@ export default function AdminFinance() {
 
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <Select
-                label="المشروع"
+                label={t("المشروع")}
                 value={form.project_id}
                 onChange={(v) => setForm((f) => ({ ...f, project_id: v }))}
               >
-                <option value="">عام / بدون مشروع</option>
+                <option value="">{t("عام / بدون مشروع")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.project_no
@@ -259,7 +259,7 @@ export default function AdminFinance() {
               </Select>
 
               <Select
-                label="المورد"
+                label={t("المورد")}
                 value={form.supplier_id}
                 onChange={(v) =>
                   setForm((f) => ({ ...f, supplier_id: v }))
@@ -274,16 +274,16 @@ export default function AdminFinance() {
               </Select>
 
               <Select
-                label="التصنيف"
+                label={t("التصنيف")}
                 value={form.category}
                 onChange={(v) => setForm((f) => ({ ...f, category: v }))}
               >
                 <option value="operations">تشغيل</option>
-                <option value="project">مشروع</option>
+                <option value="project">{t("مشروع")}</option>
                 <option value="travel">سفر وانتقالات</option>
                 <option value="office">مكتب وإدارة</option>
                 <option value="maintenance">صيانة</option>
-                <option value="other">أخرى</option>
+                <option value="other">{t("أخرى")}</option>
               </Select>
 
               <Input
@@ -296,7 +296,7 @@ export default function AdminFinance() {
               />
 
               <Input
-                label="المبلغ"
+                label={t("المبلغ")}
                 type="number"
                 value={form.amount}
                 onChange={(v) => setForm((f) => ({ ...f, amount: v }))}
@@ -304,7 +304,7 @@ export default function AdminFinance() {
               />
 
               <Input
-                label="الضريبة"
+                label={t("الضريبة")}
                 type="number"
                 value={form.tax_amount}
                 onChange={(v) =>
@@ -313,7 +313,7 @@ export default function AdminFinance() {
               />
 
               <Input
-                label="طريقة الدفع"
+                label={t("طريقة الدفع")}
                 value={form.payment_method}
                 onChange={(v) =>
                   setForm((f) => ({ ...f, payment_method: v }))
@@ -322,7 +322,7 @@ export default function AdminFinance() {
               />
 
               <Input
-                label="المرجع"
+                label={t("المرجع")}
                 value={form.reference_no}
                 onChange={(v) =>
                   setForm((f) => ({ ...f, reference_no: v }))
@@ -330,9 +330,7 @@ export default function AdminFinance() {
               />
 
               <label className="md:col-span-2">
-                <span className="mb-2 block text-sm font-black text-slate-600">
-                  الوصف
-                </span>
+                <span className="mb-2 block text-sm font-black text-slate-600">{t("الوصف")}</span>
                 <textarea
                   rows="3"
                   value={form.description}
@@ -352,7 +350,7 @@ export default function AdminFinance() {
               disabled={saving}
               className="erp-btn-primary mt-5 w-full"
             >
-              {saving ? "جارٍ الحفظ..." : "حفظ المصروف"}
+              {t(saving ? "جارٍ الحفظ..." : "حفظ المصروف")}
             </button>
           </form>
 
@@ -373,11 +371,11 @@ export default function AdminFinance() {
                 <thead>
                   <tr>
                     <th className="p-3">رقم</th>
-                    <th className="p-3">التاريخ</th>
-                    <th className="p-3">الوصف</th>
-                    <th className="p-3">المشروع</th>
-                    <th className="p-3">المورد</th>
-                    <th className="p-3">الإجمالي</th>
+                    <th className="p-3">{t("التاريخ")}</th>
+                    <th className="p-3">{t("الوصف")}</th>
+                    <th className="p-3">{t("المشروع")}</th>
+                    <th className="p-3">{t("المورد")}</th>
+                    <th className="p-3">{t("الإجمالي")}</th>
                   </tr>
                 </thead>
                 <tbody>

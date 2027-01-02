@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaFloppyDisk,
@@ -22,6 +23,7 @@ const initialForm = {
 };
 
 export default function AdminServices() {
+  const { t, direction } = useLanguage();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [searchTerm, setSearchTerm] = useState("");
@@ -197,7 +199,7 @@ export default function AdminServices() {
           className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <h2 className="text-2xl font-black text-[#071d49]">
-            {form.id ? "تعديل الخدمة" : "إضافة خدمة"}
+            {t(form.id ? "تعديل الخدمة" : "إضافة خدمة")}
           </h2>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -227,7 +229,7 @@ export default function AdminServices() {
               }
             />
             <Field
-              label="رابط الصورة"
+              label={t("رابط الصورة")}
               value={form.image_url}
               dir="ltr"
               onChange={(value) =>
@@ -235,7 +237,7 @@ export default function AdminServices() {
               }
             />
             <Field
-              label="ترتيب الظهور"
+              label={t("ترتيب الظهور")}
               value={form.sort_order}
               type="number"
               onChange={(value) =>
@@ -243,9 +245,7 @@ export default function AdminServices() {
               }
             />
             <label>
-              <span className="mb-2 block font-bold text-slate-700">
-                الحالة
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("الحالة")}</span>
               <select
                 value={form.status}
                 onChange={(event) =>
@@ -256,8 +256,8 @@ export default function AdminServices() {
                 }
                 className="form-input"
               >
-                <option value="active">ظاهر</option>
-                <option value="inactive">مخفي</option>
+                <option value="active">{t("ظاهر")}</option>
+                <option value="inactive">{t("مخفي")}</option>
               </select>
             </label>
             <label className="md:col-span-2">
@@ -285,7 +285,7 @@ export default function AdminServices() {
               className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white disabled:opacity-60"
             >
               {form.id ? <FaFloppyDisk /> : <FaPlus />}
-              {saving ? "جارٍ الحفظ..." : "حفظ"}
+              {t(saving ? "جارٍ الحفظ..." : "حفظ")}
             </button>
 
             {form.id && (
@@ -293,9 +293,7 @@ export default function AdminServices() {
                 type="button"
                 onClick={() => setForm(initialForm)}
                 className="rounded-xl border border-slate-300 px-6 py-3 font-bold"
-              >
-                إلغاء التعديل
-              </button>
+              >{t("إلغاء التعديل")}</button>
             )}
           </div>
         </form>
@@ -321,7 +319,7 @@ export default function AdminServices() {
                 {item.title_ar}
               </h3>
               <p className="mt-4 leading-7 text-slate-600">
-                {item.description || "لا يوجد وصف."}
+                {t(item.description || "لا يوجد وصف.")}
               </p>
               <div className="mt-5 flex gap-3">
                 <button
@@ -329,17 +327,13 @@ export default function AdminServices() {
                   onClick={() => editItem(item)}
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-100 px-4 py-2 font-bold text-blue-800"
                 >
-                  <FaPen />
-                  تعديل
-                </button>
+                  <FaPen />{t("تعديل")}</button>
                 <button
                   type="button"
                   onClick={() => deleteItem(item)}
                   className="inline-flex items-center gap-2 rounded-xl bg-red-100 px-4 py-2 font-bold text-red-700"
                 >
-                  <FaTrash />
-                  حذف
-                </button>
+                  <FaTrash />{t("حذف")}</button>
               </div>
             </article>
           ))}
@@ -355,6 +349,7 @@ function Header({
   loading,
   onRefresh,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -371,9 +366,7 @@ function Header({
         disabled={loading}
         className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white disabled:opacity-60"
       >
-        <FaRotate />
-        تحديث
-      </button>
+        <FaRotate />{t("تحديث")}</button>
     </div>
   );
 }

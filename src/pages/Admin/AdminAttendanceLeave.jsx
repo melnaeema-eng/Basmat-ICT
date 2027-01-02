@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowRightFromBracket,
@@ -25,6 +26,7 @@ const statusNames = {
 };
 
 export default function AdminAttendanceLeave() {
+  const { t, direction } = useLanguage();
   const { hasPermission, adminProfile } = useAdminAuth();
   const canManage = adminProfile?.role === "admin" || hasPermission("hr");
 
@@ -180,13 +182,11 @@ export default function AdminAttendanceLeave() {
       : "—";
 
   return (
-    <div dir="rtl" className="px-4 py-8 md:px-8">
+    <div dir={direction} className="px-4 py-8 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              الحضور والإجازات
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("الحضور والإجازات")}</h1>
             <p className="mt-2 text-slate-600">
               تسجيل الدوام وطلبات الإجازة المرتبطة بملف الموظف.
             </p>
@@ -196,9 +196,7 @@ export default function AdminAttendanceLeave() {
             disabled={busy}
             className="rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
           >
-            <FaRotate className="ml-2 inline" />
-            تحديث
-          </button>
+            <FaRotate className="ml-2 inline" />{t("تحديث")}</button>
         </div>
 
         {message && (
@@ -235,9 +233,7 @@ export default function AdminAttendanceLeave() {
 
         <section className="mt-6 grid gap-6 xl:grid-cols-2">
           <form onSubmit={submitLeave} className="rounded-3xl border bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-black text-[#071d49]">
-              طلب إجازة
-            </h2>
+            <h2 className="text-2xl font-black text-[#071d49]">{t("طلب إجازة")}</h2>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               <label>
                 <b className="mb-2 block">نوع الإجازة</b>
@@ -252,7 +248,7 @@ export default function AdminAttendanceLeave() {
                 </select>
               </label>
               <label>
-                <b className="mb-2 block">من</b>
+                <b className="mb-2 block">{t("من")}</b>
                 <input
                   type="date"
                   value={leave.start_date}
@@ -262,7 +258,7 @@ export default function AdminAttendanceLeave() {
                 />
               </label>
               <label>
-                <b className="mb-2 block">إلى</b>
+                <b className="mb-2 block">{t("إلى")}</b>
                 <input
                   type="date"
                   value={leave.end_date}
@@ -284,15 +280,11 @@ export default function AdminAttendanceLeave() {
             <button
               disabled={busy}
               className="mt-5 rounded-xl bg-[#071d49] px-6 py-3 font-black text-white"
-            >
-              إرسال الطلب
-            </button>
+            >{t("إرسال الطلب")}</button>
           </form>
 
           <div className="rounded-3xl border bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-black text-[#071d49]">
-              طلباتي
-            </h2>
+            <h2 className="text-2xl font-black text-[#071d49]">{t("طلباتي")}</h2>
             <div className="mt-5 space-y-3">
               {myLeaves.length === 0 ? (
                 <p className="text-slate-500">لا توجد طلبات إجازة.</p>
@@ -304,8 +296,7 @@ export default function AdminAttendanceLeave() {
                       <span>{statusNames[r.status] || r.status}</span>
                     </div>
                     <div className="mt-2 text-sm text-slate-600">
-                      {r.start_date} → {r.end_date} • {r.days_count} يوم
-                    </div>
+                      {r.start_date} → {r.end_date} • {r.days_count} {t("يوم")}</div>
                   </div>
                 ))
               )}
@@ -323,12 +314,12 @@ export default function AdminAttendanceLeave() {
                 <table className="w-full min-w-[850px] text-right">
                   <thead>
                     <tr className="border-b">
-                      <th className="p-3">الموظف</th>
-                      <th className="p-3">النوع</th>
-                      <th className="p-3">الفترة</th>
-                      <th className="p-3">الأيام</th>
-                      <th className="p-3">الحالة</th>
-                      <th className="p-3">الإجراء</th>
+                      <th className="p-3">{t("الموظف")}</th>
+                      <th className="p-3">{t("النوع")}</th>
+                      <th className="p-3">{t("الفترة")}</th>
+                      <th className="p-3">{t("الأيام")}</th>
+                      <th className="p-3">{t("الحالة")}</th>
+                      <th className="p-3">{t("الإجراء")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -347,15 +338,11 @@ export default function AdminAttendanceLeave() {
                               <button
                                 onClick={() => review(r.id, "approved")}
                                 className="rounded-lg bg-green-100 px-3 py-2 font-bold text-green-800"
-                              >
-                                اعتماد
-                              </button>
+                              >{t("اعتماد")}</button>
                               <button
                                 onClick={() => review(r.id, "rejected")}
                                 className="rounded-lg bg-red-100 px-3 py-2 font-bold text-red-800"
-                              >
-                                رفض
-                              </button>
+                              >{t("رفض")}</button>
                             </div>
                           )}
                         </td>
@@ -374,11 +361,11 @@ export default function AdminAttendanceLeave() {
                 <table className="w-full min-w-[850px] text-right">
                   <thead>
                     <tr className="border-b">
-                      <th className="p-3">التاريخ</th>
-                      <th className="p-3">الموظف</th>
-                      <th className="p-3">الحضور</th>
+                      <th className="p-3">{t("التاريخ")}</th>
+                      <th className="p-3">{t("الموظف")}</th>
+                      <th className="p-3">{t("الحضور")}</th>
                       <th className="p-3">الانصراف</th>
-                      <th className="p-3">الحالة</th>
+                      <th className="p-3">{t("الحالة")}</th>
                     </tr>
                   </thead>
                   <tbody>

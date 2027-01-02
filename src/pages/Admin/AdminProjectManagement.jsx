@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowRight,
@@ -28,6 +29,7 @@ function createProjectNo() {
 }
 
 export default function AdminProjectManagement() {
+  const { t, direction } = useLanguage();
   const [projects, setProjects] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [opportunities, setOpportunities] = useState([]);
@@ -309,7 +311,7 @@ export default function AdminProjectManagement() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10 md:px-8"
     >
       <div className="mx-auto max-w-7xl">
@@ -329,9 +331,7 @@ export default function AdminProjectManagement() {
             onClick={loadData}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <Notice message={message} />
@@ -370,8 +370,8 @@ export default function AdminProjectManagement() {
                       </p>
 
                       <h3 className="mt-2 text-xl font-black text-[#071d49]">
-                        {quotation.subject ||
-                          "عرض سعر"}
+                        {t(quotation.subject ||
+                          "عرض سعر")}
                       </h3>
 
                       <p className="mt-2 text-slate-500">
@@ -381,9 +381,7 @@ export default function AdminProjectManagement() {
                     </div>
 
                     <span className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-2 font-black text-green-800">
-                      <FaCheck />
-                      مقبول
-                    </span>
+                      <FaCheck />{t("مقبول")}</span>
                   </div>
 
                   <p
@@ -411,10 +409,10 @@ export default function AdminProjectManagement() {
                     className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-5 py-3 font-black text-white disabled:opacity-60"
                   >
                     <FaArrowRight />
-                    {convertingId ===
+                    {t(convertingId ===
                     quotation.id
                       ? "جارٍ التحويل..."
-                      : "تحويل إلى مشروع"}
+                      : "تحويل إلى مشروع")}
                   </button>
                 </article>
               )
@@ -442,7 +440,7 @@ export default function AdminProjectManagement() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <Input
-              label="اسم المشروع"
+              label={t("اسم المشروع")}
               value={form.project_name}
               onChange={(v) =>
                 setField(
@@ -453,7 +451,7 @@ export default function AdminProjectManagement() {
             />
 
             <Select
-              label="العميل"
+              label={t("العميل")}
               value={form.customer_id}
               onChange={(v) =>
                 setField(
@@ -472,7 +470,7 @@ export default function AdminProjectManagement() {
             />
 
             <Select
-              label="الفرصة الرابحة"
+              label={t("الفرصة الرابحة")}
               value={form.opportunity_id}
               onChange={(v) =>
                 setField(
@@ -518,7 +516,7 @@ export default function AdminProjectManagement() {
             />
 
             <Select
-              label="مدير المشروع"
+              label={t("مدير المشروع")}
               value={
                 form.project_manager_id
               }
@@ -538,7 +536,7 @@ export default function AdminProjectManagement() {
             />
 
             <Input
-              label="قيمة المشروع"
+              label={t("قيمة المشروع")}
               type="number"
               value={
                 form.contract_value
@@ -552,7 +550,7 @@ export default function AdminProjectManagement() {
             />
 
             <Input
-              label="تاريخ البداية"
+              label={t("تاريخ البداية")}
               type="date"
               value={form.start_date}
               onChange={(v) =>
@@ -564,7 +562,7 @@ export default function AdminProjectManagement() {
             />
 
             <Input
-              label="النهاية المستهدفة"
+              label={t("النهاية المستهدفة")}
               type="date"
               value={
                 form.target_end_date
@@ -578,9 +576,7 @@ export default function AdminProjectManagement() {
             />
 
             <label className="md:col-span-2 xl:col-span-4">
-              <span className="mb-2 block font-bold text-slate-700">
-                نطاق العمل
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("نطاق العمل")}</span>
 
               <textarea
                 rows={4}
@@ -602,9 +598,9 @@ export default function AdminProjectManagement() {
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white disabled:opacity-60"
           >
             <FaPlus />
-            {saving
+            {t(saving
               ? "جارٍ الحفظ..."
-              : "إنشاء مشروع يدوي"}
+              : "إنشاء مشروع يدوي")}
           </button>
         </form>
 
@@ -633,11 +629,11 @@ export default function AdminProjectManagement() {
                     </h2>
 
                     <p className="mt-2 text-slate-500">
-                      {project.customer
+                      {t(project.customer
                         ?.company_name ||
                         project.customer
                           ?.name ||
-                        "بدون عميل"}
+                        "بدون عميل")}
                     </p>
 
                     {project.quotation
@@ -662,9 +658,7 @@ export default function AdminProjectManagement() {
 
                 <div className="mt-6">
                   <div className="flex justify-between text-sm font-bold">
-                    <span>
-                      التقدم
-                    </span>
+                    <span>{t("التقدم")}</span>
                     <span>
                       {project.progress}%
                     </span>
@@ -748,19 +742,16 @@ export default function AdminProjectManagement() {
                   SAR
                 </p>
 
-                <p className="mt-2 text-sm text-slate-500">
-                  مدير المشروع:{" "}
-                  {project.manager
+                <p className="mt-2 text-sm text-slate-500">{t("مدير المشروع:")}{" "}
+                  {t(project.manager
                     ?.full_name ||
-                    "غير معين"}
+                    "غير معين")}
                 </p>
 
                 <Link
                   to={`/admin/project-commercial?project=${project.id}`}
                   className="mt-5 inline-block rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
-                >
-                  العقد والمهام والمالية
-                </Link>
+                >{t("العقد والمهام والمالية")}</Link>
               </article>
             )
           )}

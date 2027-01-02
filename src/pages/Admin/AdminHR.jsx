@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaCircleCheck,
@@ -22,6 +23,7 @@ const emptyForm = {
 };
 
 export default function AdminHR() {
+  const { t, direction } = useLanguage();
   const [rows, setRows] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [lookup, setLookup] = useState(null);
@@ -352,14 +354,12 @@ export default function AdminHR() {
   }, [rows, search]);
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="flex items-center gap-3 text-4xl font-black text-[#071d49]">
-              <FaUserGroup />
-              الموارد البشرية
-            </h1>
+              <FaUserGroup />{t("الموارد البشرية")}</h1>
 
             <p className="mt-3 text-slate-600">
               الموظف يحتفظ بنفس رقم الموظف عند التعطيل أو العودة للعمل.
@@ -370,9 +370,7 @@ export default function AdminHR() {
             onClick={load}
             className="rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
           >
-            <FaRotate className="inline ml-2" />
-            تحديث
-          </button>
+            <FaRotate className="inline ml-2" />{t("تحديث")}</button>
         </div>
 
         {message && (
@@ -386,20 +384,18 @@ export default function AdminHR() {
           className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <h2 className="text-2xl font-black text-[#071d49]">
-            {editingId
+            {t(editingId
               ? `تعديل الموظف ${
                   lookup?.employee_code
                     ? `— ${lookup.employee_code}`
                     : ""
                 }`
-              : "توظيف مستخدم"}
+              : "توظيف مستخدم")}
           </h2>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <label>
-              <span className="mb-2 block font-bold">
-                البريد الإلكتروني
-              </span>
+              <span className="mb-2 block font-bold">{t("البريد الإلكتروني")}</span>
 
               <div className="flex gap-2">
                 <input
@@ -432,7 +428,7 @@ export default function AdminHR() {
             </label>
 
             <Field
-              label="الاسم الكامل"
+              label={t("الاسم الكامل")}
               value={form.full_name}
               onChange={(value) =>
                 setForm((current) => ({
@@ -444,7 +440,7 @@ export default function AdminHR() {
             />
 
             <Field
-              label="الجوال"
+              label={t("الجوال")}
               value={form.phone}
               dir="ltr"
               placeholder="05xxxxxxxx"
@@ -457,7 +453,7 @@ export default function AdminHR() {
             />
 
             <Field
-              label="القسم"
+              label={t("القسم")}
               value={form.department}
               onChange={(value) =>
                 setForm((current) => ({
@@ -468,7 +464,7 @@ export default function AdminHR() {
             />
 
             <Field
-              label="المسمى الوظيفي"
+              label={t("المسمى الوظيفي")}
               value={form.job_title}
               onChange={(value) =>
                 setForm((current) => ({
@@ -514,9 +510,7 @@ export default function AdminHR() {
 
             {editingId && (
               <label>
-                <span className="mb-2 block font-bold">
-                  الحالة
-                </span>
+                <span className="mb-2 block font-bold">{t("الحالة")}</span>
 
                 <select
                   value={form.status}
@@ -528,9 +522,9 @@ export default function AdminHR() {
                   }
                   className="w-full rounded-xl border border-slate-300 p-3"
                 >
-                  <option value="active">نشط</option>
-                  <option value="inactive">معطل</option>
-                  <option value="archived">مؤرشف</option>
+                  <option value="active">{t("نشط")}</option>
+                  <option value="inactive">{t("معطل")}</option>
+                  <option value="archived">{t("مؤرشف")}</option>
                 </select>
               </label>
             )}
@@ -577,9 +571,7 @@ export default function AdminHR() {
             </div>
 
             <label className="md:col-span-2 xl:col-span-3">
-              <span className="mb-2 block font-bold">
-                ملاحظات
-              </span>
+              <span className="mb-2 block font-bold">{t("ملاحظات")}</span>
 
               <textarea
                 rows="3"
@@ -600,11 +592,11 @@ export default function AdminHR() {
               disabled={saving}
               className="rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white"
             >
-              {saving
+              {t(saving
                 ? "جارٍ الحفظ..."
                 : editingId
                 ? "حفظ التعديل"
-                : "توظيف"}
+                : "توظيف")}
             </button>
 
             {editingId && (
@@ -612,9 +604,7 @@ export default function AdminHR() {
                 type="button"
                 onClick={resetForm}
                 className="rounded-xl bg-slate-100 px-6 py-3 font-black"
-              >
-                إلغاء
-              </button>
+              >{t("إلغاء")}</button>
             )}
           </div>
         </form>
@@ -638,30 +628,26 @@ export default function AdminHR() {
               <thead>
                 <tr className="border-b text-slate-500">
                   <th className="p-3">رقم الموظف</th>
-                  <th className="p-3">الموظف</th>
-                  <th className="p-3">الجوال</th>
-                  <th className="p-3">القسم</th>
+                  <th className="p-3">{t("الموظف")}</th>
+                  <th className="p-3">{t("الجوال")}</th>
+                  <th className="p-3">{t("القسم")}</th>
                   <th className="p-3">المسمى</th>
-                  <th className="p-3">الحالة</th>
-                  <th className="p-3">الإجراءات</th>
+                  <th className="p-3">{t("الحالة")}</th>
+                  <th className="p-3">{t("الإجراءات")}</th>
                 </tr>
               </thead>
 
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="7" className="p-8 text-center">
-                      جارٍ التحميل...
-                    </td>
+                    <td colSpan="7" className="p-8 text-center">{t("جارٍ التحميل...")}</td>
                   </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
                     <td
                       colSpan="7"
                       className="p-8 text-center text-slate-500"
-                    >
-                      لا توجد بيانات.
-                    </td>
+                    >{t("لا توجد بيانات.")}</td>
                   </tr>
                 ) : (
                   filtered.map((row) => (
@@ -716,7 +702,7 @@ export default function AdminHR() {
                           <button
                             type="button"
                             onClick={() => edit(row)}
-                            title="تعديل"
+                            title={t("تعديل")}
                             className="rounded-lg bg-blue-100 p-3 text-blue-800"
                           >
                             <FaPen />
@@ -728,7 +714,7 @@ export default function AdminHR() {
                               onClick={() =>
                                 changeStatus(row, "active")
                               }
-                              title="إعادة تفعيل"
+                              title={t("إعادة تفعيل")}
                               className="rounded-lg bg-green-100 p-3 text-green-800"
                             >
                               <FaCircleCheck />
@@ -741,7 +727,7 @@ export default function AdminHR() {
                               onClick={() =>
                                 changeStatus(row, "inactive")
                               }
-                              title="تعطيل مؤقت"
+                              title={t("تعطيل مؤقت")}
                               className="rounded-lg bg-amber-100 p-3 text-amber-800"
                             >
                               <FaUserSlash />

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useState } from "react";
 import {
   FaEnvelope,
@@ -13,6 +14,7 @@ import {
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 
 export default function AdminLogin() {
+  const { t, direction } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -124,7 +126,7 @@ export default function AdminLogin() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#03152f] px-4 py-12"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.28),transparent_35%),radial-gradient(circle_at_80%_70%,rgba(14,165,233,0.18),transparent_38%)]" />
@@ -133,28 +135,24 @@ export default function AdminLogin() {
         <div className="text-center">
           <img
             src="/logo.png"
-            alt="بصمة النوابغ"
+            alt={t("بصمة النوابغ")}
             className="mx-auto h-24 w-24 rounded-full bg-white object-contain shadow-lg"
           />
 
-          <h1 className="mt-6 text-3xl font-black text-[#071d49]">
-            دخول لوحة الإدارة
-          </h1>
+          <h1 className="mt-6 text-3xl font-black text-[#071d49]">{t("دخول لوحة الإدارة")}</h1>
 
-          <p className="mt-3 leading-7 text-slate-600">
-            الوصول مخصص للمستخدمين الإداريين المصرح لهم.
-          </p>
+          <p className="mt-3 leading-7 text-slate-600">{t("الوصول مخصص للمستخدمين الإداريين المصرح لهم.")}</p>
         </div>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
         {infoMessage && (
           <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-4 text-green-800">
-            {infoMessage}
+            {t(infoMessage)}
           </div>
         )}
 
@@ -163,9 +161,7 @@ export default function AdminLogin() {
           className="mt-8 space-y-5"
         >
           <label>
-            <span className="mb-2 block font-bold text-slate-700">
-              البريد الإلكتروني
-            </span>
+            <span className="mb-2 block font-bold text-slate-700">{t("البريد الإلكتروني")}</span>
 
             <div className="relative">
               <FaEnvelope className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -186,9 +182,7 @@ export default function AdminLogin() {
           </label>
 
           <label>
-            <span className="mb-2 block font-bold text-slate-700">
-              كلمة المرور
-            </span>
+            <span className="mb-2 block font-bold text-slate-700">{t("كلمة المرور")}</span>
 
             <div className="relative">
               <FaLock className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -213,9 +207,9 @@ export default function AdminLogin() {
           >
             <FaRightToBracket />
 
-            {submitting
+            {t(submitting
               ? "جارٍ تسجيل الدخول..."
-              : "دخول الإدارة"}
+              : "دخول الإدارة")}
           </button>
 
           <button
@@ -224,9 +218,9 @@ export default function AdminLogin() {
             disabled={resetting}
             className="w-full font-bold text-blue-700 disabled:opacity-60"
           >
-            {resetting
+            {t(resetting
               ? "جارٍ إرسال الرابط..."
-              : "نسيت كلمة المرور؟"}
+              : "نسيت كلمة المرور؟")}
           </button>
         </form>
       </div>

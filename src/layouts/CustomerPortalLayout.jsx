@@ -1,3 +1,4 @@
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 import {
   FaBell,
   FaFileInvoiceDollar,
@@ -18,6 +19,7 @@ import {
 import { useCustomerAuth } from "../contexts/CustomerAuthContext";
 
 export default function CustomerPortalLayout() {
+  const { t, direction } = useLanguage();
   const {
     profile,
     canAccessAdmin,
@@ -36,7 +38,7 @@ export default function CustomerPortalLayout() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="min-h-screen bg-slate-100"
     >
       <header className="border-b border-slate-200 bg-[#071d49] text-white">
@@ -44,14 +46,12 @@ export default function CustomerPortalLayout() {
           <div className="flex items-center gap-4">
             <img
               src="/logo.png"
-              alt="بصمة النوابغ"
+              alt={t("بصمة النوابغ")}
               className="h-14 w-14 rounded-full bg-white object-contain"
             />
 
             <div>
-              <h1 className="text-xl font-black">
-                بوابة عملاء بصمة النوابغ
-              </h1>
+              <h1 className="text-xl font-black">{t("بوابة عملاء بصمة النوابغ")}</h1>
 
               <p className="mt-1 text-sm text-blue-200">
                 {profile?.customer?.company_name ||
@@ -67,9 +67,7 @@ export default function CustomerPortalLayout() {
               onClick={() => navigate("/")}
               className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 font-black transition hover:bg-white/20"
             >
-              <FaHouse />
-              العودة إلى الموقع
-            </button>
+              <FaHouse />{t("العودة إلى الموقع")}</button>
 
             {canAccessAdmin && (
               <button
@@ -77,9 +75,7 @@ export default function CustomerPortalLayout() {
                 onClick={() => navigate("/admin")}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-4 py-3 font-black text-white shadow-lg transition hover:bg-orange-600"
               >
-                <FaShieldHalved />
-                لوحة الإدارة
-              </button>
+                <FaShieldHalved />{t("لوحة الإدارة")}</button>
             )}
 
             <button
@@ -87,9 +83,7 @@ export default function CustomerPortalLayout() {
               onClick={handleSignOut}
               className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-black text-white shadow-lg transition hover:bg-red-700"
             >
-              <FaRightFromBracket />
-              تسجيل الخروج
-            </button>
+              <FaRightFromBracket />{t("تسجيل الخروج")}</button>
           </div>
         </div>
       </header>
@@ -99,56 +93,56 @@ export default function CustomerPortalLayout() {
           <PortalLink
             to="/portal"
             icon={<FaHouse />}
-            label="الرئيسية"
+            label={t("الرئيسية")}
             end
           />
 
           <PortalLink
             to="/portal/requests"
             icon={<FaListCheck />}
-            label="طلباتي"
+            label={t("طلباتي")}
           />
 
           <PortalLink
             to="/portal/quotations"
             icon={<FaFileInvoiceDollar />}
-            label="عروض الأسعار"
+            label={t("عروض الأسعار")}
           />
 
           <PortalLink
             to="/portal/projects"
             icon={<FaFolderOpen />}
-            label="المشاريع"
+            label={t("المشاريع")}
           />
 
           <PortalLink
             to="/portal/invoices"
             icon={<FaFileInvoiceDollar />}
-            label="الفواتير"
+            label={t("الفواتير")}
           />
 
           <PortalLink
             to="/portal/documents"
             icon={<FaFolderOpen />}
-            label="المستندات"
+            label={t("المستندات")}
           />
 
           <PortalLink
             to="/portal/support"
             icon={<FaHeadset />}
-            label="الدعم"
+            label={t("الدعم")}
           />
 
           <PortalLink
             to="/portal/notifications"
             icon={<FaBell />}
-            label="الإشعارات"
+            label={t("الإشعارات")}
           />
 
           <PortalLink
             to="/portal/history"
             icon={<FaClockRotateLeft />}
-            label="السجل"
+            label={t("السجل")}
           />
         </div>
       </nav>
@@ -166,6 +160,7 @@ function PortalLink({
   label,
   end,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <NavLink
       to={to}
@@ -180,7 +175,7 @@ function PortalLink({
       }
     >
       {icon}
-      {label}
+      {t(label)}
     </NavLink>
   );
 }

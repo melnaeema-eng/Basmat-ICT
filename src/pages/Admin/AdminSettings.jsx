@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import { FaFloppyDisk } from "react-icons/fa6";
 
@@ -22,6 +23,7 @@ const defaultSettings = {
 };
 
 export default function AdminSettings() {
+  const { t, direction } = useLanguage();
   const [settings, setSettings] =
     useState(defaultSettings);
   const [loading, setLoading] = useState(true);
@@ -165,7 +167,7 @@ export default function AdminSettings() {
                 }
               />
               <Field
-                label="الهاتف"
+                label={t("الهاتف")}
                 value={settings.phone}
                 dir="ltr"
                 onChange={(value) =>
@@ -173,7 +175,7 @@ export default function AdminSettings() {
                 }
               />
               <Field
-                label="واتساب"
+                label={t("واتساب")}
                 value={settings.whatsapp}
                 dir="ltr"
                 onChange={(value) =>
@@ -181,7 +183,7 @@ export default function AdminSettings() {
                 }
               />
               <Field
-                label="البريد"
+                label={t("البريد")}
                 value={settings.email}
                 type="email"
                 dir="ltr"
@@ -199,7 +201,7 @@ export default function AdminSettings() {
               />
               <div className="md:col-span-2">
                 <Field
-                  label="العنوان"
+                  label={t("العنوان")}
                   value={settings.address}
                   onChange={(value) =>
                     updateField("address", value)
@@ -299,9 +301,9 @@ export default function AdminSettings() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-7 py-4 font-black text-white disabled:opacity-60"
           >
             <FaFloppyDisk />
-            {saving
+            {t(saving
               ? "جارٍ الحفظ..."
-              : "حفظ الإعدادات"}
+              : "حفظ الإعدادات")}
           </button>
         </form>
       </div>

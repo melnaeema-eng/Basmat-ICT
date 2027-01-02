@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import {
   FaCalendarCheck,
@@ -9,6 +10,7 @@ import {
 import { supabase } from "../../lib/supabase";
 
 export default function AdminSalesDashboard() {
+  const { t, direction } = useLanguage();
   const [data, setData] = useState({
     customers: [],
     opportunities: [],
@@ -75,7 +77,7 @@ export default function AdminSalesDashboard() {
   ).length;
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <h1 className="text-4xl font-black text-[#071d49]">
           CRM Dashboard
@@ -93,7 +95,7 @@ export default function AdminSalesDashboard() {
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           <Metric
             icon={<FaUsers />}
-            label="العملاء"
+            label={t("العملاء")}
             value={data.customers.length}
           />
           <Metric

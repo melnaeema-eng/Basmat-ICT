@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { Navigate } from "react-router-dom";
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 
@@ -5,6 +6,7 @@ export default function RequireAdminPermission({
   permission,
   children,
 }) {
+  const { t, direction } = useLanguage();
   const {
     loading,
     isAuthenticated,
@@ -13,9 +15,7 @@ export default function RequireAdminPermission({
 
   if (loading) {
     return (
-      <div className="p-8 text-center">
-        جارٍ التحقق من الصلاحيات...
-      </div>
+      <div className="p-8 text-center">{t("جارٍ التحقق من الصلاحيات...")}</div>
     );
   }
 

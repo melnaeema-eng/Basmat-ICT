@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaEnvelope,
@@ -15,6 +16,7 @@ const statusLabels = {
 };
 
 export default function AdminContacts() {
+  const { t, direction } = useLanguage();
   const [messages, setMessages] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
@@ -97,9 +99,7 @@ export default function AdminContacts() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              رسائل التواصل
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("رسائل التواصل")}</h1>
 
             <p className="mt-3 text-slate-600">
               عرض الرسائل الواردة من نموذج التواصل في الموقع.
@@ -113,7 +113,7 @@ export default function AdminContacts() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white transition hover:bg-[#0d2d69] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <FaRotate />
-            {loading ? "جارٍ التحديث..." : "تحديث"}
+            {t(loading ? "جارٍ التحديث..." : "تحديث")}
           </button>
         </div>
 
@@ -157,29 +157,29 @@ export default function AdminContacts() {
                     </h2>
 
                     <p className="mt-1 text-slate-500">
-                      {message.company ||
-                        "بدون اسم شركة"}
+                      {t(message.company ||
+                        "بدون اسم شركة")}
                     </p>
                   </div>
 
                   <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-black text-blue-800">
-                    {statusLabels[message.status] ||
+                    {t(statusLabels[message.status] ||
                       message.status ||
-                      "جديد"}
+                      "جديد")}
                   </span>
                 </div>
 
                 <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                   <InfoItem
                     icon={<FaPhone />}
-                    label="الجوال"
+                    label={t("الجوال")}
                     value={message.phone}
                     href={`tel:${message.phone}`}
                   />
 
                   <InfoItem
                     icon={<FaEnvelope />}
-                    label="البريد"
+                    label={t("البريد")}
                     value={message.email}
                     href={`mailto:${message.email}`}
                   />
@@ -190,7 +190,7 @@ export default function AdminContacts() {
                   />
 
                   <InfoItem
-                    label="التاريخ"
+                    label={t("التاريخ")}
                     value={formatDate(
                       message.created_at
                     )}

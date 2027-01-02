@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowDown,
@@ -63,6 +64,7 @@ const moveEmpty = {
 };
 
 export default function AdminInventoryAssets() {
+  const { t, direction } = useLanguage();
   const [warehouses, setWarehouses] = useState([]);
   const [items, setItems] = useState([]);
   const [transactions, setTransactions] = useState([]);
@@ -367,7 +369,7 @@ export default function AdminInventoryAssets() {
   }, [items, assets]);
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
@@ -378,9 +380,7 @@ export default function AdminInventoryAssets() {
             </p>
           </div>
           <button onClick={load} disabled={loading} className="erp-btn-secondary">
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         {message && (
@@ -390,11 +390,11 @@ export default function AdminInventoryAssets() {
         )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
-          <Metric title="الأصناف" value={stats.items} icon={<FaBoxesStacked />} />
+          <Metric title={t("الأصناف")} value={stats.items} icon={<FaBoxesStacked />} />
           <Metric title="تحت حد الطلب" value={stats.lowStock} icon={<FaArrowDown />} />
-          <Metric title="قيمة المخزون" value={money(stats.stockValue)} suffix="SAR" icon={<FaWarehouse />} />
-          <Metric title="الأصول" value={stats.assets} icon={<FaLaptop />} />
-          <Metric title="قيمة الأصول" value={money(stats.assetValue)} suffix="SAR" icon={<FaBuilding />} />
+          <Metric title={t("قيمة المخزون")} value={money(stats.stockValue)} suffix="SAR" icon={<FaWarehouse />} />
+          <Metric title={t("الأصول")} value={stats.assets} icon={<FaLaptop />} />
+          <Metric title={t("قيمة الأصول")} value={money(stats.assetValue)} suffix="SAR" icon={<FaBuilding />} />
           <Metric title="عهد / مشاريع" value={stats.assigned} icon={<FaClipboardList />} />
         </div>
 
@@ -460,9 +460,9 @@ export default function AdminInventoryAssets() {
                   <div key={a.id} className="rounded-xl border border-slate-100 bg-[#fbfcfd] p-3">
                     <p className="font-black text-[#0f2747]">{maps.asset[a.asset_id] || a.asset_id}</p>
                     <p className="mt-1 text-xs text-slate-400">
-                      {a.employee_id
+                      {t(a.employee_id
                         ? maps.employee[a.employee_id]
-                        : maps.project[a.project_id] || "مشروع"}
+                        : maps.project[a.project_id] || "مشروع")}
                     </p>
                   </div>
                 ))}
@@ -477,18 +477,18 @@ export default function AdminInventoryAssets() {
               <Title icon={<FaWarehouse />} title="إضافة مستودع" />
               <div className="mt-5 grid gap-4">
                 <Input label="اسم المستودع" value={warehouseForm.name} onChange={(v) => setWarehouseForm((f) => ({ ...f, name: v }))} required />
-                <Input label="المدينة" value={warehouseForm.city} onChange={(v) => setWarehouseForm((f) => ({ ...f, city: v }))} />
-                <Input label="الموقع" value={warehouseForm.location} onChange={(v) => setWarehouseForm((f) => ({ ...f, location: v }))} />
+                <Input label={t("المدينة")} value={warehouseForm.city} onChange={(v) => setWarehouseForm((f) => ({ ...f, city: v }))} />
+                <Input label={t("الموقع")} value={warehouseForm.location} onChange={(v) => setWarehouseForm((f) => ({ ...f, location: v }))} />
                 <Select label="مسؤول المستودع" value={warehouseForm.manager_employee_id} onChange={(v) => setWarehouseForm((f) => ({ ...f, manager_employee_id: v }))}>
-                  <option value="">غير محدد</option>
+                  <option value="">{t("غير محدد")}</option>
                   {employees.map((e) => <option key={e.id} value={e.id}>{e.employee_code} — {e.full_name}</option>)}
                 </Select>
               </div>
-              <button disabled={busy} className="erp-btn-primary mt-5"><FaPlus /> إضافة</button>
+              <button disabled={busy} className="erp-btn-primary mt-5"><FaPlus /> {t("إضافة")}</button>
             </form>
 
             <SimpleTable
-              title="المستودعات"
+              title={t("المستودعات")}
               headers={["الرقم","الاسم","المدينة","المسؤول","الحالة"]}
               rows={warehouses.map((w) => [
                 w.warehouse_no,
@@ -506,19 +506,19 @@ export default function AdminInventoryAssets() {
             <form onSubmit={addItem} className="erp-card p-6">
               <Title icon={<FaBoxesStacked />} title="إضافة صنف" />
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <Input label="اسم الصنف" value={itemForm.name} onChange={(v) => setItemForm((f) => ({ ...f, name: v }))} required />
+                <Input label={t("اسم الصنف")} value={itemForm.name} onChange={(v) => setItemForm((f) => ({ ...f, name: v }))} required />
                 <Input label="SKU" value={itemForm.sku} onChange={(v) => setItemForm((f) => ({ ...f, sku: v }))} />
-                <Input label="التصنيف" value={itemForm.category} onChange={(v) => setItemForm((f) => ({ ...f, category: v }))} />
-                <Input label="الوحدة" value={itemForm.unit} onChange={(v) => setItemForm((f) => ({ ...f, unit: v }))} />
-                <Select label="المستودع" value={itemForm.warehouse_id} onChange={(v) => setItemForm((f) => ({ ...f, warehouse_id: v }))}>
-                  <option value="">غير محدد</option>
+                <Input label={t("التصنيف")} value={itemForm.category} onChange={(v) => setItemForm((f) => ({ ...f, category: v }))} />
+                <Input label={t("الوحدة")} value={itemForm.unit} onChange={(v) => setItemForm((f) => ({ ...f, unit: v }))} />
+                <Select label={t("المستودع")} value={itemForm.warehouse_id} onChange={(v) => setItemForm((f) => ({ ...f, warehouse_id: v }))}>
+                  <option value="">{t("غير محدد")}</option>
                   {warehouses.map((w) => <option key={w.id} value={w.id}>{w.warehouse_no} — {w.name}</option>)}
                 </Select>
-                <Select label="المورد" value={itemForm.supplier_id} onChange={(v) => setItemForm((f) => ({ ...f, supplier_id: v }))}>
-                  <option value="">غير محدد</option>
+                <Select label={t("المورد")} value={itemForm.supplier_id} onChange={(v) => setItemForm((f) => ({ ...f, supplier_id: v }))}>
+                  <option value="">{t("غير محدد")}</option>
                   {suppliers.filter((s) => s.status === "active").map((s) => <option key={s.id} value={s.id}>{s.supplier_no} — {s.name}</option>)}
                 </Select>
-                <Input label="حد إعادة الطلب" type="number" value={itemForm.reorder_level} onChange={(v) => setItemForm((f) => ({ ...f, reorder_level: v }))} />
+                <Input label={t("حد إعادة الطلب")} type="number" value={itemForm.reorder_level} onChange={(v) => setItemForm((f) => ({ ...f, reorder_level: v }))} />
                 <Input label="تكلفة ابتدائية" type="number" value={itemForm.average_cost} onChange={(v) => setItemForm((f) => ({ ...f, average_cost: v }))} />
               </div>
               <label className="mt-4 flex items-center gap-3 text-sm font-black text-slate-600">
@@ -531,7 +531,7 @@ export default function AdminInventoryAssets() {
             <div className="erp-card overflow-x-auto p-6">
               <Title icon={<FaBoxesStacked />} title="بطاقة الأصناف" />
               <table className="mt-5 w-full min-w-[900px] text-right">
-                <thead><tr><th className="p-3">الصنف</th><th className="p-3">SKU</th><th className="p-3">المستودع</th><th className="p-3">الرصيد</th><th className="p-3">حد الطلب</th><th className="p-3">متوسط التكلفة</th></tr></thead>
+                <thead><tr><th className="p-3">{t("الصنف")}</th><th className="p-3">SKU</th><th className="p-3">{t("المستودع")}</th><th className="p-3">{t("الرصيد")}</th><th className="p-3">حد الطلب</th><th className="p-3">{t("متوسط التكلفة")}</th></tr></thead>
                 <tbody>
                   {items.map((i) => (
                     <tr key={i.id} className="border-t border-slate-100">
@@ -552,9 +552,9 @@ export default function AdminInventoryAssets() {
         {tab === "stock" && (
           <div className="mt-6 grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
             <form onSubmit={moveStock} className="erp-card p-6">
-              <Title icon={<FaArrowUp />} title="حركة مخزون" />
+              <Title icon={<FaArrowUp />} title={t("حركة مخزون")} />
               <div className="mt-5 grid gap-4">
-                <Select label="الصنف" value={moveForm.item_id} onChange={(v) => setMoveForm((f) => ({ ...f, item_id: v }))}>
+                <Select label={t("الصنف")} value={moveForm.item_id} onChange={(v) => setMoveForm((f) => ({ ...f, item_id: v }))}>
                   <option value="">اختر الصنف</option>
                   {items.map((i) => <option key={i.id} value={i.id}>{i.item_no} — {i.name}</option>)}
                 </Select>
@@ -564,17 +564,17 @@ export default function AdminInventoryAssets() {
                   <option value="adjustment_in">تسوية زيادة</option>
                   <option value="adjustment_out">تسوية نقص</option>
                 </Select>
-                <Input label="الكمية" type="number" value={moveForm.quantity} onChange={(v) => setMoveForm((f) => ({ ...f, quantity: v }))} required />
+                <Input label={t("الكمية")} type="number" value={moveForm.quantity} onChange={(v) => setMoveForm((f) => ({ ...f, quantity: v }))} required />
                 <Input label="تكلفة الوحدة" type="number" value={moveForm.unit_cost} onChange={(v) => setMoveForm((f) => ({ ...f, unit_cost: v }))} />
-                <Select label="المشروع" value={moveForm.project_id} onChange={(v) => setMoveForm((f) => ({ ...f, project_id: v }))}>
-                  <option value="">بدون مشروع</option>
+                <Select label={t("المشروع")} value={moveForm.project_id} onChange={(v) => setMoveForm((f) => ({ ...f, project_id: v }))}>
+                  <option value="">{t("بدون مشروع")}</option>
                   {projects.map((p) => <option key={p.id} value={p.id}>{p.project_no || ""} — {p.project_name || ""}</option>)}
                 </Select>
-                <Select label="أمر الشراء" value={moveForm.purchase_order_id} onChange={(v) => setMoveForm((f) => ({ ...f, purchase_order_id: v }))}>
-                  <option value="">بدون PO</option>
+                <Select label={t("أمر الشراء")} value={moveForm.purchase_order_id} onChange={(v) => setMoveForm((f) => ({ ...f, purchase_order_id: v }))}>
+                  <option value="">{t("بدون PO")}</option>
                   {pos.map((p) => <option key={p.id} value={p.id}>{p.po_no} — {p.vendor_name}</option>)}
                 </Select>
-                <Input label="المرجع" value={moveForm.reference_no} onChange={(v) => setMoveForm((f) => ({ ...f, reference_no: v }))} />
+                <Input label={t("المرجع")} value={moveForm.reference_no} onChange={(v) => setMoveForm((f) => ({ ...f, reference_no: v }))} />
               </div>
               <button disabled={busy} className="erp-btn-primary mt-5">تسجيل الحركة</button>
             </form>
@@ -582,7 +582,7 @@ export default function AdminInventoryAssets() {
             <div className="erp-card overflow-x-auto p-6">
               <Title icon={<FaClipboardList />} title="آخر حركات المخزون" />
               <table className="mt-5 w-full min-w-[850px] text-right">
-                <thead><tr><th className="p-3">الحركة</th><th className="p-3">الصنف</th><th className="p-3">النوع</th><th className="p-3">الكمية</th><th className="p-3">المشروع</th><th className="p-3">التاريخ</th></tr></thead>
+                <thead><tr><th className="p-3">{t("الحركة")}</th><th className="p-3">{t("الصنف")}</th><th className="p-3">{t("النوع")}</th><th className="p-3">{t("الكمية")}</th><th className="p-3">{t("المشروع")}</th><th className="p-3">{t("التاريخ")}</th></tr></thead>
                 <tbody>
                   {transactions.map((t) => (
                     <tr key={t.id} className="border-t border-slate-100">
@@ -605,34 +605,34 @@ export default function AdminInventoryAssets() {
             <form onSubmit={addAsset} className="erp-card p-6">
               <Title icon={<FaLaptop />} title="تسجيل أصل" />
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <Input label="اسم الأصل" value={assetForm.asset_name} onChange={(v) => setAssetForm((f) => ({ ...f, asset_name: v }))} required />
-                <Input label="التصنيف" value={assetForm.category} onChange={(v) => setAssetForm((f) => ({ ...f, category: v }))} />
+                <Input label={t("اسم الأصل")} value={assetForm.asset_name} onChange={(v) => setAssetForm((f) => ({ ...f, asset_name: v }))} required />
+                <Input label={t("التصنيف")} value={assetForm.category} onChange={(v) => setAssetForm((f) => ({ ...f, category: v }))} />
                 <Input label="Serial Number" value={assetForm.serial_number} onChange={(v) => setAssetForm((f) => ({ ...f, serial_number: v }))} />
                 <Input label="الشركة المصنعة" value={assetForm.manufacturer} onChange={(v) => setAssetForm((f) => ({ ...f, manufacturer: v }))} />
                 <Input label="الموديل" value={assetForm.model} onChange={(v) => setAssetForm((f) => ({ ...f, model: v }))} />
                 <Input label="تكلفة الشراء" type="number" value={assetForm.purchase_cost} onChange={(v) => setAssetForm((f) => ({ ...f, purchase_cost: v }))} />
-                <Input label="تاريخ الشراء" type="date" value={assetForm.purchase_date} onChange={(v) => setAssetForm((f) => ({ ...f, purchase_date: v }))} />
+                <Input label={t("تاريخ الشراء")} type="date" value={assetForm.purchase_date} onChange={(v) => setAssetForm((f) => ({ ...f, purchase_date: v }))} />
                 <Input label="نهاية الضمان" type="date" value={assetForm.warranty_end_date} onChange={(v) => setAssetForm((f) => ({ ...f, warranty_end_date: v }))} />
-                <Select label="المورد" value={assetForm.supplier_id} onChange={(v) => setAssetForm((f) => ({ ...f, supplier_id: v }))}>
-                  <option value="">غير محدد</option>
+                <Select label={t("المورد")} value={assetForm.supplier_id} onChange={(v) => setAssetForm((f) => ({ ...f, supplier_id: v }))}>
+                  <option value="">{t("غير محدد")}</option>
                   {suppliers.map((s) => <option key={s.id} value={s.id}>{s.supplier_no} — {s.name}</option>)}
                 </Select>
-                <Select label="أمر الشراء" value={assetForm.purchase_order_id} onChange={(v) => setAssetForm((f) => ({ ...f, purchase_order_id: v }))}>
-                  <option value="">بدون PO</option>
+                <Select label={t("أمر الشراء")} value={assetForm.purchase_order_id} onChange={(v) => setAssetForm((f) => ({ ...f, purchase_order_id: v }))}>
+                  <option value="">{t("بدون PO")}</option>
                   {pos.map((p) => <option key={p.id} value={p.id}>{p.po_no} — {p.vendor_name}</option>)}
                 </Select>
-                <Select label="المستودع" value={assetForm.warehouse_id} onChange={(v) => setAssetForm((f) => ({ ...f, warehouse_id: v }))}>
-                  <option value="">غير محدد</option>
+                <Select label={t("المستودع")} value={assetForm.warehouse_id} onChange={(v) => setAssetForm((f) => ({ ...f, warehouse_id: v }))}>
+                  <option value="">{t("غير محدد")}</option>
                   {warehouses.map((w) => <option key={w.id} value={w.id}>{w.warehouse_no} — {w.name}</option>)}
                 </Select>
               </div>
-              <button disabled={busy} className="erp-btn-primary mt-5"><FaPlus /> تسجيل الأصل</button>
+              <button disabled={busy} className="erp-btn-primary mt-5"><FaPlus /> {t("تسجيل الأصل")}</button>
             </form>
 
             <div className="erp-card overflow-x-auto p-6">
               <Title icon={<FaLaptop />} title="سجل الأصول" />
               <table className="mt-5 w-full min-w-[950px] text-right">
-                <thead><tr><th className="p-3">الأصل</th><th className="p-3">Serial</th><th className="p-3">القيمة</th><th className="p-3">الحالة</th><th className="p-3">المستودع</th><th className="p-3">الإجراء</th></tr></thead>
+                <thead><tr><th className="p-3">{t("الأصل")}</th><th className="p-3">Serial</th><th className="p-3">{t("القيمة")}</th><th className="p-3">{t("الحالة")}</th><th className="p-3">{t("المستودع")}</th><th className="p-3">{t("الإجراء")}</th></tr></thead>
                 <tbody>
                   {assets.map((a) => (
                     <tr key={a.id} className="border-t border-slate-100">
@@ -660,12 +660,12 @@ export default function AdminInventoryAssets() {
           <section className="erp-card mt-6 overflow-x-auto p-6">
             <Title icon={<FaClipboardList />} title="سجل العُهد والتسليم" />
             <table className="mt-5 w-full min-w-[1000px] text-right">
-              <thead><tr><th className="p-3">الأصل</th><th className="p-3">الموظف / المشروع</th><th className="p-3">تاريخ التسليم</th><th className="p-3">الحالة عند التسليم</th><th className="p-3">تاريخ الإعادة</th><th className="p-3">الإجراء</th></tr></thead>
+              <thead><tr><th className="p-3">{t("الأصل")}</th><th className="p-3">الموظف / المشروع</th><th className="p-3">تاريخ التسليم</th><th className="p-3">الحالة عند التسليم</th><th className="p-3">تاريخ الإعادة</th><th className="p-3">{t("الإجراء")}</th></tr></thead>
               <tbody>
                 {assignments.map((a) => (
                   <tr key={a.id} className="border-t border-slate-100">
                     <td className="p-3 font-black text-[#0f2747]">{maps.asset[a.asset_id] || a.asset_id}</td>
-                    <td className="p-3">{a.employee_id ? maps.employee[a.employee_id] : maps.project[a.project_id] || "مشروع"}</td>
+                    <td className="p-3">{t(a.employee_id ? maps.employee[a.employee_id] : maps.project[a.project_id] || "مشروع")}</td>
                     <td className="p-3">{new Date(a.assigned_at).toLocaleString("ar-SA")}</td>
                     <td className="p-3">{a.condition_out || "—"}</td>
                     <td className="p-3">{a.returned_at ? new Date(a.returned_at).toLocaleString("ar-SA") : "—"}</td>
@@ -673,7 +673,7 @@ export default function AdminInventoryAssets() {
                       {!a.returned_at ? (
                         <button type="button" disabled={busy} onClick={() => returnAssignment(a)} className="rounded-lg bg-green-50 px-3 py-2 text-xs font-black text-green-700"><FaCircleCheck className="ml-1 inline" /> إعادة</button>
                       ) : (
-                        <span className="text-xs font-bold text-slate-400">مغلق</span>
+                        <span className="text-xs font-bold text-slate-400">{t("مغلق")}</span>
                       )}
                     </td>
                   </tr>

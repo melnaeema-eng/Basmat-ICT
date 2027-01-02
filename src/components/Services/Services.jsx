@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { motion } from "framer-motion";
 import {
   FaArrowLeft,
@@ -23,21 +24,17 @@ const services = [
 ];
 
 export default function Services() {
+  const { t, direction } = useLanguage();
   return (
     <section id="services" className="border-y border-slate-200 bg-[#f6f8fb] py-20 md:py-24">
       <div className="company-container">
         <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
           <div>
-            <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">CORE CAPABILITIES</span>
-            <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">
-              حلول تقنية متكاملة
-              <span className="block text-[#345a82]">من جهة واحدة.</span>
+            <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">{t("CORE CAPABILITIES")}</span>
+            <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">{t("حلول تقنية متكاملة")}<span className="block text-[#345a82]">{t("من جهة واحدة.")}</span>
             </h2>
           </div>
-          <p className="max-w-3xl text-base leading-8 text-slate-600 lg:justify-self-end">
-            نربط البنية التحتية والشبكات والأمن السيبراني ومراكز البيانات والأنظمة الذكية
-            ضمن تصميم واحد قابل للتنفيذ والتشغيل والصيانة.
-          </p>
+          <p className="max-w-3xl text-base leading-8 text-slate-600 lg:justify-self-end">{t("نربط البنية التحتية والشبكات والأمن السيبراني ومراكز البيانات والأنظمة الذكية ضمن تصميم واحد قابل للتنفيذ والتشغيل والصيانة.")}</p>
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -57,13 +54,11 @@ export default function Services() {
                 <span className="text-xs font-black text-slate-300">{String(index + 1).padStart(2, "0")}</span>
               </div>
 
-              <p className="mt-6 text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">{title}</p>
-              <h3 className="mt-2 text-lg font-black leading-7 text-[#0f2747]">{titleAr}</h3>
-              <p className="mt-3 min-h-24 text-sm leading-7 text-slate-500">{desc}</p>
+              <p className="mt-6 text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">{t(title)}</p>
+              <h3 className="mt-2 text-lg font-black leading-7 text-[#0f2747]">{t(titleAr)}</h3>
+              <p className="mt-3 min-h-24 text-sm leading-7 text-slate-500">{t(desc)}</p>
 
-              <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#345a82]">
-                معرفة المزيد
-                <FaArrowLeft className="text-xs transition group-hover:-translate-x-1" />
+              <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#345a82]">{t("معرفة المزيد")}<FaArrowLeft className="text-xs transition group-hover:-translate-x-1" />
               </a>
             </motion.article>
           ))}

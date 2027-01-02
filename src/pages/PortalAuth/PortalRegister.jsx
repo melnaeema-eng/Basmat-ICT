@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCustomerAuth } from "../../contexts/CustomerAuthContext";
@@ -8,6 +9,7 @@ const publicDomains = [
 ];
 
 export default function PortalRegister() {
+  const { t, direction } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const { signUp } = useCustomerAuth();
@@ -85,57 +87,46 @@ export default function PortalRegister() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#03152f] px-4 py-12">
+    <div dir={direction} className="min-h-screen bg-[#03152f] px-4 py-12">
       <form onSubmit={submit} className="mx-auto max-w-2xl rounded-3xl bg-white p-8 shadow-2xl">
-        <img src="/logo.png" alt="بصمة النوابغ" className="mx-auto h-20 w-20 object-contain" />
-        <h1 className="mt-5 text-center text-3xl font-black text-[#071d49]">
-          إنشاء حساب عميل
-        </h1>
-        <p className="mt-3 text-center text-slate-600">
-          حساب واحد لطلب عرض السعر والاستشارة ومتابعة المشروع والفواتير.
-        </p>
+        <img src="/logo.png" alt={t("بصمة النوابغ")} className="mx-auto h-20 w-20 object-contain" />
+        <h1 className="mt-5 text-center text-3xl font-black text-[#071d49]">{t("إنشاء حساب عميل")}</h1>
+        <p className="mt-3 text-center text-slate-600">{t("حساب واحد لطلب عرض السعر والاستشارة ومتابعة المشروع والفواتير.")}</p>
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           <button type="button" onClick={() => set("customer_type","individual")}
-            className={`rounded-2xl border-2 p-4 font-black ${form.customer_type==="individual"?"border-blue-600 bg-blue-50":"border-slate-200"}`}>
-            فرد
-          </button>
+            className={`rounded-2xl border-2 p-4 font-black ${form.customer_type==="individual"?"border-blue-600 bg-blue-50":"border-slate-200"}`}>{t("فرد")}</button>
           <button type="button" onClick={() => set("customer_type","company")}
-            className={`rounded-2xl border-2 p-4 font-black ${form.customer_type==="company"?"border-orange-500 bg-orange-50":"border-slate-200"}`}>
-            شركة أو جهة
-          </button>
+            className={`rounded-2xl border-2 p-4 font-black ${form.customer_type==="company"?"border-orange-500 bg-orange-50":"border-slate-200"}`}>{t("شركة أو جهة")}</button>
         </div>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
-          <Field label="الاسم الكامل"><input className="form-input" value={form.full_name} onChange={e=>set("full_name",e.target.value)} /></Field>
-          {form.customer_type==="company" && <Field label="اسم الشركة"><input className="form-input" value={form.company_name} onChange={e=>set("company_name",e.target.value)} /></Field>}
-          <Field label="الجوال"><input className="form-input" dir="ltr" value={form.phone} onChange={e=>set("phone",e.target.value)} /></Field>
-          <Field label={form.customer_type==="company"?"البريد التجاري":"البريد الإلكتروني"}><input type="email" className="form-input" dir="ltr" value={form.email} onChange={e=>set("email",e.target.value)} /></Field>
-          <Field label="المدينة"><input className="form-input" value={form.city} onChange={e=>set("city",e.target.value)} /></Field>
-          <Field label="كلمة المرور"><input type="password" className="form-input" value={form.password} onChange={e=>set("password",e.target.value)} /></Field>
+          <Field label={t("الاسم الكامل")}><input className="form-input" value={form.full_name} onChange={e=>set("full_name",e.target.value)} /></Field>
+          {form.customer_type==="company" && <Field label={t("اسم الشركة")}><input className="form-input" value={form.company_name} onChange={e=>set("company_name",e.target.value)} /></Field>}
+          <Field label={t("الجوال")}><input className="form-input" dir="ltr" value={form.phone} onChange={e=>set("phone",e.target.value)} /></Field>
+          <Field label={t(form.customer_type==="company"?"البريد التجاري":"البريد الإلكتروني")}><input type="email" className="form-input" dir="ltr" value={form.email} onChange={e=>set("email",e.target.value)} /></Field>
+          <Field label={t("المدينة")}><input className="form-input" value={form.city} onChange={e=>set("city",e.target.value)} /></Field>
+          <Field label={t("كلمة المرور")}><input type="password" className="form-input" value={form.password} onChange={e=>set("password",e.target.value)} /></Field>
         </div>
 
-        {errorMessage && <div className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">{errorMessage}</div>}
-        {message && <div className="mt-5 rounded-xl bg-green-50 p-4 text-green-800">{message}</div>}
+        {errorMessage && <div className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">{t(errorMessage)}</div>}
+        {message && <div className="mt-5 rounded-xl bg-green-50 p-4 text-green-800">{t(message)}</div>}
 
         <button disabled={submitting}
           className="mt-7 w-full rounded-2xl bg-[#ff7417] px-6 py-4 font-black text-white disabled:opacity-60">
-          {submitting ? "جارٍ إنشاء الحساب..." : "إنشاء الحساب والمتابعة"}
+          {t(submitting ? "جارٍ إنشاء الحساب..." : "إنشاء الحساب والمتابعة")}
         </button>
 
         <Link to="/portal/login" state={{ from: redirectTo }}
-          className="mt-4 block w-full rounded-2xl border-2 border-[#071d49] px-6 py-4 text-center font-black text-[#071d49]">
-          لدي حساب بالفعل — تسجيل الدخول
-        </Link>
+          className="mt-4 block w-full rounded-2xl border-2 border-[#071d49] px-6 py-4 text-center font-black text-[#071d49]">{t("لدي حساب بالفعل — تسجيل الدخول")}</Link>
 
-        <Link to="/" className="mt-3 block text-center font-bold text-slate-600">
-          العودة إلى الموقع
-        </Link>
+        <Link to="/" className="mt-3 block text-center font-bold text-slate-600">{t("العودة إلى الموقع")}</Link>
       </form>
     </div>
   );
 }
 
 function Field({label,children}) {
-  return <label><span className="mb-2 block font-bold">{label}</span>{children}</label>;
+  const { t, direction } = useLanguage();
+  return <label><span className="mb-2 block font-bold">{t(label)}</span>{children}</label>;
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaDownload,
@@ -24,6 +25,7 @@ const statusLabels = {
 };
 
 export default function AdminProjectDocuments() {
+  const { t, direction } = useLanguage();
   const [projects, setProjects] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -198,25 +200,24 @@ export default function AdminProjectDocuments() {
   }
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">مستندات المشاريع</h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("مستندات المشاريع")}</h1>
             <p className="mt-3 text-slate-600">رفع وتسليم ومتابعة مستندات كل مشروع.</p>
           </div>
           <button onClick={load} className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-5 py-3 font-black text-white">
-            <FaRotate /> تحديث
-          </button>
+            <FaRotate /> {t("تحديث")}</button>
         </div>
 
         {errorMessage && <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">{errorMessage}</div>}
 
         <form onSubmit={handleSubmit} className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <Field label="المشروع">
+            <Field label={t("المشروع")}>
               <select value={form.project_id} onChange={(e) => setForm({ ...form, project_id: e.target.value })} className="input" required>
-                <option value="">اختر المشروع</option>
+                <option value="">{t("اختر المشروع")}</option>
                 {projects.map((project) => (
                   <option key={project.id} value={project.id}>
                     {project.project_no} — {project.project_name}
@@ -229,7 +230,7 @@ export default function AdminProjectDocuments() {
               <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="input" placeholder="مثال: Approved Shop Drawing" />
             </Field>
 
-            <Field label="نوع المستند">
+            <Field label={t("نوع المستند")}>
               <select value={form.document_type} onChange={(e) => setForm({ ...form, document_type: e.target.value })} className="input">
                 {Object.entries(typeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
@@ -239,7 +240,7 @@ export default function AdminProjectDocuments() {
               <input value={form.revision} onChange={(e) => setForm({ ...form, revision: e.target.value })} className="input" />
             </Field>
 
-            <Field label="الحالة">
+            <Field label={t("الحالة")}>
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="input">
                 {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
@@ -253,7 +254,7 @@ export default function AdminProjectDocuments() {
               <input id="project-document-file" type="file" onChange={(e) => setFile(e.target.files?.[0] || null)} className="input" required />
             </Field>
 
-            <Field label="ملاحظات">
+            <Field label={t("ملاحظات")}>
               <input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="input" />
             </Field>
           </div>
@@ -265,7 +266,7 @@ export default function AdminProjectDocuments() {
           )}
 
           <button disabled={saving} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white disabled:opacity-60">
-            <FaFileArrowUp /> {saving ? "جارٍ الرفع..." : "رفع المستند"}
+            <FaFileArrowUp /> {t(saving ? "جارٍ الرفع..." : "رفع المستند")}
           </button>
         </form>
 
@@ -274,7 +275,7 @@ export default function AdminProjectDocuments() {
             <table className="w-full min-w-[900px] text-right">
               <thead className="bg-slate-50 text-sm text-slate-500">
                 <tr>
-                  <th className="p-4">المشروع</th><th className="p-4">المستند</th><th className="p-4">النوع</th><th className="p-4">Revision</th><th className="p-4">الحالة</th><th className="p-4">التاريخ</th><th className="p-4">إجراءات</th>
+                  <th className="p-4">{t("المشروع")}</th><th className="p-4">المستند</th><th className="p-4">{t("النوع")}</th><th className="p-4">Revision</th><th className="p-4">{t("الحالة")}</th><th className="p-4">{t("التاريخ")}</th><th className="p-4">إجراءات</th>
                 </tr>
               </thead>
               <tbody>
@@ -286,14 +287,14 @@ export default function AdminProjectDocuments() {
                     <td className="p-4">{document.revision}</td>
                     <td className="p-4">{statusLabels[document.status] || document.status}</td>
                     <td className="p-4">{document.issue_date || "—"}</td>
-                    <td className="p-4"><div className="flex gap-2"><button onClick={() => downloadDocument(document)} className="rounded-xl bg-blue-50 p-3 text-blue-700" title="تنزيل"><FaDownload /></button><button onClick={() => deleteDocument(document)} className="rounded-xl bg-red-50 p-3 text-red-700" title="حذف"><FaTrash /></button></div></td>
+                    <td className="p-4"><div className="flex gap-2"><button onClick={() => downloadDocument(document)} className="rounded-xl bg-blue-50 p-3 text-blue-700" title="تنزيل"><FaDownload /></button><button onClick={() => deleteDocument(document)} className="rounded-xl bg-red-50 p-3 text-red-700" title={t("حذف")}><FaTrash /></button></div></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           {!loading && !documents.length && <div className="p-10 text-center text-slate-500">لا توجد مستندات مشاريع بعد.</div>}
-          {loading && <div className="p-10 text-center text-slate-500">جارٍ التحميل...</div>}
+          {loading && <div className="p-10 text-center text-slate-500">{t("جارٍ التحميل...")}</div>}
         </div>
       </div>
     </div>

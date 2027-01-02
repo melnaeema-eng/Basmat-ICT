@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaArrowTrendUp,
@@ -54,6 +55,7 @@ const emptyKpi = {
 };
 
 export default function AdminExecutiveControl() {
+  const { t, direction } = useLanguage();
   const [snapshot, setSnapshot] = useState(null);
   const [approvals, setApprovals] = useState([]);
   const [risks, setRisks] = useState([]);
@@ -302,12 +304,12 @@ export default function AdminExecutiveControl() {
   );
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">EXECUTIVE ERP CONTROL</span>
-            <h1 className="erp-page-title">مركز القيادة والحوكمة</h1>
+            <h1 className="erp-page-title">{t("مركز القيادة والحوكمة")}</h1>
             <p className="erp-page-subtitle">
               مؤشرات الإدارة العليا، الاعتمادات، المخاطر، KPI Targets، وصحة النظام.
             </p>
@@ -327,9 +329,7 @@ export default function AdminExecutiveControl() {
               disabled={loading}
               className="erp-btn-secondary"
             >
-              <FaRotate />
-              تحديث
-            </button>
+              <FaRotate />{t("تحديث")}</button>
           </div>
         </section>
 
@@ -340,14 +340,14 @@ export default function AdminExecutiveControl() {
         )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-8">
-          <Metric title="العملاء" value={snapshot?.customers} icon={<FaPeopleGroup />} />
-          <Metric title="المشاريع النشطة" value={snapshot?.active_projects} icon={<FaGaugeHigh />} />
-          <Metric title="قيمة العقود" value={snapshot?.contract_value} moneyValue icon={<FaMoneyBillTrendUp />} />
-          <Metric title="المحصل" value={snapshot?.collected} moneyValue icon={<FaArrowTrendUp />} />
-          <Metric title="الذمم المدينة" value={snapshot?.receivables} moneyValue icon={<FaScaleBalanced />} />
+          <Metric title={t("العملاء")} value={snapshot?.customers} icon={<FaPeopleGroup />} />
+          <Metric title={t("المشاريع النشطة")} value={snapshot?.active_projects} icon={<FaGaugeHigh />} />
+          <Metric title={t("قيمة العقود")} value={snapshot?.contract_value} moneyValue icon={<FaMoneyBillTrendUp />} />
+          <Metric title={t("المحصل")} value={snapshot?.collected} moneyValue icon={<FaArrowTrendUp />} />
+          <Metric title={t("الذمم المدينة")} value={snapshot?.receivables} moneyValue icon={<FaScaleBalanced />} />
           <Metric title="طلبات اعتماد" value={snapshot?.pending_approvals} icon={<FaCircleCheck />} />
           <Metric title="مخاطر مفتوحة" value={riskStats.open} icon={<FaShieldHalved />} />
-          <Metric title="مخاطر حرجة" value={riskStats.critical} icon={<FaTriangleExclamation />} />
+          <Metric title={t("مخاطر حرجة")} value={riskStats.critical} icon={<FaTriangleExclamation />} />
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -379,12 +379,12 @@ export default function AdminExecutiveControl() {
             <section className="erp-card p-6">
               <Title title="المؤشرات المالية" />
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <Small title="إجمالي الفوترة" value={snapshot?.invoiced} />
+                <Small title={t("إجمالي الفوترة")} value={snapshot?.invoiced} />
                 <Small title="المصروفات التشغيلية" value={snapshot?.expenses} />
                 <Small title="PO Commitments" value={snapshot?.po_commitment} />
                 <Small title="Payroll" value={snapshot?.payroll} />
-                <Small title="قيمة المخزون" value={snapshot?.stock_value} />
-                <Small title="قيمة الأصول" value={snapshot?.asset_value} />
+                <Small title={t("قيمة المخزون")} value={snapshot?.stock_value} />
+                <Small title={t("قيمة الأصول")} value={snapshot?.asset_value} />
                 <Small title="Collection Ratio" value={snapshot?.collection_ratio} percent />
                 <Small title="Cash After Outflow" value={snapshot?.cash_after_operational_outflow} />
               </div>
@@ -404,7 +404,7 @@ export default function AdminExecutiveControl() {
                   danger={Number(snapshot?.pending_approvals || 0) > 0}
                 />
                 <Alert
-                  title="مخاطر حرجة"
+                  title={t("مخاطر حرجة")}
                   value={snapshot?.critical_risks || 0}
                   danger={Number(snapshot?.critical_risks || 0) > 0}
                 />
@@ -429,16 +429,16 @@ export default function AdminExecutiveControl() {
                     setApprovalForm((f) => ({ ...f, approval_type: v }))
                   }
                 >
-                  <option value="commercial">تجاري</option>
+                  <option value="commercial">{t("تجاري")}</option>
                   <option value="procurement">مشتريات</option>
                   <option value="finance">مالي</option>
                   <option value="hr">موارد بشرية</option>
-                  <option value="project">مشروع</option>
-                  <option value="other">أخرى</option>
+                  <option value="project">{t("مشروع")}</option>
+                  <option value="other">{t("أخرى")}</option>
                 </Select>
 
                 <Input
-                  label="العنوان"
+                  label={t("العنوان")}
                   value={approvalForm.title}
                   onChange={(v) =>
                     setApprovalForm((f) => ({ ...f, title: v }))
@@ -446,7 +446,7 @@ export default function AdminExecutiveControl() {
                 />
 
                 <Input
-                  label="القيمة"
+                  label={t("القيمة")}
                   type="number"
                   value={approvalForm.amount}
                   onChange={(v) =>
@@ -455,15 +455,15 @@ export default function AdminExecutiveControl() {
                 />
 
                 <Select
-                  label="الأولوية"
+                  label={t("الأولوية")}
                   value={approvalForm.priority}
                   onChange={(v) =>
                     setApprovalForm((f) => ({ ...f, priority: v }))
                   }
                 >
-                  <option value="low">منخفضة</option>
-                  <option value="normal">عادية</option>
-                  <option value="high">عالية</option>
+                  <option value="low">{t("منخفضة")}</option>
+                  <option value="normal">{t("عادية")}</option>
+                  <option value="high">{t("عالية")}</option>
                   <option value="critical">حرجة</option>
                 </Select>
 
@@ -476,7 +476,7 @@ export default function AdminExecutiveControl() {
                 />
 
                 <Input
-                  label="الوصف"
+                  label={t("الوصف")}
                   value={approvalForm.description}
                   onChange={(v) =>
                     setApprovalForm((f) => ({ ...f, description: v }))
@@ -495,13 +495,13 @@ export default function AdminExecutiveControl() {
               <table className="mt-5 w-full min-w-[950px] text-right">
                 <thead>
                   <tr>
-                    <th className="p-3">الرقم</th>
-                    <th className="p-3">النوع</th>
-                    <th className="p-3">العنوان</th>
-                    <th className="p-3">القيمة</th>
-                    <th className="p-3">الأولوية</th>
-                    <th className="p-3">الحالة</th>
-                    <th className="p-3">الإجراء</th>
+                    <th className="p-3">{t("الرقم")}</th>
+                    <th className="p-3">{t("النوع")}</th>
+                    <th className="p-3">{t("العنوان")}</th>
+                    <th className="p-3">{t("القيمة")}</th>
+                    <th className="p-3">{t("الأولوية")}</th>
+                    <th className="p-3">{t("الحالة")}</th>
+                    <th className="p-3">{t("الإجراء")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -524,7 +524,7 @@ export default function AdminExecutiveControl() {
                               type="button"
                               onClick={() => decide(a, "approved")}
                               className="rounded-lg bg-green-50 p-2 text-green-700"
-                              title="اعتماد"
+                              title={t("اعتماد")}
                             >
                               <FaCircleCheck />
                             </button>
@@ -532,7 +532,7 @@ export default function AdminExecutiveControl() {
                               type="button"
                               onClick={() => decide(a, "rejected")}
                               className="rounded-lg bg-red-50 p-2 text-red-600"
-                              title="رفض"
+                              title={t("رفض")}
                             >
                               <FaXmark />
                             </button>
@@ -555,19 +555,19 @@ export default function AdminExecutiveControl() {
               <Title title="تسجيل خطر" />
               <div className="mt-5 grid gap-4">
                 <Input
-                  label="العنوان"
+                  label={t("العنوان")}
                   value={riskForm.title}
                   onChange={(v) => setRiskForm((f) => ({ ...f, title: v }))}
                 />
 
                 <Select
-                  label="المشروع"
+                  label={t("المشروع")}
                   value={riskForm.project_id}
                   onChange={(v) =>
                     setRiskForm((f) => ({ ...f, project_id: v }))
                   }
                 >
-                  <option value="">عام / بدون مشروع</option>
+                  <option value="">{t("عام / بدون مشروع")}</option>
                   {projects.map((p) => (
                     <option key={p.id} value={p.id}>
                       {projectMap[p.id]}
@@ -576,7 +576,7 @@ export default function AdminExecutiveControl() {
                 </Select>
 
                 <Input
-                  label="التصنيف"
+                  label={t("التصنيف")}
                   value={riskForm.category}
                   onChange={(v) =>
                     setRiskForm((f) => ({ ...f, category: v }))
@@ -614,7 +614,7 @@ export default function AdminExecutiveControl() {
                     setRiskForm((f) => ({ ...f, owner_employee_id: v }))
                   }
                 >
-                  <option value="">غير محدد</option>
+                  <option value="">{t("غير محدد")}</option>
                   {employees.map((e) => (
                     <option key={e.id} value={e.id}>
                       {employeeMap[e.id]}
@@ -623,7 +623,7 @@ export default function AdminExecutiveControl() {
                 </Select>
 
                 <Input
-                  label="تاريخ الاستحقاق"
+                  label={t("تاريخ الاستحقاق")}
                   type="date"
                   value={riskForm.due_date}
                   onChange={(v) => setRiskForm((f) => ({ ...f, due_date: v }))}
@@ -648,15 +648,15 @@ export default function AdminExecutiveControl() {
               <table className="mt-5 w-full min-w-[1000px] text-right">
                 <thead>
                   <tr>
-                    <th className="p-3">الرقم</th>
+                    <th className="p-3">{t("الرقم")}</th>
                     <th className="p-3">الخطر</th>
-                    <th className="p-3">المشروع</th>
+                    <th className="p-3">{t("المشروع")}</th>
                     <th className="p-3">P</th>
                     <th className="p-3">I</th>
                     <th className="p-3">Score</th>
-                    <th className="p-3">المالك</th>
-                    <th className="p-3">الحالة</th>
-                    <th className="p-3">الإجراء</th>
+                    <th className="p-3">{t("المالك")}</th>
+                    <th className="p-3">{t("الحالة")}</th>
+                    <th className="p-3">{t("الإجراء")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -664,7 +664,7 @@ export default function AdminExecutiveControl() {
                     <tr key={r.id} className="border-t border-slate-100">
                       <td className="p-3 font-black text-[#345a82]">{r.risk_no}</td>
                       <td className="p-3 font-bold">{r.title}</td>
-                      <td className="p-3">{projectMap[r.project_id] || "عام"}</td>
+                      <td className="p-3">{t(projectMap[r.project_id] || "عام")}</td>
                       <td className="p-3">{r.probability}</td>
                       <td className="p-3">{r.impact}</td>
                       <td className="p-3">
@@ -680,9 +680,7 @@ export default function AdminExecutiveControl() {
                             type="button"
                             onClick={() => closeRisk(r)}
                             className="rounded-lg bg-green-50 px-3 py-2 text-xs font-black text-green-700"
-                          >
-                            إغلاق
-                          </button>
+                          >{t("إغلاق")}</button>
                         ) : (
                           "—"
                         )}
@@ -711,7 +709,7 @@ export default function AdminExecutiveControl() {
                   onChange={(v) => setKpiForm((f) => ({ ...f, kpi_name: v }))}
                 />
                 <Input
-                  label="السنة"
+                  label={t("السنة")}
                   type="number"
                   value={kpiForm.period_year}
                   onChange={(v) =>
@@ -735,7 +733,7 @@ export default function AdminExecutiveControl() {
                   }
                 />
                 <Input
-                  label="الوحدة"
+                  label={t("الوحدة")}
                   value={kpiForm.unit}
                   onChange={(v) => setKpiForm((f) => ({ ...f, unit: v }))}
                 />
@@ -759,10 +757,10 @@ export default function AdminExecutiveControl() {
                 <thead>
                   <tr>
                     <th className="p-3">KPI</th>
-                    <th className="p-3">الفترة</th>
+                    <th className="p-3">{t("الفترة")}</th>
                     <th className="p-3">Target</th>
-                    <th className="p-3">الوحدة</th>
-                    <th className="p-3">المالك</th>
+                    <th className="p-3">{t("الوحدة")}</th>
+                    <th className="p-3">{t("المالك")}</th>
                   </tr>
                 </thead>
                 <tbody>

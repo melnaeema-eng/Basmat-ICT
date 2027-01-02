@@ -1,8 +1,10 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 
 export default function AdminResetPassword() {
+  const { t, direction } = useLanguage();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -38,32 +40,28 @@ export default function AdminResetPassword() {
   }
 
   return (
-    <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#03152f] px-4 py-10">
+    <div dir={direction} className="flex min-h-screen items-center justify-center bg-[#03152f] px-4 py-10">
       <form onSubmit={submit} className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
-        <img src="/logo.png" alt="بصمة النوابغ" className="mx-auto h-24 w-24 object-contain" />
+        <img src="/logo.png" alt={t("بصمة النوابغ")} className="mx-auto h-24 w-24 object-contain" />
 
-        <h1 className="mt-6 text-center text-3xl font-black text-[#071d49]">
-          تعيين كلمة مرور جديدة
-        </h1>
+        <h1 className="mt-6 text-center text-3xl font-black text-[#071d49]">{t("تعيين كلمة مرور جديدة")}</h1>
 
-        <p className="mt-3 text-center leading-7 text-slate-500">
-          أدخل كلمة مرور جديدة لحساب الإدارة.
-        </p>
+        <p className="mt-3 text-center leading-7 text-slate-500">{t("أدخل كلمة مرور جديدة لحساب الإدارة.")}</p>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl bg-red-50 p-4 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
         {message && (
           <div className="mt-6 rounded-2xl bg-green-50 p-4 text-green-800">
-            {message}
+            {t(message)}
           </div>
         )}
 
         <label className="mt-7 block">
-          <span className="mb-2 block font-bold">كلمة المرور الجديدة</span>
+          <span className="mb-2 block font-bold">{t("كلمة المرور الجديدة")}</span>
           <input
             type="password"
             value={password}
@@ -75,7 +73,7 @@ export default function AdminResetPassword() {
         </label>
 
         <label className="mt-5 block">
-          <span className="mb-2 block font-bold">تأكيد كلمة المرور</span>
+          <span className="mb-2 block font-bold">{t("تأكيد كلمة المرور")}</span>
           <input
             type="password"
             value={confirmPassword}
@@ -91,12 +89,10 @@ export default function AdminResetPassword() {
           disabled={submitting}
           className="mt-7 w-full rounded-2xl bg-[#ff7417] px-6 py-4 font-black text-white disabled:opacity-60"
         >
-          {submitting ? "جارٍ التحديث..." : "تحديث كلمة المرور"}
+          {t(submitting ? "جارٍ التحديث..." : "تحديث كلمة المرور")}
         </button>
 
-        <Link to="/admin/login" className="mt-4 block text-center font-bold text-slate-600">
-          العودة إلى تسجيل الدخول
-        </Link>
+        <Link to="/admin/login" className="mt-4 block text-center font-bold text-slate-600">{t("العودة إلى تسجيل الدخول")}</Link>
       </form>
     </div>
   );

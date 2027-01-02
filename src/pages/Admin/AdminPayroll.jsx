@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaCalculator,
@@ -38,6 +39,7 @@ const advanceEmpty = {
 };
 
 export default function AdminPayroll() {
+  const { t, direction } = useLanguage();
   const [employees, setEmployees] = useState([]);
   const [comp, setComp] = useState([]);
   const [runs, setRuns] = useState([]);
@@ -277,20 +279,18 @@ export default function AdminPayroll() {
   }, [employees, comp, runs, selectedRun, advances]);
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">HR & PAYROLL</span>
-            <h1 className="erp-page-title">الموارد البشرية والرواتب</h1>
+            <h1 className="erp-page-title">{t("الموارد البشرية والرواتب")}</h1>
             <p className="erp-page-subtitle">
               هيكل الرواتب والسلف ومسير الرواتب وربطه بالحضور والإجازات.
             </p>
           </div>
           <button onClick={load} disabled={loading} className="erp-btn-secondary">
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         {message && (
@@ -300,7 +300,7 @@ export default function AdminPayroll() {
         )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
-          <Metric title="الموظفون" value={stats.employees} icon={<FaPeopleGroup />} />
+          <Metric title={t("الموظفون")} value={stats.employees} icon={<FaPeopleGroup />} />
           <Metric title="لديهم هيكل راتب" value={stats.compensated} icon={<FaSackDollar />} />
           <Metric title="إجمالي Gross" value={money(stats.gross)} suffix="SAR" icon={<FaCoins />} />
           <Metric title="الخصومات" value={money(stats.deductions)} suffix="SAR" icon={<FaCalculator />} />
@@ -336,7 +336,7 @@ export default function AdminPayroll() {
             <section className="erp-card p-6">
               <Title title="تشغيل مسير الرواتب" />
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <Input label="السنة" type="number" value={year} onChange={setYear} />
+                <Input label={t("السنة")} type="number" value={year} onChange={setYear} />
                 <Select label="الشهر" value={month} onChange={setMonth}>
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -393,7 +393,7 @@ export default function AdminPayroll() {
             <form onSubmit={saveComp} className="erp-card p-6">
               <Title title="هيكل راتب الموظف" />
               <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <Select label="الموظف" value={compForm.employee_id} onChange={(v) => {
+                <Select label={t("الموظف")} value={compForm.employee_id} onChange={(v) => {
                   const existing = comp.find((c) => c.employee_id === v);
                   setCompForm(existing ? {
                     employee_id: v,
@@ -406,7 +406,7 @@ export default function AdminPayroll() {
                     working_days_divisor: existing.working_days_divisor,
                   } : { ...compEmpty, employee_id: v });
                 }}>
-                  <option value="">اختر الموظف</option>
+                  <option value="">{t("اختر الموظف")}</option>
                   {employees.map((e) => (
                     <option key={e.id} value={e.id}>{e.employee_code} — {e.full_name}</option>
                   ))}
@@ -415,7 +415,7 @@ export default function AdminPayroll() {
                 <Input label="بدل السكن" type="number" value={compForm.housing_allowance} onChange={(v) => setCompForm((f) => ({ ...f, housing_allowance: v }))} />
                 <Input label="بدل النقل" type="number" value={compForm.transport_allowance} onChange={(v) => setCompForm((f) => ({ ...f, transport_allowance: v }))} />
                 <Input label="بدلات أخرى" type="number" value={compForm.other_allowances} onChange={(v) => setCompForm((f) => ({ ...f, other_allowances: v }))} />
-                <Input label="خصومات ثابتة" type="number" value={compForm.fixed_deductions} onChange={(v) => setCompForm((f) => ({ ...f, fixed_deductions: v }))} />
+                <Input label={t("خصومات ثابتة")} type="number" value={compForm.fixed_deductions} onChange={(v) => setCompForm((f) => ({ ...f, fixed_deductions: v }))} />
                 <Input label="سعر ساعة الإضافي" type="number" value={compForm.overtime_hour_rate} onChange={(v) => setCompForm((f) => ({ ...f, overtime_hour_rate: v }))} />
                 <Input label="مقسوم أيام الراتب" type="number" value={compForm.working_days_divisor} onChange={(v) => setCompForm((f) => ({ ...f, working_days_divisor: v }))} />
               </div>
@@ -425,7 +425,7 @@ export default function AdminPayroll() {
             <div className="erp-card overflow-x-auto p-6">
               <Title title="هياكل الرواتب الحالية" />
               <table className="mt-5 w-full min-w-[900px] text-right">
-                <thead><tr><th className="p-3">الموظف</th><th className="p-3">الأساسي</th><th className="p-3">السكن</th><th className="p-3">النقل</th><th className="p-3">أخرى</th><th className="p-3">خصومات ثابتة</th></tr></thead>
+                <thead><tr><th className="p-3">{t("الموظف")}</th><th className="p-3">الأساسي</th><th className="p-3">السكن</th><th className="p-3">النقل</th><th className="p-3">{t("أخرى")}</th><th className="p-3">{t("خصومات ثابتة")}</th></tr></thead>
                 <tbody>
                   {comp.map((c) => (
                     <tr key={c.id} className="border-t border-slate-100">
@@ -448,22 +448,22 @@ export default function AdminPayroll() {
             <form onSubmit={addAdvance} className="erp-card p-6">
               <Title title="سلفة موظف" />
               <div className="mt-5 grid gap-4">
-                <Select label="الموظف" value={advanceForm.employee_id} onChange={(v) => setAdvanceForm((f) => ({ ...f, employee_id: v }))}>
-                  <option value="">اختر الموظف</option>
+                <Select label={t("الموظف")} value={advanceForm.employee_id} onChange={(v) => setAdvanceForm((f) => ({ ...f, employee_id: v }))}>
+                  <option value="">{t("اختر الموظف")}</option>
                   {employees.map((e) => <option key={e.id} value={e.id}>{e.employee_code} — {e.full_name}</option>)}
                 </Select>
                 <Input label="مبلغ السلفة" type="number" value={advanceForm.amount} onChange={(v) => setAdvanceForm((f) => ({ ...f, amount: v }))} />
                 <Input label="القسط الشهري" type="number" value={advanceForm.installment_amount} onChange={(v) => setAdvanceForm((f) => ({ ...f, installment_amount: v }))} />
                 <Input label="شهر البداية" type="date" value={advanceForm.start_month} onChange={(v) => setAdvanceForm((f) => ({ ...f, start_month: v }))} />
-                <Input label="ملاحظات" value={advanceForm.notes} onChange={(v) => setAdvanceForm((f) => ({ ...f, notes: v }))} />
+                <Input label={t("ملاحظات")} value={advanceForm.notes} onChange={(v) => setAdvanceForm((f) => ({ ...f, notes: v }))} />
               </div>
               <button disabled={busy} className="erp-btn-primary mt-5"><FaPlus /> تسجيل السلفة</button>
             </form>
 
             <div className="erp-card overflow-x-auto p-6">
-              <Title title="السلف" />
+              <Title title={t("السلف")} />
               <table className="mt-5 w-full min-w-[850px] text-right">
-                <thead><tr><th className="p-3">الرقم</th><th className="p-3">الموظف</th><th className="p-3">المبلغ</th><th className="p-3">القسط</th><th className="p-3">الرصيد</th><th className="p-3">الحالة</th></tr></thead>
+                <thead><tr><th className="p-3">{t("الرقم")}</th><th className="p-3">{t("الموظف")}</th><th className="p-3">{t("المبلغ")}</th><th className="p-3">القسط</th><th className="p-3">{t("الرصيد")}</th><th className="p-3">{t("الحالة")}</th></tr></thead>
                 <tbody>
                   {advances.map((a) => (
                     <tr key={a.id} className="border-t border-slate-100">
@@ -514,14 +514,13 @@ export default function AdminPayroll() {
                         <FaMoneyBillTransfer /> تأكيد الدفع
                       </button>
                     )}
-                    <span className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-black text-slate-600">
-                      الحالة: {run.status}
+                    <span className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-black text-slate-600">{t("الحالة:")} {run.status}
                     </span>
                   </div>
 
                   <div className="mt-5 overflow-x-auto">
                     <table className="w-full min-w-[1250px] text-right">
-                      <thead><tr><th className="p-3">الموظف</th><th className="p-3">Gross</th><th className="p-3">غياب</th><th className="p-3">إجازة بدون راتب</th><th className="p-3">خصم الغياب</th><th className="p-3">خصم الإجازة</th><th className="p-3">خصومات أخرى</th><th className="p-3">تعديل</th><th className="p-3">Net</th><th className="p-3">إجراء</th></tr></thead>
+                      <thead><tr><th className="p-3">{t("الموظف")}</th><th className="p-3">Gross</th><th className="p-3">غياب</th><th className="p-3">إجازة بدون راتب</th><th className="p-3">خصم الغياب</th><th className="p-3">خصم الإجازة</th><th className="p-3">خصومات أخرى</th><th className="p-3">{t("تعديل")}</th><th className="p-3">Net</th><th className="p-3">إجراء</th></tr></thead>
                       <tbody>
                         {lines.map((l) => (
                           <tr key={l.id} className="border-t border-slate-100">
@@ -536,7 +535,7 @@ export default function AdminPayroll() {
                             <td dir="ltr" className="p-3 text-right font-black text-[#0f2747]">{money(l.net_salary)}</td>
                             <td className="p-3">
                               {run.status === "draft" ? (
-                                <button type="button" onClick={() => adjustment(l)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-black text-slate-600">تعديل</button>
+                                <button type="button" onClick={() => adjustment(l)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-black text-slate-600">{t("تعديل")}</button>
                               ) : "—"}
                             </td>
                           </tr>

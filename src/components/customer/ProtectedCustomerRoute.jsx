@@ -1,15 +1,15 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useCustomerAuth } from "../../contexts/CustomerAuthContext";
 
 export default function ProtectedCustomerRoute() {
+  const { t, direction } = useLanguage();
   const location = useLocation();
   const { loading, isAuthenticated } = useCustomerAuth();
 
   if (loading) {
     return (
-      <div dir="rtl" className="flex min-h-screen items-center justify-center bg-slate-100">
-        جارٍ التحقق من حساب العميل...
-      </div>
+      <div dir={direction} className="flex min-h-screen items-center justify-center bg-slate-100">{t("جارٍ التحقق من حساب العميل...")}</div>
     );
   }
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaDownload,
@@ -9,6 +10,7 @@ import {
 import { supabase } from "../../lib/supabase";
 
 export default function AdminDocuments() {
+  const { t, direction } = useLanguage();
   const [documents, setDocuments] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
@@ -79,7 +81,7 @@ export default function AdminDocuments() {
   }, [documents, searchTerm]);
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -98,7 +100,7 @@ export default function AdminDocuments() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white disabled:opacity-60"
           >
             <FaRotate />
-            {loading ? "جارٍ التحميل..." : "تحديث المستندات"}
+            {t(loading ? "جارٍ التحميل..." : "تحديث المستندات")}
           </button>
         </div>
 
@@ -194,6 +196,7 @@ function flattenDocuments(rows, source) {
 }
 
 function DocumentCard({ item }) {
+  const { t, direction } = useLanguage();
   const [downloading, setDownloading] = useState(false);
 
   async function downloadFile() {
@@ -238,7 +241,7 @@ function DocumentCard({ item }) {
       <div className="mt-4 space-y-2 text-sm text-slate-600">
         <p><strong>المصدر:</strong> {item.source}</p>
         <p><strong>رقم الطلب:</strong> {item.request_no || "—"}</p>
-        <p><strong>نوع المستند:</strong> {item.document_type || "عام"}</p>
+        <p><strong>نوع المستند:</strong> {t(item.document_type || "عام")}</p>
       </div>
 
       <button
@@ -248,7 +251,7 @@ function DocumentCard({ item }) {
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#123878] px-5 py-3 font-black text-white disabled:opacity-60"
       >
         <FaDownload />
-        {downloading ? "جارٍ التنزيل..." : "تنزيل الملف"}
+        {t(downloading ? "جارٍ التنزيل..." : "تنزيل الملف")}
       </button>
     </article>
   );

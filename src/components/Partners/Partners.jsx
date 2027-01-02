@@ -1,4 +1,6 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 export default function Partners() {
+  const { t, direction } = useLanguage();
   const partners = [
     "Cisco",
     "Huawei",
@@ -18,14 +20,9 @@ export default function Partners() {
             OUR TECHNOLOGY PARTNERS
           </span>
 
-          <h2 className="mt-4 text-4xl font-black text-slate-900">
-            شركاء التقنية
-          </h2>
+          <h2 className="mt-4 text-4xl font-black text-slate-900">{t("شركاء التقنية")}</h2>
 
-          <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">
-            نعمل مع أفضل الشركات العالمية لتقديم حلول تقنية موثوقة
-            وقابلة للتوسع.
-          </p>
+          <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">{t("نعمل مع أفضل الشركات العالمية لتقديم حلول تقنية موثوقة وقابلة للتوسع.")}</p>
 
         </div>
 

@@ -1,8 +1,10 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import { FaMagnifyingGlass, FaRotate } from "react-icons/fa6";
 import { supabase } from "../../lib/supabase";
 
 export default function AdminPortalUsers() {
+  const { t, direction } = useLanguage();
   const [customers, setCustomers] = useState([]);
   const [rows, setRows] = useState([]);
   const [email, setEmail] = useState("");
@@ -100,20 +102,18 @@ export default function AdminPortalUsers() {
   }
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1400px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">CUSTOMER PORTAL USERS</span>
-            <h1 className="erp-page-title">مستخدمو بوابة العملاء</h1>
+            <h1 className="erp-page-title">{t("مستخدمو بوابة العملاء")}</h1>
             <p className="erp-page-subtitle">
               ابحث بالبريد الإلكتروني ثم اربط الحساب بالعميل المناسب.
             </p>
           </div>
           <button onClick={load} className="erp-btn-secondary">
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         <form
@@ -121,7 +121,7 @@ export default function AdminPortalUsers() {
           className="erp-card mt-6 grid gap-4 p-6 lg:grid-cols-[1fr_auto]"
         >
           <label>
-            <span className="mb-2 block font-black text-[#0f2747]">البريد الإلكتروني</span>
+            <span className="mb-2 block font-black text-[#0f2747]">{t("البريد الإلكتروني")}</span>
             <input
               type="email"
               value={email}
@@ -142,7 +142,7 @@ export default function AdminPortalUsers() {
             className="erp-btn-primary self-end"
           >
             <FaMagnifyingGlass />
-            {looking ? "جاري البحث..." : "بحث عن الحساب"}
+            {t(looking ? "جاري البحث..." : "بحث عن الحساب")}
           </button>
         </form>
 
@@ -150,7 +150,7 @@ export default function AdminPortalUsers() {
           <form onSubmit={save} className="erp-card mt-5 p-6">
             <div className="grid gap-4 md:grid-cols-2">
               <ReadOnly label="اسم المستخدم" value={account.full_name || "—"} />
-              <ReadOnly label="البريد" value={account.email || email} dir="ltr" />
+              <ReadOnly label={t("البريد")} value={account.email || email} dir="ltr" />
 
               <label className="md:col-span-2">
                 <span className="mb-2 block font-black text-[#0f2747]">العميل / الشركة</span>
@@ -159,7 +159,7 @@ export default function AdminPortalUsers() {
                   onChange={(e) => setCustomerId(e.target.value)}
                   className="form-input"
                 >
-                  <option value="">اختر العميل</option>
+                  <option value="">{t("اختر العميل")}</option>
                   {customers.map((customer) => (
                     <option key={customer.id} value={customer.id}>
                       {customer.company_name || customer.name}
@@ -173,7 +173,7 @@ export default function AdminPortalUsers() {
               disabled={saving}
               className="mt-5 w-full rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white disabled:opacity-60"
             >
-              {saving ? "جاري الحفظ..." : "ربط الحساب بالعميل"}
+              {t(saving ? "جاري الحفظ..." : "ربط الحساب بالعميل")}
             </button>
           </form>
         )}
@@ -190,7 +190,7 @@ export default function AdminPortalUsers() {
             {rows.map((row) => (
               <article key={row.user_id} className="erp-card p-6">
                 <h3 className="text-lg font-black text-[#0f2747]">
-                  {row.customer?.company_name || row.customer?.name || "عميل"}
+                  {t(row.customer?.company_name || row.customer?.name || "عميل")}
                 </h3>
                 <p className="mt-2 font-bold">{row.full_name || "—"}</p>
                 <p dir="ltr" className="mt-2 text-right text-sm text-slate-500">

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -62,6 +63,7 @@ const paymentStatusLabels = {
 };
 
 export default function AdminProjectCommercial() {
+  const { t, direction } = useLanguage();
   const [params] = useSearchParams();
 
   const [projects, setProjects] = useState([]);
@@ -514,7 +516,7 @@ export default function AdminProjectCommercial() {
   if (loading) {
     return (
       <div
-        dir="rtl"
+        dir={direction}
         className="p-10 text-slate-500"
       >
         جارٍ تحميل البيانات...
@@ -525,7 +527,7 @@ export default function AdminProjectCommercial() {
   if (!projects.length) {
     return (
       <div
-        dir="rtl"
+        dir={direction}
         className="p-10"
       >
         أنشئ مشروعًا أولًا من صفحة
@@ -536,15 +538,13 @@ export default function AdminProjectCommercial() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10 md:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              التنفيذ والتجاري
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("التنفيذ والتجاري")}</h1>
 
             <p className="mt-3 text-slate-600">
               إدارة العقد والمهام وأوامر
@@ -563,9 +563,7 @@ export default function AdminProjectCommercial() {
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <select
@@ -590,29 +588,29 @@ export default function AdminProjectCommercial() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           <Metric
-            label="قيمة المشروع"
+            label={t("قيمة المشروع")}
             value={
               project?.contract_value
             }
           />
 
           <Metric
-            label="إجمالي الفواتير"
+            label={t("إجمالي الفواتير")}
             value={invoiced}
           />
 
           <Metric
-            label="المحصل"
+            label={t("المحصل")}
             value={paid}
           />
 
           <Metric
-            label="المتبقي"
+            label={t("المتبقي")}
             value={outstanding}
           />
 
           <Metric
-            label="أوامر الشراء"
+            label={t("أوامر الشراء")}
             value={purchasing}
           />
         </div>
@@ -620,7 +618,7 @@ export default function AdminProjectCommercial() {
         <Notice message={message} />
 
         <Section
-          title="العقود"
+          title={t("العقود")}
           icon={<FaFileContract />}
         >
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -632,9 +630,9 @@ export default function AdminProjectCommercial() {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-5 py-3 font-black text-white disabled:opacity-60"
               >
                 <FaPlus />
-                {creatingContract
+                {t(creatingContract
                   ? "جارٍ إنشاء العقد..."
-                  : "إنشاء عقد من المشروع"}
+                  : "إنشاء عقد من المشروع")}
               </button>
             ) : (
               <span className="rounded-xl bg-blue-50 px-4 py-3 text-sm font-black text-blue-800">
@@ -759,9 +757,7 @@ export default function AdminProjectCommercial() {
                 id="task-owner"
                 className="form-input"
               >
-                <option value="">
-                  غير معين
-                </option>
+                <option value="">{t("غير معين")}</option>
 
                 {team.map((row) => (
                   <option
@@ -801,9 +797,9 @@ export default function AdminProjectCommercial() {
               <>
                 <b>{row.title}</b>
                 <p className="mt-2 text-slate-500">
-                  {row.owner
+                  {t(row.owner
                     ?.full_name ||
-                    "غير معين"}{" "}
+                    "غير معين")}{" "}
                   — {row.status}
                 </p>
               </>
@@ -812,7 +808,7 @@ export default function AdminProjectCommercial() {
         </Section>
 
         <Section
-          title="أوامر الشراء"
+          title={t("أوامر الشراء")}
           icon={<FaBuilding />}
         >
           <QuickForm
@@ -919,9 +915,7 @@ export default function AdminProjectCommercial() {
 
                 <div className="mt-4 space-y-2 text-sm">
                   <p className="flex justify-between">
-                    <span>
-                      الإجمالي
-                    </span>
+                    <span>{t("الإجمالي")}</span>
                     <strong dir="ltr">
                       {money(
                         row.total_amount
@@ -932,9 +926,7 @@ export default function AdminProjectCommercial() {
                   </p>
 
                   <p className="flex justify-between">
-                    <span>
-                      المدفوع
-                    </span>
+                    <span>{t("المدفوع")}</span>
                     <strong dir="ltr">
                       {money(
                         row.amount_paid
@@ -945,9 +937,7 @@ export default function AdminProjectCommercial() {
                   </p>
 
                   <p className="flex justify-between">
-                    <span>
-                      المتبقي
-                    </span>
+                    <span>{t("المتبقي")}</span>
                     <strong dir="ltr">
                       {money(
                         row.balance_due
@@ -958,8 +948,7 @@ export default function AdminProjectCommercial() {
                   </p>
                 </div>
 
-                <p className="mt-3 text-sm text-slate-500">
-                  الاستحقاق:{" "}
+                <p className="mt-3 text-sm text-slate-500">{t("الاستحقاق:")}{" "}
                   {row.due_date || "—"}
                 </p>
 
@@ -1182,6 +1171,7 @@ function InvoiceForm({
   activeContract,
   onSave,
 }) {
+  const { t, direction } = useLanguage();
   const [values, setValues] =
     useState({
       contract_id:
@@ -1242,9 +1232,7 @@ function InvoiceForm({
           })
         }
       >
-        <option value="">
-          اختر العقد
-        </option>
+        <option value="">{t("اختر العقد")}</option>
 
         {contracts.map((row) => (
           <option
@@ -1281,7 +1269,7 @@ function InvoiceForm({
           min="0"
           step="0.01"
           className="form-input"
-          placeholder="الضريبة"
+          placeholder={t("الضريبة")}
           value={values.tax_rate}
           onChange={(event) =>
             setValues({
@@ -1334,6 +1322,7 @@ function PaymentForm({
   invoices,
   onSave,
 }) {
+  const { t, direction } = useLanguage();
   const [values, setValues] =
     useState({
       invoice_id: "",
@@ -1406,7 +1395,7 @@ function PaymentForm({
         min="0"
         step="0.01"
         className="form-input"
-        placeholder="المبلغ"
+        placeholder={t("المبلغ")}
         value={values.amount}
         onChange={(event) =>
           setValues({
@@ -1434,7 +1423,7 @@ function PaymentForm({
 
       <input
         className="form-input"
-        placeholder="طريقة الدفع"
+        placeholder={t("طريقة الدفع")}
         value={
           values.payment_method
         }
@@ -1449,7 +1438,7 @@ function PaymentForm({
 
       <input
         className="form-input"
-        placeholder="المرجع"
+        placeholder={t("المرجع")}
         value={
           values.reference_no
         }

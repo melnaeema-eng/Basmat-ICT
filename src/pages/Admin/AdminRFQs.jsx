@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -37,6 +38,7 @@ const customerTypeLabels = {
 };
 
 export default function AdminRFQs() {
+  const { t, direction } = useLanguage();
   const [requests, setRequests] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -188,7 +190,7 @@ export default function AdminRFQs() {
     <div className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <PageHeader
-          title="طلبات عروض الأسعار"
+          title={t("طلبات عروض الأسعار")}
           description="متابعة طلبات الأفراد والشركات والمرفقات المرتبطة بها."
           loading={loading}
           onRefresh={loadRequests}
@@ -213,7 +215,7 @@ export default function AdminRFQs() {
           {loading ? (
             <EmptyState text="جارٍ تحميل طلبات عرض السعر..." />
           ) : filteredRequests.length === 0 ? (
-            <EmptyState text="لا توجد طلبات مطابقة." />
+            <EmptyState text={t("لا توجد طلبات مطابقة.")} />
           ) : (
             filteredRequests.map((request) => (
               <RequestCard
@@ -241,6 +243,7 @@ function PageHeader({
   loading,
   onRefresh,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -260,7 +263,7 @@ function PageHeader({
         className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white transition hover:bg-[#0d2d69] disabled:cursor-not-allowed disabled:opacity-60"
       >
         <FaRotate />
-        {loading ? "جارٍ التحديث..." : "تحديث"}
+        {t(loading ? "جارٍ التحديث..." : "تحديث")}
       </button>
     </div>
   );
@@ -274,6 +277,7 @@ function FilterBar({
   customerTypeFilter,
   onCustomerTypeChange,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="mt-8 grid gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:grid-cols-[1fr_220px_220px]">
       <div className="relative">
@@ -297,7 +301,7 @@ function FilterBar({
         }
         className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 outline-none focus:border-blue-500"
       >
-        <option value="all">كل الحالات</option>
+        <option value="all">{t("كل الحالات")}</option>
 
         {statusOptions.map((option) => (
           <option
@@ -330,6 +334,7 @@ function RequestCard({
   onStatusChange,
   onUpdated,
 }) {
+  const { t, direction } = useLanguage();
   const attachments = Array.isArray(
     request.attachments
   )
@@ -359,9 +364,7 @@ function RequestCard({
             </span>
 
             {request.nda_required && (
-              <span className="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-800">
-                NDA مطلوب
-              </span>
+              <span className="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-800">{t("NDA مطلوب")}</span>
             )}
           </div>
 
@@ -402,7 +405,7 @@ function RequestCard({
               ? <FaBuilding />
               : <FaUser />
           }
-          label="نوع العميل"
+          label={t("نوع العميل")}
           value={
             customerTypeLabels[
               request.customer_type
@@ -412,23 +415,23 @@ function RequestCard({
 
         <InfoItem
           label={
-            request.customer_type === "company"
+            t(request.customer_type === "company"
               ? "مسؤول التواصل"
-              : "الاسم"
+              : "الاسم")
           }
           value={request.full_name}
         />
 
         <InfoItem
           icon={<FaPhone />}
-          label="الجوال"
+          label={t("الجوال")}
           value={request.phone}
           href={`tel:${request.phone}`}
         />
 
         <InfoItem
           icon={<FaEnvelope />}
-          label="البريد"
+          label={t("البريد")}
           value={request.email}
           href={`mailto:${request.email}`}
         />
@@ -436,28 +439,28 @@ function RequestCard({
         {request.customer_type === "company" && (
           <InfoItem
             icon={<FaBuilding />}
-            label="الشركة أو الجهة"
+            label={t("الشركة أو الجهة")}
             value={request.company}
           />
         )}
 
         <InfoItem
-          label="المدينة"
+          label={t("المدينة")}
           value={request.city}
         />
 
         <InfoItem
-          label="نوع المشروع"
+          label={t("نوع المشروع")}
           value={request.project_type}
         />
 
         <InfoItem
-          label="القيمة التقديرية"
+          label={t("القيمة التقديرية")}
           value={request.project_value}
         />
 
         <InfoItem
-          label="تاريخ البدء المتوقع"
+          label={t("تاريخ البدء المتوقع")}
           value={
             request.expected_start_date
               ? formatDateOnly(
@@ -469,9 +472,7 @@ function RequestCard({
       </div>
 
       <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-        <p className="text-sm font-bold text-slate-500">
-          وصف المشروع
-        </p>
+        <p className="text-sm font-bold text-slate-500">{t("وصف المشروع")}</p>
 
         <p className="mt-3 whitespace-pre-wrap leading-8 text-slate-700">
           {request.project_description || "—"}
@@ -525,6 +526,7 @@ function AttachmentsList({ attachments }) {
 }
 
 function AttachmentItem({ attachment }) {
+  const { t, direction } = useLanguage();
   async function downloadFile() {
     try {
       const { data, error } =
@@ -567,13 +569,13 @@ function AttachmentItem({ attachment }) {
 
         <div className="min-w-0">
           <p className="truncate font-bold text-[#071d49]">
-            {attachment.original_name ||
-              "مرفق"}
+            {t(attachment.original_name ||
+              "مرفق")}
           </p>
 
           <p className="mt-1 text-xs text-slate-500">
-            {attachment.document_type ||
-              "عام"}{" "}
+            {t(attachment.document_type ||
+              "عام")}{" "}
             • {formatFileSize(attachment.size)}
           </p>
         </div>
@@ -583,7 +585,7 @@ function AttachmentItem({ attachment }) {
         type="button"
         onClick={downloadFile}
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 transition hover:bg-blue-200"
-        aria-label="تنزيل المرفق"
+        aria-label={t("تنزيل المرفق")}
       >
         <FaDownload />
       </button>

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useState } from "react";
 import {
   FaEnvelope,
@@ -19,6 +20,7 @@ const initialForm = {
 };
 
 export default function Contact() {
+  const { t, direction } = useLanguage();
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -83,7 +85,7 @@ export default function Contact() {
   }
 
   return (
-    <div dir="rtl">
+    <div dir={direction}>
       <section className="relative overflow-hidden bg-[#03152f] pb-36 pt-20 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.28),transparent_35%),radial-gradient(circle_at_80%_60%,rgba(14,165,233,0.18),transparent_38%)]" />
 
@@ -93,18 +95,12 @@ export default function Contact() {
 
         <div className="company-container relative text-center">
           <span className="font-bold tracking-[0.25em] text-cyan-300">
-            CONTACT US
+            {t("CONTACT US" )}
           </span>
 
-          <h1 className="mt-5 text-4xl font-black md:text-6xl">
-            تواصل معنا
-          </h1>
+          <h1 className="mt-5 text-4xl font-black md:text-6xl">{t("تواصل معنا")}</h1>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">
-            يسعدنا مناقشة احتياجات مشاريع تقنية المعلومات،
-            الاتصالات، الأمن السيبراني، مراكز البيانات
-            والاستشارات الهندسية.
-          </p>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">{t("يسعدنا مناقشة احتياجات مشاريع تقنية المعلومات، الاتصالات، الأمن السيبراني، مراكز البيانات والاستشارات الهندسية.")}</p>
         </div>
 
         <SectionWaves
@@ -120,28 +116,28 @@ export default function Contact() {
           <div className="space-y-5">
             <ContactCard
               icon={<FaPhone />}
-              title="الهاتف"
+              title={t("الهاتف")}
               value="+966 55 007 3576"
 href="tel:+966550073576"
             />
 
             <ContactCard
               icon={<FaWhatsapp />}
-              title="واتساب"
+              title={t("واتساب")}
               value="+966 55 007 3576"
 href="https://wa.me/966550073576?text=السلام عليكم، أرغب في الاستفسار عن خدمات بصمة النوابغ لتقنية المعلومات والاتصالات."
             />
 
             <ContactCard
               icon={<FaEnvelope />}
-              title="البريد الإلكتروني"
+              title={t("البريد الإلكتروني")}
               value="info@basmat-alnawabig.com.sa"
               href="mailto:info@basmat-alnawabig.com.sa"
             />
 
             <ContactCard
               icon={<FaLocationDot />}
-              title="الموقع"
+              title={t("الموقع")}
               value="الرياض، المملكة العربية السعودية"
             />
 <div className="grid gap-4 pt-2">
@@ -149,9 +145,7 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
     href="tel:+966550073576"
     className="flex items-center justify-center gap-3 rounded-2xl bg-[#ff7417] px-6 py-4 text-lg font-black text-white transition hover:bg-[#ff812d]"
   >
-    <FaPhone />
-    اتصل الآن
-  </a>
+    <FaPhone />{t("اتصل الآن")}</a>
 
   <a
     href="https://wa.me/966550073576?text=السلام عليكم، أرغب في الاستفسار عن خدمات بصمة النوابغ لتقنية المعلومات والاتصالات."
@@ -159,18 +153,14 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
     rel="noreferrer"
     className="flex items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 py-4 text-lg font-black text-white transition hover:opacity-90"
   >
-    <FaWhatsapp />
-    راسلنا عبر واتساب
-  </a>
+    <FaWhatsapp />{t("راسلنا عبر واتساب")}</a>
 </div>
             <div className="rounded-3xl bg-[#071d49] p-8 text-white shadow-xl">
-              <h2 className="text-2xl font-black">
-                ساعات العمل
-              </h2>
+              <h2 className="text-2xl font-black">{t("ساعات العمل")}</h2>
 
               <div className="mt-6 space-y-3 text-blue-100">
-                <p>الأحد – الخميس: 8:00 صباحًا – 5:00 مساءً</p>
-                <p>الجمعة والسبت: مغلق</p>
+                <p>{t("الأحد – الخميس: 8:00 صباحًا – 5:00 مساءً")}</p>
+                <p>{t("الجمعة والسبت: مغلق")}</p>
               </div>
             </div>
           </div>
@@ -179,52 +169,48 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
             onSubmit={handleSubmit}
             className="rounded-3xl border border-slate-200 bg-slate-50 p-7 shadow-sm md:p-10"
           >
-            <h2 className="text-3xl font-black text-[#071d49]">
-              أرسل لنا رسالة
-            </h2>
+            <h2 className="text-3xl font-black text-[#071d49]">{t("أرسل لنا رسالة")}</h2>
 
-            <p className="mt-3 text-slate-600">
-              املأ النموذج وسيتواصل معك فريقنا في أقرب وقت.
-            </p>
+            <p className="mt-3 text-slate-600">{t("املأ النموذج وسيتواصل معك فريقنا في أقرب وقت.")}</p>
 
             {errorMessage && (
               <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
-                {errorMessage}
+                {t(errorMessage)}
               </div>
             )}
 
             {successMessage && (
               <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-4 text-green-700">
-                {successMessage}
+                {t(successMessage)}
               </div>
             )}
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-              <FormField label="الاسم الكامل" required>
+              <FormField label={t("الاسم الكامل")} required>
                 <input
                   type="text"
                   value={form.full_name}
                   onChange={(event) =>
                     updateField("full_name", event.target.value)
                   }
-                  placeholder="اكتب اسمك"
+                  placeholder={t("اكتب اسمك")}
                   className="form-input"
                 />
               </FormField>
 
-              <FormField label="اسم الشركة">
+              <FormField label={t("اسم الشركة")}>
                 <input
                   type="text"
                   value={form.company}
                   onChange={(event) =>
                     updateField("company", event.target.value)
                   }
-                  placeholder="اسم الشركة أو الجهة"
+                  placeholder={t("اسم الشركة أو الجهة")}
                   className="form-input"
                 />
               </FormField>
 
-              <FormField label="رقم الجوال" required>
+              <FormField label={t("رقم الجوال")} required>
                 <input
                   type="tel"
                   value={form.phone}
@@ -237,7 +223,7 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
                 />
               </FormField>
 
-              <FormField label="البريد الإلكتروني" required>
+              <FormField label={t("البريد الإلكتروني")} required>
                 <input
                   type="email"
                   value={form.email}
@@ -251,7 +237,7 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
               </FormField>
 
               <div className="md:col-span-2">
-                <FormField label="نوع الخدمة" required>
+                <FormField label={t("نوع الخدمة")} required>
                   <select
                     value={form.service}
                     onChange={(event) =>
@@ -259,42 +245,28 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
                     }
                     className="form-input"
                   >
-                    <option value="">اختر الخدمة</option>
-                    <option value="it">تقنية المعلومات</option>
-                    <option value="network">
-                      الشبكات والبنية التحتية
-                    </option>
-                    <option value="cyber-security">
-                      الأمن السيبراني
-                    </option>
-                    <option value="data-centers">
-                      مراكز البيانات
-                    </option>
-                    <option value="cloud">
-                      الحوسبة السحابية
-                    </option>
-                    <option value="elv">
-                      أنظمة ELV والمباني الذكية
-                    </option>
-                    <option value="consulting">
-                      الاستشارات الهندسية
-                    </option>
-                    <option value="quotation">
-                      طلب عرض سعر
-                    </option>
+                    <option value="">{t("اختر الخدمة")}</option>
+                    <option value="it">{t("تقنية المعلومات")}</option>
+                    <option value="network">{t("الشبكات والبنية التحتية")}</option>
+                    <option value="cyber-security">{t("الأمن السيبراني")}</option>
+                    <option value="data-centers">{t("مراكز البيانات")}</option>
+                    <option value="cloud">{t("الحوسبة السحابية")}</option>
+                    <option value="elv">{t("أنظمة ELV والمباني الذكية")}</option>
+                    <option value="consulting">{t("الاستشارات الهندسية")}</option>
+                    <option value="quotation">{t("طلب عرض سعر")}</option>
                   </select>
                 </FormField>
               </div>
 
               <div className="md:col-span-2">
-                <FormField label="تفاصيل الطلب" required>
+                <FormField label={t("تفاصيل الطلب")} required>
                   <textarea
                     rows={6}
                     value={form.message}
                     onChange={(event) =>
                       updateField("message", event.target.value)
                     }
-                    placeholder="اكتب تفاصيل المشروع أو الطلب"
+                    placeholder={t("اكتب تفاصيل المشروع أو الطلب")}
                     className="form-input resize-none"
                   />
                 </FormField>
@@ -306,7 +278,7 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
               disabled={submitting}
               className="mt-8 w-full rounded-2xl bg-[#ff7417] px-8 py-4 text-lg font-black text-white transition hover:bg-[#ff812d] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
             >
-              {submitting ? "جارٍ الإرسال..." : "إرسال الطلب"}
+              {t(submitting ? "جارٍ الإرسال..." : "إرسال الطلب")}
             </button>
           </form>
         </div>
@@ -316,6 +288,7 @@ href="https://wa.me/966550073576?text=السلام عليكم، أرغب في ا
 }
 
 function ContactCard({ icon, title, value, href }) {
+  const { t, direction } = useLanguage();
   const content = (
     <div className="flex items-center gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-[#123878]">
@@ -324,7 +297,7 @@ function ContactCard({ icon, title, value, href }) {
 
       <div>
         <p className="text-sm font-bold text-slate-500">
-          {title}
+          {t(title)}
         </p>
 
         <p
@@ -340,7 +313,7 @@ function ContactCard({ icon, title, value, href }) {
               : "",
           ].join(" ")}
         >
-          {value}
+          {t(value)}
         </p>
       </div>
     </div>
@@ -364,10 +337,11 @@ function FormField({
   required = false,
   children,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div>
       <label className="mb-2 block font-bold text-slate-700">
-        {label}
+        {t(label)}
 
         {required && (
           <span className="mr-1 text-red-500">*</span>

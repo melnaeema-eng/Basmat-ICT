@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { FaArrowTrendUp, FaChartPie, FaPrint, FaRotate } from "react-icons/fa6";
 import { supabase } from "../../lib/supabase";
@@ -5,6 +6,7 @@ import { supabase } from "../../lib/supabase";
 const money = (v) => Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function AdminExecutiveReports() {
+  const { t, direction } = useLanguage();
   const [period, setPeriod] = useState("year");
   const [data, setData] = useState({ quotations: [], projects: [], invoices: [], payments: [], customers: [], tickets: [] });
   const [loading, setLoading] = useState(true);
@@ -49,24 +51,24 @@ export default function AdminExecutiveReports() {
   const openTickets = d.tickets.filter(x=>!["resolved","closed"].includes(x.status)).length;
   const urgentTickets = d.tickets.filter(x=>x.priority==="urgent" && !["resolved","closed"].includes(x.status)).length;
 
-  return <div dir="rtl" className="px-4 py-10 md:px-8 print:p-0"><div className="mx-auto max-w-7xl">
+  return <div dir={direction} className="px-4 py-10 md:px-8 print:p-0"><div className="mx-auto max-w-7xl">
     <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
       <div><div className="flex items-center gap-3"><FaChartPie className="text-3xl text-[#ff7417]"/><h1 className="text-4xl font-black text-[#071d49]">Executive Dashboard</h1></div><p className="mt-2 text-slate-600">ملخص تنفيذي للمبيعات والمشاريع والتحصيل والدعم.</p></div>
-      <div className="flex flex-wrap gap-2"><button onClick={load} className="rounded-xl bg-slate-100 px-4 py-3 font-black"><FaRotate className="inline ml-2"/>تحديث</button><button onClick={()=>window.print()} className="rounded-xl bg-[#123878] px-4 py-3 font-black text-white"><FaPrint className="inline ml-2"/>طباعة / PDF</button></div>
+      <div className="flex flex-wrap gap-2"><button onClick={load} className="rounded-xl bg-slate-100 px-4 py-3 font-black"><FaRotate className="inline ml-2"/>{t("تحديث")}</button><button onClick={()=>window.print()} className="rounded-xl bg-[#123878] px-4 py-3 font-black text-white"><FaPrint className="inline ml-2"/>طباعة / PDF</button></div>
     </div>
     <div className="mt-6 flex flex-wrap gap-2 print:hidden">{[["month","هذا الشهر"],["quarter","هذا الربع"],["year","هذه السنة"],["all","الكل"]].map(([v,l])=><button key={v} onClick={()=>setPeriod(v)} className={["rounded-xl px-4 py-2 font-black",period===v?"bg-[#ff7417] text-white":"bg-white border text-slate-700"].join(" ")}>{l}</button>)}</div>
     {error && <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">{error}</div>}
     {loading ? <div className="mt-10 text-center font-bold text-slate-500">جاري تحميل المؤشرات...</div> : <>
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="قيمة المشاريع" value={`${money(contractValue)} SAR`}/><Kpi label="إجمالي الفواتير" value={`${money(invoiced)} SAR`}/><Kpi label="المحصل" value={`${money(collected)} SAR`}/><Kpi label="الرصيد المستحق" value={`${money(balance)} SAR`} warn={balance>0}/>
-        <Kpi label="المشاريع النشطة" value={activeProjects}/><Kpi label="المشاريع المكتملة" value={completedProjects}/><Kpi label="متوسط الإنجاز" value={`${avgProgress}%`}/><Kpi label="فواتير متأخرة" value={overdueInvoices} warn={overdueInvoices>0}/>
+        <Kpi label={t("قيمة المشاريع")} value={`${money(contractValue)} SAR`}/><Kpi label={t("إجمالي الفواتير")} value={`${money(invoiced)} SAR`}/><Kpi label={t("المحصل")} value={`${money(collected)} SAR`}/><Kpi label={t("الرصيد المستحق")} value={`${money(balance)} SAR`} warn={balance>0}/>
+        <Kpi label={t("المشاريع النشطة")} value={activeProjects}/><Kpi label="المشاريع المكتملة" value={completedProjects}/><Kpi label="متوسط الإنجاز" value={`${avgProgress}%`}/><Kpi label={t("فواتير متأخرة")} value={overdueInvoices} warn={overdueInvoices>0}/>
       </section>
       <section className="mt-8 grid gap-6 lg:grid-cols-3">
-        <Panel title="Sales Conversion"><Bar label="عروض الأسعار" value={d.quotations.length} max={Math.max(d.quotations.length,1)}/><Bar label="مقبولة" value={accepted} max={Math.max(d.quotations.length,1)}/><Big label="معدل التحويل" value={`${conversion}%`}/></Panel>
+        <Panel title="Sales Conversion"><Bar label={t("عروض الأسعار")} value={d.quotations.length} max={Math.max(d.quotations.length,1)}/><Bar label="مقبولة" value={accepted} max={Math.max(d.quotations.length,1)}/><Big label="معدل التحويل" value={`${conversion}%`}/></Panel>
         <Panel title="Projects"><Bar label="نشطة" value={activeProjects} max={Math.max(d.projects.length,1)}/><Bar label="مكتملة" value={completedProjects} max={Math.max(d.projects.length,1)}/><Big label="إجمالي المشاريع" value={d.projects.length}/></Panel>
-        <Panel title="Support"><Bar label="تذاكر مفتوحة" value={openTickets} max={Math.max(d.tickets.length,1)}/><Bar label="عاجلة" value={urgentTickets} max={Math.max(d.tickets.length,1)}/><Big label="إجمالي التذاكر" value={d.tickets.length}/></Panel>
+        <Panel title="Support"><Bar label="تذاكر مفتوحة" value={openTickets} max={Math.max(d.tickets.length,1)}/><Bar label={t("عاجلة")} value={urgentTickets} max={Math.max(d.tickets.length,1)}/><Big label="إجمالي التذاكر" value={d.tickets.length}/></Panel>
       </section>
-      <section className="mt-8 grid gap-6 lg:grid-cols-2"><Panel title="Customer & Sales Snapshot"><Row label="عملاء جدد بالفترة" value={d.customers.length}/><Row label="عروض أسعار" value={d.quotations.length}/><Row label="قيمة العروض" value={`${money(d.quotations.reduce((s,x)=>s+Number(x.total_amount||0),0))} SAR`}/></Panel><Panel title="Management Alerts"><Row label="فواتير متأخرة" value={overdueInvoices}/><Row label="تذاكر دعم مفتوحة" value={openTickets}/><Row label="تذاكر عاجلة" value={urgentTickets}/></Panel></section>
+      <section className="mt-8 grid gap-6 lg:grid-cols-2"><Panel title="Customer & Sales Snapshot"><Row label="عملاء جدد بالفترة" value={d.customers.length}/><Row label="عروض أسعار" value={d.quotations.length}/><Row label={t("قيمة العروض")} value={`${money(d.quotations.reduce((s,x)=>s+Number(x.total_amount||0),0))} SAR`}/></Panel><Panel title="Management Alerts"><Row label={t("فواتير متأخرة")} value={overdueInvoices}/><Row label="تذاكر دعم مفتوحة" value={openTickets}/><Row label="تذاكر عاجلة" value={urgentTickets}/></Panel></section>
     </>}
   </div></div>;
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { FaBell, FaCheck, FaRotate } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
@@ -13,6 +14,7 @@ const filters = [
 ];
 
 export default function PortalNotifications() {
+  const { t, direction } = useLanguage();
   const navigate = useNavigate();
   const [rows, setRows] = useState([]);
   const [filter, setFilter] = useState("all");
@@ -76,33 +78,33 @@ export default function PortalNotifications() {
   }), [rows, filter]);
 
   return (
-    <div dir="rtl" className="px-4 py-10">
+    <div dir={direction} className="px-4 py-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-3 text-4xl font-black text-[#071d49]"><FaBell />الإشعارات</h1>
-            <p className="mt-3 text-slate-600">آخر التحديثات على عروض الأسعار والمشاريع والفواتير والدعم.</p>
+            <h1 className="flex items-center gap-3 text-4xl font-black text-[#071d49]"><FaBell />{t("الإشعارات")}</h1>
+            <p className="mt-3 text-slate-600">{t("آخر التحديثات على عروض الأسعار والمشاريع والفواتير والدعم.")}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-orange-100 px-4 py-3 font-black text-orange-800">غير مقروء: {unread}</span>
-            <button onClick={markAllRead} className="rounded-xl border bg-white px-4 py-3 font-black text-slate-700"><FaCheck className="ml-2 inline" />قراءة الكل</button>
-            <button onClick={load} disabled={loading} className="rounded-xl bg-[#123878] px-4 py-3 font-black text-white"><FaRotate className="ml-2 inline" />تحديث</button>
+            <span className="rounded-full bg-orange-100 px-4 py-3 font-black text-orange-800">{t("غير مقروء:")} {unread}</span>
+            <button onClick={markAllRead} className="rounded-xl border bg-white px-4 py-3 font-black text-slate-700"><FaCheck className="ml-2 inline" />{t("قراءة الكل")}</button>
+            <button onClick={load} disabled={loading} className="rounded-xl bg-[#123878] px-4 py-3 font-black text-white"><FaRotate className="ml-2 inline" />{t("تحديث")}</button>
           </div>
         </div>
 
         {announcements.length>0 && <section className="mt-6 space-y-3">
           {announcements.map(item=><article key={item.recipient_id} className={["rounded-2xl border p-5 shadow-sm",item.priority==="important"?"border-orange-300 bg-orange-50":"border-blue-200 bg-blue-50"].join(" ")}>
-            <div className="flex flex-wrap items-start justify-between gap-4"><div><span className="text-xs font-black text-[#ff7417]">إعلان</span><h2 className="mt-1 text-xl font-black text-[#071d49]">{item.title}</h2><p className="mt-2 leading-7 text-slate-600">{item.message}</p></div>{!item.is_read&&<button onClick={()=>markAnnouncementRead(item.recipient_id)} className="rounded-xl bg-white px-4 py-2 font-black text-slate-700">مقروء</button>}</div>
+            <div className="flex flex-wrap items-start justify-between gap-4"><div><span className="text-xs font-black text-[#ff7417]">{t("إعلان")}</span><h2 className="mt-1 text-xl font-black text-[#071d49]">{t(item.title)}</h2><p className="mt-2 leading-7 text-slate-600">{item.message}</p></div>{!item.is_read&&<button onClick={()=>markAnnouncementRead(item.recipient_id)} className="rounded-xl bg-white px-4 py-2 font-black text-slate-700">{t("مقروء")}</button>}</div>
           </article>)}
         </section>}
 
         <div className="mt-6 flex flex-wrap gap-2">
           {filters.map(([value, label]) => (
-            <button key={value} onClick={() => setFilter(value)} className={["rounded-full px-4 py-2 font-black", filter === value ? "bg-[#ff7417] text-white" : "bg-white text-slate-600"].join(" ")}>{label}</button>
+            <button key={value} onClick={() => setFilter(value)} className={["rounded-full px-4 py-2 font-black", filter === value ? "bg-[#ff7417] text-white" : "bg-white text-slate-600"].join(" ")}>{t(label)}</button>
           ))}
         </div>
 
-        {errorMessage && <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">{errorMessage}</div>}
+        {errorMessage && <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">{t(errorMessage)}</div>}
 
         <div className="mt-8 space-y-4">
           {visible.map((item) => (
@@ -111,19 +113,19 @@ export default function PortalNotifications() {
                 <div>
                   <div className="flex items-center gap-2">
                     {!item.is_read && <span className="h-3 w-3 rounded-full bg-orange-500" />}
-                    <h2 className="text-xl font-black text-[#071d49]">{item.title}</h2>
+                    <h2 className="text-xl font-black text-[#071d49]">{t(item.title)}</h2>
                   </div>
                   {item.message && <p className="mt-2 leading-7 text-slate-600">{item.message}</p>}
                   <p className="mt-3 text-xs text-slate-400">{new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.created_at))}</p>
                 </div>
                 <div className="flex gap-2">
-                  {item.action_url && <button onClick={() => openNotification(item)} className="rounded-xl bg-[#071d49] px-4 py-3 font-black text-white">فتح</button>}
-                  {!item.is_read && <button onClick={() => markRead(item.id)} className="rounded-xl border bg-white px-4 py-3 font-black text-slate-700">مقروء</button>}
+                  {item.action_url && <button onClick={() => openNotification(item)} className="rounded-xl bg-[#071d49] px-4 py-3 font-black text-white">{t("فتح")}</button>}
+                  {!item.is_read && <button onClick={() => markRead(item.id)} className="rounded-xl border bg-white px-4 py-3 font-black text-slate-700">{t("مقروء")}</button>}
                 </div>
               </div>
             </article>
           ))}
-          {!loading && !visible.length && <div className="rounded-3xl border bg-white p-10 text-center text-slate-500">لا توجد إشعارات في هذا القسم.</div>}
+          {!loading && !visible.length && <div className="rounded-3xl border bg-white p-10 text-center text-slate-500">{t("لا توجد إشعارات في هذا القسم.")}</div>}
         </div>
       </div>
     </div>

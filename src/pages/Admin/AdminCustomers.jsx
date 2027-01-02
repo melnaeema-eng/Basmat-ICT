@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaBuilding,
@@ -33,6 +34,7 @@ const emptyForm = {
 };
 
 export default function AdminCustomers() {
+  const { t, direction } = useLanguage();
   const [customers, setCustomers] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [searchTerm, setSearchTerm] = useState("");
@@ -245,13 +247,11 @@ export default function AdminCustomers() {
   }, [customers, searchTerm]);
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              العملاء
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("العملاء")}</h1>
             <p className="mt-3 text-slate-600">
               إدارة قاعدة بيانات العملاء وربطهم بالفرص البيعية.
             </p>
@@ -263,9 +263,7 @@ export default function AdminCustomers() {
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white disabled:opacity-60"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <form
@@ -274,7 +272,7 @@ export default function AdminCustomers() {
         >
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-2xl font-black text-[#071d49]">
-              {form.id ? "تعديل العميل" : "إضافة عميل"}
+              {t(form.id ? "تعديل العميل" : "إضافة عميل")}
             </h2>
 
             {form.id && (
@@ -282,15 +280,13 @@ export default function AdminCustomers() {
                 type="button"
                 onClick={() => setForm(emptyForm)}
                 className="rounded-xl border border-slate-300 px-4 py-2 font-bold"
-              >
-                إلغاء التعديل
-              </button>
+              >{t("إلغاء التعديل")}</button>
             )}
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <Select
-              label="نوع العميل"
+              label={t("نوع العميل")}
               value={form.customer_type}
               onChange={(v) => setField("customer_type", v)}
               options={[
@@ -306,13 +302,13 @@ export default function AdminCustomers() {
             />
 
             <Input
-              label="اسم الشركة"
+              label={t("اسم الشركة")}
               value={form.company_name}
               onChange={(v) => setField("company_name", v)}
             />
 
             <Input
-              label="البريد"
+              label={t("البريد")}
               value={form.email}
               dir="ltr"
               type="email"
@@ -320,14 +316,14 @@ export default function AdminCustomers() {
             />
 
             <Input
-              label="الجوال"
+              label={t("الجوال")}
               value={form.phone}
               dir="ltr"
               onChange={(v) => setField("phone", v)}
             />
 
             <Input
-              label="المدينة"
+              label={t("المدينة")}
               value={form.city}
               onChange={(v) => setField("city", v)}
             />
@@ -363,7 +359,7 @@ export default function AdminCustomers() {
             />
 
             <Select
-              label="الحالة"
+              label={t("الحالة")}
               value={form.status}
               onChange={(v) => setField("status", v)}
               options={[
@@ -374,9 +370,7 @@ export default function AdminCustomers() {
             />
 
             <label className="md:col-span-2">
-              <span className="mb-2 block font-bold text-slate-700">
-                ملاحظات
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("ملاحظات")}</span>
               <textarea
                 rows={4}
                 value={form.notes}
@@ -394,7 +388,7 @@ export default function AdminCustomers() {
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white disabled:opacity-60"
           >
             <FaPlus />
-            {saving ? "جارٍ الحفظ..." : "حفظ العميل"}
+            {t(saving ? "جارٍ الحفظ..." : "حفظ العميل")}
           </button>
         </form>
 
@@ -450,11 +444,11 @@ export default function AdminCustomers() {
                   <p dir="ltr">CR: {customer.cr_number}</p>
                 )}
                 <p className="font-bold text-blue-700">
-                  {customer.is_archived
+                  {t(customer.is_archived
                     ? "مؤرشف"
                     : customer.status === "inactive"
                     ? "معطل"
-                    : customer.status}
+                    : customer.status)}
                 </p>
               </div>
 
@@ -477,7 +471,7 @@ export default function AdminCustomers() {
                 {!customer.is_archived && customer.status !== "inactive" && (
                   <button
                     type="button"
-                    title="تعطيل مؤقت"
+                    title={t("تعطيل مؤقت")}
                     onClick={() => setCustomerLifecycle(customer, "disable")}
                     className="rounded-xl bg-amber-100 p-3 text-amber-800"
                   >
@@ -488,7 +482,7 @@ export default function AdminCustomers() {
                 {!customer.is_archived && customer.status === "inactive" && (
                   <button
                     type="button"
-                    title="إعادة تفعيل"
+                    title={t("إعادة تفعيل")}
                     onClick={() => setCustomerLifecycle(customer, "activate")}
                     className="rounded-xl bg-green-100 p-3 text-green-800"
                   >
@@ -499,7 +493,7 @@ export default function AdminCustomers() {
                 {!customer.is_archived ? (
                   <button
                     type="button"
-                    title="أرشفة"
+                    title={t("أرشفة")}
                     onClick={() => setCustomerLifecycle(customer, "archive")}
                     className="rounded-xl bg-slate-200 p-3 text-slate-700"
                   >
@@ -508,7 +502,7 @@ export default function AdminCustomers() {
                 ) : (
                   <button
                     type="button"
-                    title="إعادة من الأرشيف"
+                    title={t("إعادة من الأرشيف")}
                     onClick={() => setCustomerLifecycle(customer, "restore")}
                     className="rounded-xl bg-green-100 p-3 text-green-800"
                   >
@@ -518,7 +512,7 @@ export default function AdminCustomers() {
 
                 <button
                   type="button"
-                  title="حذف نهائي آمن"
+                  title={t("حذف نهائي آمن")}
                   onClick={() => deleteCustomer(customer)}
                   className="rounded-xl bg-red-100 p-3 text-red-700"
                 >

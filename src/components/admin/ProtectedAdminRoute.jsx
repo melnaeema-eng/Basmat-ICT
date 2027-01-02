@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   Navigate,
   Outlet,
@@ -7,6 +8,7 @@ import {
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 
 export default function ProtectedAdminRoute() {
+  const { t, direction } = useLanguage();
   const {
     loading,
     isAuthenticated,
@@ -18,12 +20,10 @@ export default function ProtectedAdminRoute() {
   if (loading) {
     return (
       <div
-        dir="rtl"
+        dir={direction}
         className="flex min-h-screen items-center justify-center bg-slate-50"
       >
-        <div className="rounded-2xl bg-white px-8 py-6 font-bold text-slate-700 shadow">
-          جارٍ التحقق من جلسة الإدارة...
-        </div>
+        <div className="rounded-2xl bg-white px-8 py-6 font-bold text-slate-700 shadow">{t("جارٍ التحقق من جلسة الإدارة...")}</div>
       </div>
     );
   }

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
@@ -13,6 +14,7 @@ const statusLabel = {
 };
 
 export default function PortalRequests() {
+  const { t, direction } = useLanguage();
   const [rows, setRows] = useState([]);
   const [ndas, setNdas] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
@@ -71,40 +73,32 @@ export default function PortalRequests() {
   }
 
   return (
-    <div dir="rtl" className="px-4 py-10">
+    <div dir={direction} className="px-4 py-10">
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-4xl font-black text-[#071d49]">طلباتي</h1>
+        <h1 className="text-4xl font-black text-[#071d49]">{t("طلباتي")}</h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-slate-600">
-            طلبات عروض الأسعار والاستشارات وNDA في مكان واحد.
-          </p>
+          <p className="text-slate-600">{t("طلبات عروض الأسعار والاستشارات وNDA في مكان واحد.")}</p>
 
           <div className="flex flex-wrap gap-3">
             <Link
               to="/quote"
               className="rounded-xl bg-[#071d49] px-5 py-3 font-black text-white shadow-sm transition hover:opacity-90"
-            >
-              + طلب عرض سعر جديد
-            </Link>
+            >{t("+ طلب عرض سعر جديد")}</Link>
             <Link
               to="/consultation"
               className="rounded-xl border-2 border-[#071d49] bg-white px-5 py-3 font-black text-[#071d49] transition hover:bg-slate-50"
-            >
-              + طلب استشارة جديدة
-            </Link>
+            >{t("+ طلب استشارة جديدة")}</Link>
           </div>
         </div>
 
         <div className="mt-6 rounded-3xl border border-blue-100 bg-blue-50/60 p-5">
-          <p className="font-black text-[#071d49]">إضافة طلب جديد</p>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
-            اختر نوع الطلب، أكمل البيانات، وسيظهر الطلب هنا تلقائيًا لمتابعة حالته.
-          </p>
+          <p className="font-black text-[#071d49]">{t("إضافة طلب جديد")}</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600">{t("اختر نوع الطلب، أكمل البيانات، وسيظهر الطلب هنا تلقائيًا لمتابعة حالته.")}</p>
         </div>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
@@ -119,7 +113,7 @@ export default function PortalRequests() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">
-                        {row.type === "rfq" ? "طلب عرض سعر" : "استشارة"}
+                        {t(row.type === "rfq" ? "طلب عرض سعر" : "استشارة")}
                       </span>
                       <p dir="ltr" className="text-right font-black text-blue-700">
                         {row.request_no}
@@ -127,12 +121,12 @@ export default function PortalRequests() {
                     </div>
 
                     <h2 className="mt-3 text-xl font-black text-[#071d49]">
-                      {row.title || "طلب"}
+                      {t(row.title || "طلب")}
                     </h2>
                   </div>
 
                   <span className="rounded-full bg-blue-50 px-4 py-2 font-black text-blue-800">
-                    {statusLabel[row.status] || row.status}
+                    {t(statusLabel[row.status] || row.status)}
                   </span>
                 </div>
 
@@ -143,16 +137,14 @@ export default function PortalRequests() {
                 {row.nda_required && (
                   <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 p-4">
                     <p className="font-black text-orange-950">
-                      NDA: {nda ? nda.status : "جارٍ الإنشاء"}
+                      NDA: {t(nda ? nda.status : "جارٍ الإنشاء")}
                     </p>
 
                     {nda && ["pending","sent"].includes(nda.status) && (
                       <Link
                         to={`/portal/nda/${nda.id}`}
                         className="mt-3 inline-block rounded-xl bg-[#071d49] px-4 py-2 font-black text-white"
-                      >
-                        مراجعة وقبول NDA
-                      </Link>
+                      >{t("مراجعة وقبول NDA")}</Link>
                     )}
                   </div>
                 )}
@@ -161,9 +153,7 @@ export default function PortalRequests() {
           })}
 
           {!rows.length && !errorMessage && (
-            <div className="rounded-3xl bg-white p-8 text-center text-slate-500">
-              لا توجد طلبات حتى الآن.
-            </div>
+            <div className="rounded-3xl bg-white p-8 text-center text-slate-500">{t("لا توجد طلبات حتى الآن.")}</div>
           )}
         </div>
       </div>

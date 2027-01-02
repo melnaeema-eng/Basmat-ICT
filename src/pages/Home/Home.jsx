@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import TechnologyEcosystem from "../../components/TechnologyEcosystem/TechnologyEcosystem";
 import Footer from "../../components/Footer/Footer";
 import CTA from "../../components/CTA/CTA";
@@ -37,6 +38,7 @@ const capabilities = [
 ];
 
 export default function Home() {
+  const { t, direction } = useLanguage();
   return (
     <>
       <Hero />
@@ -45,25 +47,13 @@ export default function Home() {
         <div className="company-container">
           <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="lg:sticky lg:top-28">
-              <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">
-                ABOUT BASMAT ICT
-              </span>
-              <h2 className="mt-4 text-3xl font-black leading-[1.4] text-[#0f2747] md:text-4xl">
-                شريك تقني يفهم المشروع
-                <br />
-                من زاوية الأعمال والهندسة.
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-                بصمة النوابغ شركة سعودية تقدم حلول ICT والاتصالات ومراكز البيانات
-                والشبكات وELV والاستشارات الهندسية. نركز على بناء حلول عملية، موثوقة،
-                قابلة للتشغيل والتوسع، وليس مجرد توريد منتجات.
-              </p>
+              <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">{t("ABOUT BASMAT ICT")}</span>
+              <h2 className="mt-4 text-3xl font-black leading-[1.4] text-[#0f2747] md:text-4xl">{t("شريك تقني يفهم المشروع")}<br />{t("من زاوية الأعمال والهندسة.")}</h2>
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">{t("بصمة النوابغ شركة سعودية تقدم حلول ICT والاتصالات ومراكز البيانات والشبكات وELV والاستشارات الهندسية. نركز على بناء حلول عملية، موثوقة، قابلة للتشغيل والتوسع، وليس مجرد توريد منتجات.")}</p>
 
               <div className="mt-8 border-r-2 border-[#e96f20] pr-5">
-                <p className="text-sm font-black text-[#0f2747]">منهجنا</p>
-                <p className="mt-2 text-sm leading-7 text-slate-500">
-                  نفهم المتطلبات ← نصمم الحل ← ننفذ باحتراف ← نختبر ونوثق ← ندعم التشغيل.
-                </p>
+                <p className="text-sm font-black text-[#0f2747]">{t("منهجنا")}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-500">{t("نفهم المتطلبات ← نصمم الحل ← ننفذ باحتراف ← نختبر ونوثق ← ندعم التشغيل.")}</p>
               </div>
             </div>
 
@@ -77,8 +67,8 @@ export default function Home() {
                     <Icon />
                   </div>
                   <p className="mt-5 text-xs font-black tracking-wider text-slate-300">0{index + 1}</p>
-                  <h3 className="mt-1 text-xl font-black text-[#0f2747]">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-500">{text}</p>
+                  <h3 className="mt-1 text-xl font-black text-[#0f2747]">{t(title)}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-500">{t(text)}</p>
                 </article>
               ))}
             </div>

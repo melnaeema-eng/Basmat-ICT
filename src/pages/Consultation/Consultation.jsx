@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
@@ -65,6 +66,7 @@ const consultationTypes = [
 ];
 
 export default function Consultation() {
+  const { t, direction } = useLanguage();
    const fileInputRef = useRef(null);
    const { profile } = useCustomerAuth();
 
@@ -339,7 +341,7 @@ nda_required: form.nda_required,
   }
 
   return (
-    <div dir="rtl">
+    <div dir={direction}>
       <section className="relative overflow-hidden bg-[#03152f] pb-36 pt-20 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.28),transparent_35%),radial-gradient(circle_at_80%_60%,rgba(14,165,233,0.18),transparent_38%)]" />
 
@@ -348,19 +350,11 @@ nda_required: form.nda_required,
         </div>
 
         <div className="company-container relative text-center">
-          <span className="inline-flex rounded-full bg-[#ff7417] px-6 py-3 text-sm font-black text-white">
-            🎁 الاستشارة الأولى مجانية
-          </span>
+          <span className="inline-flex rounded-full bg-[#ff7417] px-6 py-3 text-sm font-black text-white">{t("🎁 الاستشارة الأولى مجانية")}</span>
 
-          <h1 className="mt-6 text-4xl font-black md:text-6xl">
-            احجز استشارة مجانية
-          </h1>
+          <h1 className="mt-6 text-4xl font-black md:text-6xl">{t("احجز استشارة مجانية")}</h1>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">
-            احصل على استشارة أولية مجانية لمدة تصل إلى 30 دقيقة
-            مع أحد مهندسينا لمناقشة احتياجات مشروعك وتقديم
-            التوصيات الأولية.
-          </p>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">{t("احصل على استشارة أولية مجانية لمدة تصل إلى 30 دقيقة مع أحد مهندسينا لمناقشة احتياجات مشروعك وتقديم التوصيات الأولية.")}</p>
         </div>
 
         <SectionWaves
@@ -376,28 +370,21 @@ nda_required: form.nda_required,
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.75fr_1.25fr]">
             <div className="space-y-6">
               <div className="rounded-3xl bg-[#071d49] p-8 text-white shadow-xl">
-                <h2 className="text-2xl font-black">
-                  ماذا تشمل الاستشارة؟
-                </h2>
+                <h2 className="text-2xl font-black">{t("ماذا تشمل الاستشارة؟")}</h2>
 
                 <ul className="mt-6 space-y-4 leading-8 text-blue-100">
-                  <li>✓ مناقشة احتياجات المشروع.</li>
-                  <li>✓ تقييم أولي للحلول المناسبة.</li>
-                  <li>✓ تحديد المخاطر والنقاط المهمة.</li>
-                  <li>✓ توصيات هندسية وتقنية أولية.</li>
-                  <li>✓ مدة تصل إلى 30 دقيقة.</li>
+                  <li>{t("✓ مناقشة احتياجات المشروع.")}</li>
+                  <li>{t("✓ تقييم أولي للحلول المناسبة.")}</li>
+                  <li>{t("✓ تحديد المخاطر والنقاط المهمة.")}</li>
+                  <li>{t("✓ توصيات هندسية وتقنية أولية.")}</li>
+                  <li>{t("✓ مدة تصل إلى 30 دقيقة.")}</li>
                 </ul>
               </div>
 
               <div className="rounded-3xl border border-orange-200 bg-orange-50 p-7 text-orange-950">
-                <h3 className="text-xl font-black">
-                  شروط الاستشارة المجانية
-                </h3>
+                <h3 className="text-xl font-black">{t("شروط الاستشارة المجانية")}</h3>
 
-                <p className="mt-4 leading-8">
-                  تقدم الاستشارة المجانية مرة واحدة لكل عميل أو جهة،
-                  وتشمل التقييم الأولي والتوصيات العامة فقط.
-                </p>
+                <p className="mt-4 leading-8">{t("تقدم الاستشارة المجانية مرة واحدة لكل عميل أو جهة، وتشمل التقييم الأولي والتوصيات العامة فقط.")}</p>
               </div>
             </div>
 
@@ -411,47 +398,42 @@ nda_required: form.nda_required,
                 onSubmit={handleSubmit}
                 className="rounded-3xl border border-slate-200 bg-slate-50 p-7 shadow-sm md:p-10"
               >
-                <h2 className="text-3xl font-black text-[#071d49]">
-                  بيانات طلب الاستشارة
-                </h2>
+                <h2 className="text-3xl font-black text-[#071d49]">{t("بيانات طلب الاستشارة")}</h2>
 
-                <p className="mt-3 leading-8 text-slate-600">
-                  املأ البيانات التالية وسيتواصل معك فريقنا لتحديد
-                  الموعد المناسب.
-                </p>
+                <p className="mt-3 leading-8 text-slate-600">{t("املأ البيانات التالية وسيتواصل معك فريقنا لتحديد الموعد المناسب.")}</p>
 
                 {errorMessage && (
                   <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
-                    {errorMessage}
+                    {t(errorMessage)}
                   </div>
                 )}
 
                 <div className="mt-8 grid gap-6 md:grid-cols-2">
-                  <FormField label="الاسم الكامل" required>
+                  <FormField label={t("الاسم الكامل")} required>
                     <input
                       type="text"
                       value={form.full_name}
                       onChange={(event) =>
                         updateField("full_name", event.target.value)
                       }
-                      placeholder="اكتب الاسم الكامل"
+                      placeholder={t("اكتب الاسم الكامل")}
                       className="form-input"
                     />
                   </FormField>
 
-                  <FormField label="اسم الشركة أو الجهة">
+                  <FormField label={t("اسم الشركة أو الجهة")}>
                     <input
                       type="text"
                       value={form.company}
                       onChange={(event) =>
                         updateField("company", event.target.value)
                       }
-                      placeholder="اسم الشركة"
+                      placeholder={t("اسم الشركة")}
                       className="form-input"
                     />
                   </FormField>
 
-                  <FormField label="رقم الجوال" required>
+                  <FormField label={t("رقم الجوال")} required>
                     <input
                       type="tel"
                       value={form.phone}
@@ -464,7 +446,7 @@ nda_required: form.nda_required,
                     />
                   </FormField>
 
-                  <FormField label="البريد الإلكتروني" required>
+                  <FormField label={t("البريد الإلكتروني")} required>
                     <input
                       type="email"
                       value={form.email}
@@ -478,7 +460,7 @@ nda_required: form.nda_required,
                   </FormField>
 
                   <div className="md:col-span-2">
-                    <FormField label="نوع الاستشارة" required>
+                    <FormField label={t("نوع الاستشارة")} required>
                       <select
                         value={form.consultation_type}
                         onChange={(event) =>
@@ -489,11 +471,11 @@ nda_required: form.nda_required,
                         }
                         className="form-input"
                       >
-                        <option value="">اختر نوع الاستشارة</option>
+                        <option value="">{t("اختر نوع الاستشارة")}</option>
 
                         {consultationTypes.map((item) => (
                           <option key={item.value} value={item.value}>
-                            {item.label}
+                            {t(item.label)}
                           </option>
                         ))}
                       </select>
@@ -501,28 +483,28 @@ nda_required: form.nda_required,
                   </div>
 
                   <div className="md:col-span-2">
-                    <FormField label="موضوع الاستشارة" required>
+                    <FormField label={t("موضوع الاستشارة")} required>
                       <input
                         type="text"
                         value={form.subject}
                         onChange={(event) =>
                           updateField("subject", event.target.value)
                         }
-                        placeholder="اكتب عنوانًا مختصرًا للاستشارة"
+                        placeholder={t("اكتب عنوانًا مختصرًا للاستشارة")}
                         className="form-input"
                       />
                     </FormField>
                   </div>
 
                   <div className="md:col-span-2">
-                    <FormField label="تفاصيل الاستشارة" required>
+                    <FormField label={t("تفاصيل الاستشارة")} required>
                       <textarea
                         rows={7}
                         value={form.details}
                         onChange={(event) =>
                           updateField("details", event.target.value)
                         }
-                        placeholder="اشرح المشروع أو المشكلة والتوصيات التي تحتاجها"
+                        placeholder={t("اشرح المشروع أو المشكلة والتوصيات التي تحتاجها")}
                         className="form-input resize-none"
                       />
                     </FormField>
@@ -530,17 +512,12 @@ nda_required: form.nda_required,
                 </div>
 
                 <div className="mt-10 border-t border-slate-200 pt-10">
-                  <h3 className="text-2xl font-black text-[#071d49]">
-                    المرفقات الهندسية
-                  </h3>
+                  <h3 className="text-2xl font-black text-[#071d49]">{t("المرفقات الهندسية")}</h3>
 
-                  <p className="mt-3 leading-7 text-slate-600">
-                    يمكنك إرفاق المخططات والمستندات التي تساعد المهندس
-                    على فهم موضوع الاستشارة.
-                  </p>
+                  <p className="mt-3 leading-7 text-slate-600">{t("يمكنك إرفاق المخططات والمستندات التي تساعد المهندس على فهم موضوع الاستشارة.")}</p>
 
                   <div className="mt-6">
-                    <FormField label="نوع المستند">
+                    <FormField label={t("نوع المستند")}>
                       <select
                         value={form.document_type}
                         onChange={(event) =>
@@ -551,14 +528,14 @@ nda_required: form.nda_required,
                         }
                         className="form-input"
                       >
-                        <option value="">اختر نوع المستند</option>
+                        <option value="">{t("اختر نوع المستند")}</option>
 
                         {documentTypes.map((item) => (
                           <option
                             key={item.value}
                             value={item.value}
                           >
-                            {item.label}
+                            {t(item.label)}
                           </option>
                         ))}
                       </select>
@@ -581,15 +558,9 @@ nda_required: form.nda_required,
                   >
                     <FaFileArrowUp className="mx-auto text-5xl text-blue-700" />
 
-                    <p className="mt-5 text-xl font-black text-[#071d49]">
-                      اسحب الملفات هنا أو اضغط للاختيار
-                    </p>
+                    <p className="mt-5 text-xl font-black text-[#071d49]">{t("اسحب الملفات هنا أو اضغط للاختيار")}</p>
 
-                    <p className="mt-3 text-sm leading-7 text-slate-600">
-                      PDF، DWG، DOCX، XLSX، ZIP، RAR والصور
-                      <br />
-                      الحد الأقصى 50MB لكل ملف
-                    </p>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{t("PDF، DWG، DOCX، XLSX، ZIP، RAR والصور")}<br />{t("الحد الأقصى 50MB لكل ملف")}</p>
 
                     <input
                       ref={fileInputRef}
@@ -626,7 +597,7 @@ nda_required: form.nda_required,
                             type="button"
                             onClick={() => removeFile(index)}
                             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 hover:bg-red-100"
-                            aria-label={`حذف ${file.name}`}
+                            aria-label={t(`حذف ${file.name}`)}
                           >
                             <FaTrash />
                           </button>
@@ -649,22 +620,16 @@ nda_required: form.nda_required,
                     className="mt-1 h-5 w-5"
                   />
 
-                  <span className="leading-7 text-orange-950">
-                    أحتاج إلى توقيع اتفاقية سرية المعلومات (NDA)
-                    قبل مراجعة المستندات أو مناقشة تفاصيل المشروع.
-                  </span>
+                  <span className="leading-7 text-orange-950">{t("أحتاج إلى توقيع اتفاقية سرية المعلومات (NDA) قبل مراجعة المستندات أو مناقشة تفاصيل المشروع.")}</span>
                 </label>
 
                 {form.nda_required && (
-                  <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 leading-7 text-blue-900">
-                    سيتواصل معك فريق بصمة النوابغ لإرسال اتفاقية NDA
-                    قبل بدء المراجعة التفصيلية للمستندات.
-                  </div>
+                  <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 leading-7 text-blue-900">{t("سيتواصل معك فريق بصمة النوابغ لإرسال اتفاقية NDA قبل بدء المراجعة التفصيلية للمستندات.")}</div>
                 )}
 
                 {uploadProgress && (
                   <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 font-bold text-blue-800">
-                    {uploadProgress}
+                    {t(uploadProgress)}
                   </div>
                 )}
 
@@ -673,9 +638,9 @@ nda_required: form.nda_required,
                   disabled={submitting}
                   className="mt-8 w-full rounded-2xl bg-[#ff7417] px-9 py-4 text-lg font-black text-white transition hover:bg-[#ff812d] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
                 >
-                  {submitting
+                  {t(submitting
                     ? "جارٍ رفع الملفات وإرسال الطلب..."
-                    : "احجز الاستشارة المجانية"}
+                    : "احجز الاستشارة المجانية")}
                 </button>
               </form>
             )}
@@ -687,24 +652,19 @@ nda_required: form.nda_required,
 }
 
 function SuccessMessage({ requestNumber, onNewRequest }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-3xl border border-green-200 bg-green-50 p-8 text-center shadow-sm md:p-12">
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-4xl">
         ✓
       </div>
 
-      <h2 className="mt-6 text-3xl font-black text-green-900">
-        تم استلام طلب الاستشارة
-      </h2>
+      <h2 className="mt-6 text-3xl font-black text-green-900">{t("تم استلام طلب الاستشارة")}</h2>
 
-      <p className="mt-4 text-lg leading-8 text-green-800">
-        سيتواصل معك أحد مهندسينا خلال يوم عمل لتحديد الموعد.
-      </p>
+      <p className="mt-4 text-lg leading-8 text-green-800">{t("سيتواصل معك أحد مهندسينا خلال يوم عمل لتحديد الموعد.")}</p>
 
       <div className="mx-auto mt-7 max-w-md rounded-2xl bg-white p-5 shadow-sm">
-        <p className="text-sm font-bold text-slate-500">
-          رقم الطلب
-        </p>
+        <p className="text-sm font-bold text-slate-500">{t("رقم الطلب")}</p>
 
         <p
           dir="ltr"
@@ -718,9 +678,7 @@ function SuccessMessage({ requestNumber, onNewRequest }) {
         type="button"
         onClick={onNewRequest}
         className="mt-8 rounded-2xl bg-[#071d49] px-8 py-4 font-black text-white transition hover:bg-[#123878]"
-      >
-        العودة للنموذج
-      </button>
+      >{t("العودة للنموذج")}</button>
     </div>
   );
 }
@@ -738,10 +696,11 @@ function formatFileSize(bytes) {
 }
 
 function FormField({ label, required = false, children }) {
+  const { t, direction } = useLanguage();
   return (
     <div>
       <label className="mb-2 block font-bold text-slate-700">
-        {label}
+        {t(label)}
 
         {required && (
           <span className="mr-1 text-red-500">*</span>

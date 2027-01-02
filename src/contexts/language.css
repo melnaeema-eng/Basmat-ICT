@@ -1,0 +1,15 @@
+.ict-language-switch { display: inline-flex; flex-shrink: 0; align-items: center; border-radius: .75rem; border: 1px solid #d5dee9; padding: 3px; background: #fff; color: #0f2747; font-size: .75rem; font-weight: 700; box-shadow: 0 2px 8px #0f274710; }
+.ict-language-switch button { padding: .5rem .65rem; border-radius: .55rem; cursor: pointer; white-space: nowrap; }
+.ict-language-switch button[aria-pressed=true] { background: #0f2747; color: white; }
+.ict-language-switch button:focus-visible { outline: 2px solid #e96f20; outline-offset: 2px; }
+.ict-language-floating { position: fixed; z-index: 65; inset-block-end: 1rem; inset-inline-end: 1rem; }
+#root:has(header .ict-language-switch) .ict-language-floating { display: none; }
+html[dir=ltr] .erp-sidebar { left: 0; right: auto; border-left: 0; border-right: 1px solid #e5eaf0; }
+@media (max-width: 1023px) { html[dir=ltr] .erp-sidebar.translate-x-full { transform: translateX(-100%); translate: none; } }
+@media (min-width: 1024px) { html[dir=ltr] .erp-shell > main { margin-right: 0; margin-left: 18rem; } }
+@media (max-width: 1535px) { .ict-header .ict-header-desktop { display: none; } .ict-header .ict-header-mobile { display: flex; } }
+@media (min-width: 1536px) { .ict-header .ict-header-mobile { display: none; } }
+@media print { .ict-language-switch { display: none !important; } }
+
+.ict-header > .company-container { width: min(1640px, calc(100% - 24px)); }
+@media (max-width: 420px) { .ict-header .ict-language-switch button { padding: .35rem .35rem; font-size: .68rem; } .ict-header > .company-container { gap: .35rem; } .ict-header .ict-header-mobile { flex-shrink: 0; } }

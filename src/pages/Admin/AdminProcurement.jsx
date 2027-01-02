@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaBoxesPacking,
@@ -37,6 +38,7 @@ const prEmpty = {
 };
 
 export default function AdminProcurement() {
+  const { t, direction } = useLanguage();
   const [suppliers, setSuppliers] = useState([]);
   const [requests, setRequests] = useState([]);
   const [pos, setPos] = useState([]);
@@ -222,12 +224,12 @@ export default function AdminProcurement() {
   );
 
   return (
-    <div dir="rtl" className="erp-page">
+    <div dir={direction} className="erp-page">
       <div className="mx-auto max-w-[1500px]">
         <section className="erp-page-header">
           <div>
             <span className="erp-eyebrow">PROCUREMENT CONTROL</span>
-            <h1 className="erp-page-title">المشتريات والموردون</h1>
+            <h1 className="erp-page-title">{t("المشتريات والموردون")}</h1>
             <p className="erp-page-subtitle">
               الموردون وطلبات الشراء وأوامر الشراء في دورة موحدة.
             </p>
@@ -238,9 +240,7 @@ export default function AdminProcurement() {
             disabled={loading}
             className="erp-btn-secondary"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </section>
 
         {message && (
@@ -290,14 +290,14 @@ export default function AdminProcurement() {
                 }
               />
               <Input
-                label="الجوال"
+                label={t("الجوال")}
                 value={supplierForm.phone}
                 onChange={(v) =>
                   setSupplierForm((f) => ({ ...f, phone: v }))
                 }
               />
               <Input
-                label="البريد"
+                label={t("البريد")}
                 type="email"
                 value={supplierForm.email}
                 onChange={(v) =>
@@ -305,14 +305,14 @@ export default function AdminProcurement() {
                 }
               />
               <Input
-                label="المدينة"
+                label={t("المدينة")}
                 value={supplierForm.city}
                 onChange={(v) =>
                   setSupplierForm((f) => ({ ...f, city: v }))
                 }
               />
               <Input
-                label="شروط الدفع"
+                label={t("شروط الدفع")}
                 value={supplierForm.payment_terms}
                 onChange={(v) =>
                   setSupplierForm((f) => ({
@@ -341,7 +341,7 @@ export default function AdminProcurement() {
             />
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <Input
-                label="العنوان"
+                label={t("العنوان")}
                 value={prForm.title}
                 onChange={(v) =>
                   setPrForm((f) => ({ ...f, title: v }))
@@ -350,7 +350,7 @@ export default function AdminProcurement() {
               />
 
               <Input
-                label="القسم"
+                label={t("القسم")}
                 value={prForm.department}
                 onChange={(v) =>
                   setPrForm((f) => ({ ...f, department: v }))
@@ -358,13 +358,13 @@ export default function AdminProcurement() {
               />
 
               <Select
-                label="المشروع"
+                label={t("المشروع")}
                 value={prForm.project_id}
                 onChange={(v) =>
                   setPrForm((f) => ({ ...f, project_id: v }))
                 }
               >
-                <option value="">بدون مشروع</option>
+                <option value="">{t("بدون مشروع")}</option>
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.project_no
@@ -381,7 +381,7 @@ export default function AdminProcurement() {
                   setPrForm((f) => ({ ...f, supplier_id: v }))
                 }
               >
-                <option value="">غير محدد</option>
+                <option value="">{t("غير محدد")}</option>
                 {suppliers
                   .filter((s) => s.status === "active")
                   .map((s) => (
@@ -392,7 +392,7 @@ export default function AdminProcurement() {
               </Select>
 
               <Input
-                label="القيمة التقديرية"
+                label={t("القيمة التقديرية")}
                 type="number"
                 value={prForm.estimated_amount}
                 onChange={(v) =>
@@ -416,9 +416,7 @@ export default function AdminProcurement() {
               />
 
               <label className="md:col-span-2">
-                <span className="mb-2 block text-sm font-black text-slate-600">
-                  التفاصيل
-                </span>
+                <span className="mb-2 block text-sm font-black text-slate-600">{t("التفاصيل")}</span>
                 <textarea
                   rows="3"
                   value={prForm.description}
@@ -455,11 +453,11 @@ export default function AdminProcurement() {
                 <tr>
                   <th className="p-3">PR</th>
                   <th className="p-3">الطلب</th>
-                  <th className="p-3">المشروع</th>
-                  <th className="p-3">المورد</th>
-                  <th className="p-3">القيمة</th>
-                  <th className="p-3">الحالة</th>
-                  <th className="p-3">الإجراء</th>
+                  <th className="p-3">{t("المشروع")}</th>
+                  <th className="p-3">{t("المورد")}</th>
+                  <th className="p-3">{t("القيمة")}</th>
+                  <th className="p-3">{t("الحالة")}</th>
+                  <th className="p-3">{t("الإجراء")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -513,7 +511,7 @@ export default function AdminProcurement() {
                                 reviewRequest(row.id, "approved")
                               }
                               className="rounded-lg bg-green-50 p-2 text-green-700"
-                              title="اعتماد"
+                              title={t("اعتماد")}
                             >
                               <FaCircleCheck />
                             </button>
@@ -523,7 +521,7 @@ export default function AdminProcurement() {
                                 reviewRequest(row.id, "rejected")
                               }
                               className="rounded-lg bg-red-50 p-2 text-red-600"
-                              title="رفض"
+                              title={t("رفض")}
                             >
                               <FaXmark />
                             </button>
@@ -550,10 +548,10 @@ export default function AdminProcurement() {
               <thead>
                 <tr>
                   <th className="p-3">PO</th>
-                  <th className="p-3">المورد</th>
-                  <th className="p-3">التاريخ</th>
-                  <th className="p-3">القيمة</th>
-                  <th className="p-3">الحالة</th>
+                  <th className="p-3">{t("المورد")}</th>
+                  <th className="p-3">{t("التاريخ")}</th>
+                  <th className="p-3">{t("القيمة")}</th>
+                  <th className="p-3">{t("الحالة")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -562,9 +560,7 @@ export default function AdminProcurement() {
                     <td
                       colSpan="5"
                       className="p-8 text-center text-slate-400"
-                    >
-                      لا توجد أوامر شراء.
-                    </td>
+                    >{t("لا توجد أوامر شراء.")}</td>
                   </tr>
                 ) : (
                   pos.map((row) => (

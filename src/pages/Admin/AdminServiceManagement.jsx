@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect,useState } from "react";
 import {
   FaCalendarCheck,
@@ -15,6 +16,7 @@ const money=v=>Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maxi
 const today=new Date().toISOString().slice(0,10);
 
 export default function AdminServiceManagement(){
+  const { t, direction } = useLanguage();
   const [snap,setSnap]=useState(null);
   const [tickets,setTickets]=useState([]);
   const [contracts,setContracts]=useState([]);
@@ -183,7 +185,7 @@ export default function AdminServiceManagement(){
     }
   }
 
-  return <div dir="rtl" className="erp-page">
+  return <div dir={direction} className="erp-page">
     <div className="mx-auto max-w-[1500px]">
       <section className="erp-page-header">
         <div>
@@ -199,9 +201,7 @@ export default function AdminServiceManagement(){
             تحديث SLA
           </button>
           <button onClick={load} className="erp-btn-secondary">
-            <FaRotate/>
-            تحديث
-          </button>
+            <FaRotate/>{t("تحديث")}</button>
         </div>
       </section>
 
@@ -271,15 +271,15 @@ export default function AdminServiceManagement(){
           <table className="w-full min-w-[1100px]">
             <thead>
               <tr>
-                <th className="p-3">التذكرة</th>
-                <th>الموضوع</th>
-                <th>الأولوية</th>
+                <th className="p-3">{t("التذكرة")}</th>
+                <th>{t("الموضوع")}</th>
+                <th>{t("الأولوية")}</th>
                 <th>Severity</th>
-                <th>العقد</th>
+                <th>{t("العقد")}</th>
                 <th>Response Due</th>
                 <th>Resolution Due</th>
                 <th>SLA</th>
-                <th>الإجراء</th>
+                <th>{t("الإجراء")}</th>
               </tr>
             </thead>
             <tbody>
@@ -316,28 +316,28 @@ export default function AdminServiceManagement(){
               زيارة ميدانية
             </h2>
 
-            <Select label="العميل" value={visit.customer_id} onChange={v=>setVisit(x=>({...x,customer_id:v}))}>
-              <option value="">اختر العميل</option>
+            <Select label={t("العميل")} value={visit.customer_id} onChange={v=>setVisit(x=>({...x,customer_id:v}))}>
+              <option value="">{t("اختر العميل")}</option>
               {customers.map(c=><option key={c.id} value={c.id}>{c.company_name||c.name}</option>)}
             </Select>
 
-            <Select label="التذكرة" value={visit.ticket_id} onChange={v=>setVisit(x=>({...x,ticket_id:v}))}>
+            <Select label={t("التذكرة")} value={visit.ticket_id} onChange={v=>setVisit(x=>({...x,ticket_id:v}))}>
               <option value="">بدون تذكرة</option>
               {tickets.map(t=><option key={t.id} value={t.id}>{t.ticket_no} — {t.subject}</option>)}
             </Select>
 
-            <Select label="المشروع" value={visit.project_id} onChange={v=>setVisit(x=>({...x,project_id:v}))}>
-              <option value="">بدون مشروع</option>
+            <Select label={t("المشروع")} value={visit.project_id} onChange={v=>setVisit(x=>({...x,project_id:v}))}>
+              <option value="">{t("بدون مشروع")}</option>
               {projects.map(p=><option key={p.id} value={p.id}>{p.project_no} — {p.project_name}</option>)}
             </Select>
 
-            <Select label="العقد" value={visit.contract_id} onChange={v=>setVisit(x=>({...x,contract_id:v}))}>
-              <option value="">بدون عقد</option>
+            <Select label={t("العقد")} value={visit.contract_id} onChange={v=>setVisit(x=>({...x,contract_id:v}))}>
+              <option value="">{t("بدون عقد")}</option>
               {contracts.map(c=><option key={c.id} value={c.id}>{c.contract_no} — {c.title}</option>)}
             </Select>
 
-            <Select label="المهندس" value={visit.engineer_id} onChange={v=>setVisit(x=>({...x,engineer_id:v}))}>
-              <option value="">غير محدد</option>
+            <Select label={t("المهندس")} value={visit.engineer_id} onChange={v=>setVisit(x=>({...x,engineer_id:v}))}>
+              <option value="">{t("غير محدد")}</option>
               {employees.map(e=><option key={e.id} value={e.id}>{e.employee_code||""} — {e.full_name}</option>)}
             </Select>
 
@@ -352,7 +352,7 @@ export default function AdminServiceManagement(){
 
             <Field label="موعد البداية" type="datetime-local" value={visit.scheduled_start} onChange={v=>setVisit(x=>({...x,scheduled_start:v}))}/>
             <Field label="موعد النهاية" type="datetime-local" value={visit.scheduled_end} onChange={v=>setVisit(x=>({...x,scheduled_end:v}))}/>
-            <Field label="الموقع" value={visit.location} onChange={v=>setVisit(x=>({...x,location:v}))}/>
+            <Field label={t("الموقع")} value={visit.location} onChange={v=>setVisit(x=>({...x,location:v}))}/>
 
             <button className="erp-btn-primary mt-5">
               <FaPlus/>
@@ -365,12 +365,12 @@ export default function AdminServiceManagement(){
               <thead>
                 <tr>
                   <th className="p-3">Visit</th>
-                  <th>العميل</th>
-                  <th>المهندس</th>
-                  <th>النوع</th>
+                  <th>{t("العميل")}</th>
+                  <th>{t("المهندس")}</th>
+                  <th>{t("النوع")}</th>
                   <th>الموعد</th>
-                  <th>الحالة</th>
-                  <th>الإجراء</th>
+                  <th>{t("الحالة")}</th>
+                  <th>{t("الإجراء")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -387,9 +387,7 @@ export default function AdminServiceManagement(){
                         ?<button
                           onClick={()=>completeVisit(v)}
                           className="rounded-lg bg-green-50 px-3 py-2 text-xs font-black text-green-700"
-                        >
-                          إغلاق
-                        </button>
+                        >{t("إغلاق")}</button>
                         :"—"
                       }
                     </td>
@@ -409,33 +407,33 @@ export default function AdminServiceManagement(){
               خطة صيانة وقائية
             </h2>
 
-            <Select label="العميل" value={plan.customer_id} onChange={v=>setPlan(x=>({...x,customer_id:v}))}>
-              <option value="">اختر العميل</option>
+            <Select label={t("العميل")} value={plan.customer_id} onChange={v=>setPlan(x=>({...x,customer_id:v}))}>
+              <option value="">{t("اختر العميل")}</option>
               {customers.map(c=><option key={c.id} value={c.id}>{c.company_name||c.name}</option>)}
             </Select>
 
             <Field label="اسم الخطة" value={plan.plan_name} onChange={v=>setPlan(x=>({...x,plan_name:v}))}/>
 
-            <Select label="التكرار" value={plan.frequency} onChange={v=>setPlan(x=>({...x,frequency:v}))}>
-              <option value="monthly">شهري</option>
-              <option value="quarterly">ربع سنوي</option>
-              <option value="semi_annual">نصف سنوي</option>
-              <option value="annual">سنوي</option>
+            <Select label={t("التكرار")} value={plan.frequency} onChange={v=>setPlan(x=>({...x,frequency:v}))}>
+              <option value="monthly">{t("شهري")}</option>
+              <option value="quarterly">{t("ربع سنوي")}</option>
+              <option value="semi_annual">{t("نصف سنوي")}</option>
+              <option value="annual">{t("سنوي")}</option>
             </Select>
 
-            <Field label="الزيارة القادمة" type="date" value={plan.next_visit_date} onChange={v=>setPlan(x=>({...x,next_visit_date:v}))}/>
+            <Field label={t("الزيارة القادمة")} type="date" value={plan.next_visit_date} onChange={v=>setPlan(x=>({...x,next_visit_date:v}))}/>
 
-            <Select label="العقد" value={plan.contract_id} onChange={v=>setPlan(x=>({...x,contract_id:v}))}>
-              <option value="">بدون عقد</option>
+            <Select label={t("العقد")} value={plan.contract_id} onChange={v=>setPlan(x=>({...x,contract_id:v}))}>
+              <option value="">{t("بدون عقد")}</option>
               {contracts.map(c=><option key={c.id} value={c.id}>{c.contract_no} — {c.title}</option>)}
             </Select>
 
-            <Select label="المهندس" value={plan.assigned_engineer_id} onChange={v=>setPlan(x=>({...x,assigned_engineer_id:v}))}>
-              <option value="">غير محدد</option>
+            <Select label={t("المهندس")} value={plan.assigned_engineer_id} onChange={v=>setPlan(x=>({...x,assigned_engineer_id:v}))}>
+              <option value="">{t("غير محدد")}</option>
               {employees.map(e=><option key={e.id} value={e.id}>{e.full_name}</option>)}
             </Select>
 
-            <Field label="النطاق" value={plan.scope} onChange={v=>setPlan(x=>({...x,scope:v}))}/>
+            <Field label={t("النطاق")} value={plan.scope} onChange={v=>setPlan(x=>({...x,scope:v}))}/>
 
             <button className="erp-btn-primary mt-5">
               <FaPlus/>
@@ -448,12 +446,12 @@ export default function AdminServiceManagement(){
               <thead>
                 <tr>
                   <th className="p-3">Plan</th>
-                  <th>العميل</th>
+                  <th>{t("العميل")}</th>
                   <th>الخطة</th>
-                  <th>التكرار</th>
-                  <th>الزيارة القادمة</th>
-                  <th>المهندس</th>
-                  <th>الحالة</th>
+                  <th>{t("التكرار")}</th>
+                  <th>{t("الزيارة القادمة")}</th>
+                  <th>{t("المهندس")}</th>
+                  <th>{t("الحالة")}</th>
                 </tr>
               </thead>
               <tbody>

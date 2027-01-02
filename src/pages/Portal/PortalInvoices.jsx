@@ -1,8 +1,10 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import InvoicePrintView from "../../components/InvoicePrintView";
 
 export default function PortalInvoices() {
+  const { t, direction } = useLanguage();
   const [rows, setRows] = useState([]);
   const [payments, setPayments] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
@@ -82,22 +84,20 @@ export default function PortalInvoices() {
   }
 
   return (
-    <div dir="rtl" className="px-4 py-10">
+    <div dir={direction} className="px-4 py-10">
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-4xl font-black text-[#071d49]">
-          الفواتير والتحصيل
-        </h1>
-        <p className="mt-2 text-sm text-slate-500">تظهر هنا جميع الفواتير المرتبطة بحسابك، بما فيها الفواتير المدفوعة بالكامل.</p>
+        <h1 className="text-4xl font-black text-[#071d49]">{t("الفواتير والتحصيل")}</h1>
+        <p className="mt-2 text-sm text-slate-500">{t("تظهر هنا جميع الفواتير المرتبطة بحسابك، بما فيها الفواتير المدفوعة بالكامل.")}</p>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
         {successMessage && (
           <div className="mt-6 rounded-2xl bg-emerald-50 p-5 font-bold text-emerald-700">
-            {successMessage}
+            {t(successMessage)}
           </div>
         )}
 
@@ -141,15 +141,13 @@ export default function PortalInvoices() {
                       {row.invoice_no}
                     </p>
 
-                    <p className="mt-2 text-slate-500">
-                      تاريخ الإصدار:{" "}
+                    <p className="mt-2 text-slate-500">{t("تاريخ الإصدار:")}{" "}
                       {row.issue_date
                         ? formatDate(row.issue_date)
                         : "—"}
                     </p>
 
-                    <p className="mt-1 text-slate-500">
-                      تاريخ الاستحقاق:{" "}
+                    <p className="mt-1 text-slate-500">{t("تاريخ الاستحقاق:")}{" "}
                       {row.due_date
                         ? formatDate(row.due_date)
                         : "—"}
@@ -157,25 +155,25 @@ export default function PortalInvoices() {
                   </div>
 
                   <span className="rounded-full bg-blue-100 px-4 py-2 font-black text-blue-800">
-                    {statusLabel(row.status)}
+                    {t(statusLabel(row.status))}
                   </span>
                 </div>
 
                 <div className="mt-5 grid gap-4 md:grid-cols-3">
                   <Metric
-                    label="إجمالي الفاتورة"
+                    label={t("إجمالي الفاتورة")}
                     value={total}
                     currency={row.currency}
                   />
 
                   <Metric
-                    label="المحصل"
+                    label={t("المحصل")}
                     value={paid}
                     currency={row.currency}
                   />
 
                   <Metric
-                    label="المتبقي"
+                    label={t("المتبقي")}
                     value={balance}
                     currency={row.currency}
                   />
@@ -186,13 +184,10 @@ export default function PortalInvoices() {
                     type="button"
                     onClick={() => setPrintInvoice(row)}
                     className="rounded-xl bg-[#123878] px-5 py-3 font-black text-white"
-                  >
-                    عرض / طباعة / PDF
-                  </button>
+                  >{t("عرض / طباعة / PDF")}</button>
 
                   {row.customer_accepted_at ? (
-                    <span className="rounded-xl bg-emerald-100 px-5 py-3 font-black text-emerald-800">
-                      ✓ مقبولة ومعتمدة {row.customer_accepted_at ? `- ${formatDate(row.customer_accepted_at)}` : ""}
+                    <span className="rounded-xl bg-emerald-100 px-5 py-3 font-black text-emerald-800">{t("✓ مقبولة ومعتمدة")} {row.customer_accepted_at ? `- ${formatDate(row.customer_accepted_at)}` : ""}
                     </span>
                   ) : !["draft", "cancelled", "canceled"].includes(String(row.status || "").toLowerCase()) ? (
                     <button
@@ -201,7 +196,7 @@ export default function PortalInvoices() {
                       onClick={() => acceptInvoice(row.id)}
                       className="rounded-xl bg-emerald-600 px-5 py-3 font-black text-white disabled:opacity-60"
                     >
-                      {actionId === row.id ? "جارٍ الاعتماد..." : "قبول / اعتماد الفاتورة"}
+                      {t(actionId === row.id ? "جارٍ الاعتماد..." : "قبول / اعتماد الفاتورة")}
                     </button>
                   ) : null}
                 </div>
@@ -210,9 +205,7 @@ export default function PortalInvoices() {
           })}
 
           {!rows.length && !errorMessage && (
-            <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
-              لا توجد فواتير مرتبطة بحسابك حتى الآن.
-            </div>
+            <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center text-slate-500">{t("لا توجد فواتير مرتبطة بحسابك حتى الآن.")}</div>
           )}
         </div>
       </div>
@@ -229,10 +222,11 @@ export default function PortalInvoices() {
 }
 
 function Metric({ label, value, currency = "SAR" }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-2xl bg-slate-50 p-4">
       <p className="text-sm font-bold text-slate-500">
-        {label}
+        {t(label)}
       </p>
 
       <p

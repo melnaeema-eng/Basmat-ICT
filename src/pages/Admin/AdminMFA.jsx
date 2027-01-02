@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   useEffect,
   useState,
@@ -19,6 +20,7 @@ import { supabase } from "../../lib/supabase";
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 
 export default function AdminMFA() {
+  const { t, direction } = useLanguage();
   const {
     loading,
     isAuthenticated,
@@ -378,7 +380,7 @@ export default function AdminMFA() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="min-h-screen bg-slate-100 px-4 py-10"
     >
       <div className="mx-auto max-w-xl rounded-3xl bg-white p-7 shadow-xl md:p-10">
@@ -388,12 +390,8 @@ export default function AdminMFA() {
           </div>
 
           <div>
-            <h1 className="text-2xl font-black text-[#071d49]">
-              المصادقة الثنائية 2FA
-            </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              حماية إضافية لحسابات إدارة Basmat ICT.
-            </p>
+            <h1 className="text-2xl font-black text-[#071d49]">{t("المصادقة الثنائية 2FA")}</h1>
+            <p className="mt-1 text-sm text-slate-500">{t("حماية إضافية لحسابات إدارة Basmat ICT.")}</p>
           </div>
         </div>
 
@@ -411,23 +409,17 @@ export default function AdminMFA() {
         )}
 
         {mode === "loading" && (
-          <div className="mt-8 rounded-2xl border border-slate-200 p-6 text-center font-black text-slate-600">
-            جارٍ التحقق من حالة 2FA...
-          </div>
+          <div className="mt-8 rounded-2xl border border-slate-200 p-6 text-center font-black text-slate-600">{t("جارٍ التحقق من حالة 2FA...")}</div>
         )}
 
         {mode === "challenge" && (
           <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
             <div className="flex items-center gap-3 text-blue-800">
               <FaKey />
-              <h2 className="font-black">
-                تحقق بخطوتين لإكمال الدخول
-              </h2>
+              <h2 className="font-black">{t("تحقق بخطوتين لإكمال الدخول")}</h2>
             </div>
 
-            <p className="mt-3 leading-7 text-slate-600">
-              افتح تطبيق Authenticator وأدخل الرمز الحالي المكون من 6 أرقام.
-            </p>
+            <p className="mt-3 leading-7 text-slate-600">{t("افتح تطبيق Authenticator وأدخل الرمز الحالي المكون من 6 أرقام.")}</p>
 
             <input
               value={code}
@@ -451,7 +443,7 @@ export default function AdminMFA() {
               disabled={busy}
               className="mt-4 w-full rounded-2xl bg-[#ff7417] px-5 py-4 font-black text-white disabled:opacity-60"
             >
-              {busy ? "جارٍ التحقق..." : "تحقق ودخول"}
+              {t(busy ? "جارٍ التحقق..." : "تحقق ودخول")}
             </button>
 
             <button
@@ -459,23 +451,15 @@ export default function AdminMFA() {
               onClick={requestMfaRecovery}
               disabled={busy}
               className="mt-3 w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 font-black text-[#071d49] disabled:opacity-60"
-            >
-              فقدت رمز المصادقة؟ استرداد عبر البريد
-            </button>
+            >{t("فقدت رمز المصادقة؟ استرداد عبر البريد")}</button>
           </div>
         )}
 
         {mode === "recovery" && (
           <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50/50 p-6">
-            <h2 className="font-black text-[#071d49]">
-              استرداد المصادقة الثنائية عبر البريد
-            </h2>
+            <h2 className="font-black text-[#071d49]">{t("استرداد المصادقة الثنائية عبر البريد")}</h2>
 
-            <p className="mt-3 leading-7 text-slate-600">
-              أرسلنا رمزًا من 6 أرقام إلى بريدك المسجل
-              {recoveryEmail ? ` (${recoveryEmail})` : ""}.
-              الرمز صالح لمدة 10 دقائق.
-            </p>
+            <p className="mt-3 leading-7 text-slate-600">{t("أرسلنا رمزًا من 6 أرقام إلى بريدك المسجل")}{recoveryEmail ? ` (${recoveryEmail})` : ""}{t(". الرمز صالح لمدة 10 دقائق.")}</p>
 
             <input
               value={recoveryCode}
@@ -497,7 +481,7 @@ export default function AdminMFA() {
               disabled={busy}
               className="mt-4 w-full rounded-2xl bg-[#071d49] px-5 py-4 font-black text-white disabled:opacity-60"
             >
-              {busy ? "جارٍ التحقق..." : "تحقق وأعد ضبط 2FA"}
+              {t(busy ? "جارٍ التحقق..." : "تحقق وأعد ضبط 2FA")}
             </button>
 
             <button
@@ -505,30 +489,21 @@ export default function AdminMFA() {
               onClick={requestMfaRecovery}
               disabled={busy}
               className="mt-3 w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 font-black text-slate-700 disabled:opacity-60"
-            >
-              إعادة إرسال الرمز
-            </button>
+            >{t("إعادة إرسال الرمز")}</button>
 
             <button
               type="button"
               onClick={determineMfaMode}
               disabled={busy}
               className="mt-3 w-full rounded-2xl border border-slate-200 px-5 py-3 font-black text-slate-500"
-            >
-              العودة لرمز Authenticator
-            </button>
+            >{t("العودة لرمز Authenticator")}</button>
           </div>
         )}
 
         {mode === "recovery-success" && (
           <div className="mt-8 rounded-2xl border border-green-200 bg-green-50 p-6 text-center">
-            <h2 className="text-xl font-black text-green-800">
-              تمت إعادة ضبط 2FA
-            </h2>
-            <p className="mt-3 leading-7 text-green-700">
-              تم حذف عامل المصادقة القديم بأمان. سجّل الدخول مرة أخرى،
-              ثم افتح صفحة 2FA لتسجيل Authenticator جديد ومسح QR جديد.
-            </p>
+            <h2 className="text-xl font-black text-green-800">{t("تمت إعادة ضبط 2FA")}</h2>
+            <p className="mt-3 leading-7 text-green-700">{t("تم حذف عامل المصادقة القديم بأمان. سجّل الدخول مرة أخرى، ثم افتح صفحة 2FA لتسجيل Authenticator جديد ومسح QR جديد.")}</p>
 
             <button
               type="button"
@@ -537,47 +512,34 @@ export default function AdminMFA() {
                 navigate("/admin/login", { replace: true });
               }}
               className="mt-5 w-full rounded-2xl bg-[#ff7417] px-5 py-4 font-black text-white"
-            >
-              تسجيل الدخول من جديد
-            </button>
+            >{t("تسجيل الدخول من جديد")}</button>
           </div>
         )}
 
         {mode === "enroll" && (
           <div className="mt-8 rounded-2xl border border-slate-200 p-6">
-            <h2 className="font-black text-slate-800">
-              التفعيل اختياري حاليًا
-            </h2>
+            <h2 className="font-black text-slate-800">{t("التفعيل اختياري حاليًا")}</h2>
 
-            <p className="mt-2 leading-7 text-slate-600">
-              لا يوجد 2FA مفعل لهذا الحساب. يمكنك تفعيله باستخدام
-              Google Authenticator أو Microsoft Authenticator.
-            </p>
+            <p className="mt-2 leading-7 text-slate-600">{t("لا يوجد 2FA مفعل لهذا الحساب. يمكنك تفعيله باستخدام Google Authenticator أو Microsoft Authenticator.")}</p>
 
             <button
               type="button"
               onClick={startEnrollment}
               disabled={busy}
               className="mt-5 w-full rounded-2xl bg-[#ff7417] px-5 py-4 font-black text-white disabled:opacity-60"
-            >
-              تفعيل 2FA على هذا الحساب
-            </button>
+            >{t("تفعيل 2FA على هذا الحساب")}</button>
 
             <button
               type="button"
               onClick={() => navigate("/admin")}
               className="mt-3 w-full rounded-2xl border border-slate-200 px-5 py-4 font-black text-slate-700"
-            >
-              ليس الآن
-            </button>
+            >{t("ليس الآن")}</button>
           </div>
         )}
 
         {mode === "enrollment-code" && enrollment && (
           <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
-            <h2 className="font-black text-[#071d49]">
-              1. امسح QR Code
-            </h2>
+            <h2 className="font-black text-[#071d49]">{t("1. امسح QR Code")}</h2>
 
             {enrollment.totp?.qr_code && (
               <img
@@ -587,9 +549,7 @@ export default function AdminMFA() {
               />
             )}
 
-            <p className="mt-5 text-sm font-bold text-slate-600">
-              أو أدخل المفتاح يدويًا:
-            </p>
+            <p className="mt-5 text-sm font-bold text-slate-600">{t("أو أدخل المفتاح يدويًا:")}</p>
 
             <div
               dir="ltr"
@@ -598,9 +558,7 @@ export default function AdminMFA() {
               {enrollment.totp?.secret}
             </div>
 
-            <h2 className="mt-6 font-black text-[#071d49]">
-              2. أدخل الرمز المكون من 6 أرقام
-            </h2>
+            <h2 className="mt-6 font-black text-[#071d49]">{t("2. أدخل الرمز المكون من 6 أرقام")}</h2>
 
             <input
               value={code}
@@ -623,9 +581,7 @@ export default function AdminMFA() {
               onClick={verifyEnrollment}
               disabled={busy}
               className="mt-4 w-full rounded-2xl bg-blue-700 px-5 py-4 font-black text-white disabled:opacity-60"
-            >
-              تأكيد وتفعيل 2FA
-            </button>
+            >{t("تأكيد وتفعيل 2FA")}</button>
           </div>
         )}
 
@@ -633,23 +589,17 @@ export default function AdminMFA() {
           <div className="mt-8 rounded-2xl border border-green-200 bg-green-50/40 p-6">
             <div className="flex items-center gap-3 text-green-800">
               <FaKey />
-              <h2 className="font-black">
-                2FA مفعل لهذا الحساب
-              </h2>
+              <h2 className="font-black">{t("2FA مفعل لهذا الحساب")}</h2>
             </div>
 
-            <p className="mt-3 font-bold text-green-700">
-              الجلسة الحالية محمية بمستوى AAL2.
-            </p>
+            <p className="mt-3 font-bold text-green-700">{t("الجلسة الحالية محمية بمستوى AAL2.")}</p>
 
             <button
               type="button"
               onClick={disableMfa}
               disabled={busy}
               className="mt-5 w-full rounded-2xl border border-red-200 bg-white px-5 py-3 font-black text-red-700 disabled:opacity-60"
-            >
-              إلغاء 2FA لهذا الحساب
-            </button>
+            >{t("إلغاء 2FA لهذا الحساب")}</button>
           </div>
         )}
 
@@ -658,9 +608,7 @@ export default function AdminMFA() {
             type="button"
             onClick={determineMfaMode}
             className="mt-5 w-full rounded-2xl bg-blue-700 px-5 py-4 font-black text-white"
-          >
-            إعادة المحاولة
-          </button>
+          >{t("إعادة المحاولة")}</button>
         )}
 
         <button
@@ -668,9 +616,7 @@ export default function AdminMFA() {
           onClick={() => navigate("/admin")}
           className="mt-6 inline-flex items-center gap-2 font-black text-blue-700"
         >
-          <FaArrowRight />
-          العودة إلى لوحة الإدارة
-        </button>
+          <FaArrowRight />{t("العودة إلى لوحة الإدارة")}</button>
       </div>
     </div>
   );

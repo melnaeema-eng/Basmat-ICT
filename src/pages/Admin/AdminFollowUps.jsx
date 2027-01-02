@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaCalendarCheck,
@@ -18,6 +19,7 @@ const typeLabels = {
 };
 
 export default function AdminFollowUps() {
+  const { t, direction } = useLanguage();
   const [followups, setFollowups] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [opportunities, setOpportunities] = useState([]);
@@ -192,7 +194,7 @@ export default function AdminFollowUps() {
   }, [followups, filter]);
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-start gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-blue-700">
@@ -219,7 +221,7 @@ export default function AdminFollowUps() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <Select
-              label="العميل"
+              label={t("العميل")}
               value={form.customer_id}
               onChange={(v) => setField("customer_id", v)}
               options={[
@@ -252,7 +254,7 @@ export default function AdminFollowUps() {
             />
 
             <Select
-              label="المسؤول"
+              label={t("المسؤول")}
               value={form.assigned_to}
               onChange={(v) => setField("assigned_to", v)}
               options={[
@@ -265,7 +267,7 @@ export default function AdminFollowUps() {
             />
 
             <Input
-              label="الموضوع"
+              label={t("الموضوع")}
               value={form.subject}
               onChange={(v) => setField("subject", v)}
             />
@@ -330,9 +332,7 @@ export default function AdminFollowUps() {
             onClick={loadData}
             className="mr-auto inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-slate-700 shadow-sm"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <div className="mt-6 space-y-4">
@@ -360,9 +360,7 @@ export default function AdminFollowUps() {
                       </span>
 
                       {overdue && (
-                        <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-black text-red-700">
-                          متأخرة
-                        </span>
+                        <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-black text-red-700">{t("متأخرة")}</span>
                       )}
 
                       <h2 className="text-xl font-black text-[#071d49]">
@@ -371,9 +369,9 @@ export default function AdminFollowUps() {
                     </div>
 
                     <p className="mt-3 text-slate-600">
-                      {row.customer?.company_name ||
+                      {t(row.customer?.company_name ||
                         row.customer?.name ||
-                        "بدون عميل"}
+                        "بدون عميل")}
                     </p>
 
                     {row.opportunity && (
@@ -388,7 +386,7 @@ export default function AdminFollowUps() {
                     </p>
 
                     <p className="mt-1 text-sm text-slate-500">
-                      المسؤول: {row.owner?.full_name || "غير معين"}
+                      المسؤول: {t(row.owner?.full_name || "غير معين")}
                     </p>
 
                     {row.notes && (
@@ -414,7 +412,7 @@ export default function AdminFollowUps() {
                       type="button"
                       onClick={() => deleteFollowup(row.id)}
                       className="rounded-xl bg-red-100 p-3 text-red-700"
-                      title="حذف"
+                      title={t("حذف")}
                     >
                       <FaTrash />
                     </button>

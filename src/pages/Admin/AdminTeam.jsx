@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useState } from "react";
 import {
   FaPen,
@@ -22,6 +23,7 @@ const emptyForm = {
 };
 
 export default function AdminTeam() {
+  const { t, direction } = useLanguage();
   const [team, setTeam] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(true);
@@ -154,15 +156,13 @@ export default function AdminTeam() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10 md:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              فريق العمل
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("فريق العمل")}</h1>
 
             <p className="mt-3 text-slate-600">
               أضف مسؤولي المبيعات والمهندسين لتوزيع الطلبات عليهم.
@@ -175,9 +175,7 @@ export default function AdminTeam() {
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <form
@@ -185,14 +183,14 @@ export default function AdminTeam() {
           className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <h2 className="text-2xl font-black text-[#071d49]">
-            {form.id
+            {t(form.id
               ? "تعديل عضو الفريق"
-              : "إضافة عضو فريق"}
+              : "إضافة عضو فريق")}
           </h2>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <Input
-              label="الاسم"
+              label={t("الاسم")}
               value={form.full_name}
               onChange={(v) =>
                 updateField("full_name", v)
@@ -200,7 +198,7 @@ export default function AdminTeam() {
             />
 
             <Input
-              label="المسمى الوظيفي"
+              label={t("المسمى الوظيفي")}
               value={form.job_title}
               onChange={(v) =>
                 updateField("job_title", v)
@@ -208,7 +206,7 @@ export default function AdminTeam() {
             />
 
             <Input
-              label="البريد الإلكتروني"
+              label={t("البريد الإلكتروني")}
               value={form.email}
               type="email"
               dir="ltr"
@@ -218,7 +216,7 @@ export default function AdminTeam() {
             />
 
             <Input
-              label="القسم"
+              label={t("القسم")}
               value={form.department}
               placeholder="Sales / Engineering"
               onChange={(v) =>
@@ -248,9 +246,7 @@ export default function AdminTeam() {
               type="submit"
               className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white"
             >
-              <FaPlus />
-              حفظ
-            </button>
+              <FaPlus />{t("حفظ")}</button>
 
             {form.id && (
               <button
@@ -259,9 +255,7 @@ export default function AdminTeam() {
                   setForm(emptyForm)
                 }
                 className="rounded-xl border border-slate-300 px-6 py-3 font-bold"
-              >
-                إلغاء
-              </button>
+              >{t("إلغاء")}</button>
             )}
           </div>
         </form>
@@ -283,8 +277,8 @@ export default function AdminTeam() {
               </h3>
 
               <p className="mt-2 text-slate-600">
-                {member.job_title ||
-                  "بدون مسمى وظيفي"}
+                {t(member.job_title ||
+                  "بدون مسمى وظيفي")}
               </p>
 
               <p
@@ -299,11 +293,11 @@ export default function AdminTeam() {
               </p>
 
               <p className="mt-2 text-sm font-black text-slate-600">
-                {member.is_archived
+                {t(member.is_archived
                   ? "مؤرشف"
                   : member.is_active
                   ? "نشط"
-                  : "معطل مؤقتًا"}
+                  : "معطل مؤقتًا")}
               </p>
 
               <div className="mt-5 flex gap-3">
@@ -334,7 +328,7 @@ export default function AdminTeam() {
                 {!member.is_archived && member.is_active && (
                   <button
                     type="button"
-                    title="تعطيل مؤقت"
+                    title={t("تعطيل مؤقت")}
                     onClick={() => setMemberLifecycle(member, "disable")}
                     className="rounded-xl bg-amber-100 p-3 text-amber-800"
                   >
@@ -345,7 +339,7 @@ export default function AdminTeam() {
                 {!member.is_archived && !member.is_active && (
                   <button
                     type="button"
-                    title="إعادة تفعيل"
+                    title={t("إعادة تفعيل")}
                     onClick={() => setMemberLifecycle(member, "activate")}
                     className="rounded-xl bg-green-100 p-3 text-green-800"
                   >
@@ -356,7 +350,7 @@ export default function AdminTeam() {
                 {!member.is_archived ? (
                   <button
                     type="button"
-                    title="أرشفة"
+                    title={t("أرشفة")}
                     onClick={() => setMemberLifecycle(member, "archive")}
                     className="rounded-xl bg-slate-200 p-3 text-slate-700"
                   >
@@ -365,7 +359,7 @@ export default function AdminTeam() {
                 ) : (
                   <button
                     type="button"
-                    title="إعادة من الأرشيف"
+                    title={t("إعادة من الأرشيف")}
                     onClick={() => setMemberLifecycle(member, "restore")}
                     className="rounded-xl bg-green-100 p-3 text-green-800"
                   >
@@ -375,7 +369,7 @@ export default function AdminTeam() {
 
                 <button
                   type="button"
-                  title="حذف نهائي آمن"
+                  title={t("حذف نهائي آمن")}
                   onClick={() => removeMember(member)}
                   className="rounded-xl bg-red-100 p-3 text-red-700"
                 >

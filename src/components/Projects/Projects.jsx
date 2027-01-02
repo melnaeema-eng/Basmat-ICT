@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   FaArrowLeft,
   FaBuilding,
@@ -27,16 +28,16 @@ const projects = [
 ];
 
 export default function Projects() {
+  const { t, direction } = useLanguage();
   return (
     <section id="projects" className="bg-white py-20 md:py-24">
       <div className="company-container">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">SELECTED PROJECTS</span>
-            <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">خبرة ميدانية في المشاريع التقنية.</h2>
+            <span className="text-xs font-black tracking-[0.18em] text-[#e96f20]">{t("SELECTED PROJECTS" )}</span>
+            <h2 className="mt-4 text-3xl font-black text-[#0f2747] md:text-4xl">{t("خبرة ميدانية في المشاريع التقنية.")}</h2>
           </div>
-          <a href="#contact" className="inline-flex items-center gap-2 text-sm font-black text-[#345a82]">
-            ناقش مشروعك معنا <FaArrowLeft />
+          <a href="#contact" className="inline-flex items-center gap-2 text-sm font-black text-[#345a82]">{t("ناقش مشروعك معنا")} <FaArrowLeft />
           </a>
         </div>
 
@@ -44,11 +45,11 @@ export default function Projects() {
           {projects.map((project) => {
             const Icon = project.icon;
             return (
-              <article key={project.title} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <article key={t(project.title)} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <div className="relative overflow-hidden">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={t(project.title)}
                     className="h-72 w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071d49]/65 via-transparent to-transparent" />
@@ -58,11 +59,9 @@ export default function Projects() {
                 </div>
 
                 <div className="p-6">
-                  <p className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">{project.subtitle}</p>
-                  <h3 className="mt-2 text-xl font-black text-[#0f2747]">{project.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-500">
-                    تخطيط وتنفيذ واختبار وتسليم وفق منهج هندسي يركز على الجودة والاعتمادية والتوثيق.
-                  </p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-400">{t(project.subtitle)}</p>
+                  <h3 className="mt-2 text-xl font-black text-[#0f2747]">{t(project.title)}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-500">{t("تخطيط وتنفيذ واختبار وتسليم وفق منهج هندسي يركز على الجودة والاعتمادية والتوثيق.")}</p>
                 </div>
               </article>
             );

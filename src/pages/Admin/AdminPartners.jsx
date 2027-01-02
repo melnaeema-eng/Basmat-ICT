@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaMagnifyingGlass,
@@ -20,6 +21,7 @@ const initialForm = {
 };
 
 export default function AdminPartners() {
+  const { t, direction } = useLanguage();
   const [partners, setPartners] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [searchTerm, setSearchTerm] = useState("");
@@ -164,9 +166,7 @@ export default function AdminPartners() {
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <form
@@ -174,7 +174,7 @@ export default function AdminPartners() {
           className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <h2 className="text-2xl font-black text-[#071d49]">
-            {form.id ? "تعديل الشريك" : "إضافة شريك"}
+            {t(form.id ? "تعديل الشريك" : "إضافة شريك")}
           </h2>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -187,7 +187,7 @@ export default function AdminPartners() {
               }
             />
             <Field
-              label="التصنيف"
+              label={t("التصنيف")}
               value={form.category}
               onChange={(value) =>
                 updateField("category", value)
@@ -210,7 +210,7 @@ export default function AdminPartners() {
               }
             />
             <Field
-              label="ترتيب الظهور"
+              label={t("ترتيب الظهور")}
               value={form.sort_order}
               type="number"
               onChange={(value) =>
@@ -218,9 +218,7 @@ export default function AdminPartners() {
               }
             />
             <label>
-              <span className="mb-2 block font-bold text-slate-700">
-                الحالة
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("الحالة")}</span>
               <select
                 value={form.status}
                 onChange={(event) =>
@@ -231,8 +229,8 @@ export default function AdminPartners() {
                 }
                 className="form-input"
               >
-                <option value="active">ظاهر</option>
-                <option value="inactive">مخفي</option>
+                <option value="active">{t("ظاهر")}</option>
+                <option value="inactive">{t("مخفي")}</option>
               </select>
             </label>
           </div>
@@ -242,17 +240,13 @@ export default function AdminPartners() {
               type="submit"
               className="inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white"
             >
-              <FaPlus />
-              حفظ
-            </button>
+              <FaPlus />{t("حفظ")}</button>
             {form.id && (
               <button
                 type="button"
                 onClick={() => setForm(initialForm)}
                 className="rounded-xl border border-slate-300 px-6 py-3 font-bold"
-              >
-                إلغاء
-              </button>
+              >{t("إلغاء")}</button>
             )}
           </div>
         </form>
@@ -301,7 +295,7 @@ export default function AdminPartners() {
                 {partner.name}
               </h3>
               <p className="mt-2 text-sm text-slate-500">
-                {partner.category || "بدون تصنيف"}
+                {t(partner.category || "بدون تصنيف")}
               </p>
 
               <div className="mt-5 flex justify-center gap-3">

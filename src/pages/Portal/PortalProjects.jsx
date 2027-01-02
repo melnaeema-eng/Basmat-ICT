@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import {
   useEffect,
   useMemo,
@@ -31,6 +32,7 @@ function money(value) {
 }
 
 export default function PortalProjects() {
+  const { t, direction } = useLanguage();
   const [rows, setRows] = useState([]);
   const [invoices, setInvoices] = useState([]);
   const [payments, setPayments] = useState([]);
@@ -154,35 +156,31 @@ export default function PortalProjects() {
 
   return (
     <div
-      dir="rtl"
+      dir={direction}
       className="px-4 py-10"
     >
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-4xl font-black text-[#071d49]">
-          المشاريع
-        </h1>
+        <h1 className="text-4xl font-black text-[#071d49]">{t("المشاريع")}</h1>
 
-        <p className="mt-3 text-slate-600">
-          متابعة تقدم المشاريع والفواتير والمدفوعات المرتبطة بحسابك.
-        </p>
+        <p className="mt-3 text-slate-600">{t("متابعة تقدم المشاريع والفواتير والمدفوعات المرتبطة بحسابك.")}</p>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           <Metric
-            label="إجمالي الفواتير"
+            label={t("إجمالي الفواتير")}
             value={invoiceTotals.total}
           />
           <Metric
-            label="إجمالي المدفوع"
+            label={t("إجمالي المدفوع")}
             value={invoiceTotals.paid}
           />
           <Metric
-            label="المتبقي"
+            label={t("المتبقي")}
             value={invoiceTotals.balance}
           />
         </div>
@@ -259,14 +257,14 @@ export default function PortalProjects() {
                   </div>
 
                   <span className="rounded-full bg-blue-100 px-4 py-2 font-black text-blue-800">
-                    {statusLabels[row.status] ||
-                      row.status}
+                    {t(statusLabels[row.status] ||
+                      row.status)}
                   </span>
                 </div>
 
                 <div className="mt-5">
                   <div className="flex justify-between font-bold">
-                    <span>الإنجاز</span>
+                    <span>{t("الإنجاز")}</span>
                     <span>{row.progress}%</span>
                   </div>
 
@@ -282,7 +280,7 @@ export default function PortalProjects() {
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <Info
-                    label="تاريخ البداية"
+                    label={t("تاريخ البداية")}
                     value={
                       row.start_date
                         ? formatDate(row.start_date)
@@ -291,7 +289,7 @@ export default function PortalProjects() {
                   />
 
                   <Info
-                    label="النهاية المستهدفة"
+                    label={t("النهاية المستهدفة")}
                     value={
                       row.target_end_date
                         ? formatDate(row.target_end_date)
@@ -300,14 +298,14 @@ export default function PortalProjects() {
                   />
 
                   <Info
-                    label="إجمالي الفواتير"
+                    label={t("إجمالي الفواتير")}
                     value={`${money(
                       projectInvoiceTotal
                     )} SAR`}
                   />
 
                   <Info
-                    label="المتبقي"
+                    label={t("المتبقي")}
                     value={`${money(
                       projectBalance
                     )} SAR`}
@@ -321,9 +319,7 @@ export default function PortalProjects() {
                 )}
 
                 <div className="mt-7 border-t border-slate-200 pt-6">
-                  <h3 className="text-xl font-black text-[#071d49]">
-                    الفواتير
-                  </h3>
+                  <h3 className="text-xl font-black text-[#071d49]">{t("الفواتير")}</h3>
 
                   <div className="mt-4 grid gap-4 lg:grid-cols-2">
                     {projectInvoices.map(
@@ -349,8 +345,7 @@ export default function PortalProjects() {
                                   {invoice.invoice_no}
                                 </p>
 
-                                <p className="mt-2 text-sm text-slate-500">
-                                  الإصدار:{" "}
+                                <p className="mt-2 text-sm text-slate-500">{t("الإصدار:")}{" "}
                                   {invoice.issue_date
                                     ? formatDate(
                                         invoice.issue_date
@@ -358,8 +353,7 @@ export default function PortalProjects() {
                                     : "—"}
                                 </p>
 
-                                <p className="mt-1 text-sm text-slate-500">
-                                  الاستحقاق:{" "}
+                                <p className="mt-1 text-sm text-slate-500">{t("الاستحقاق:")}{" "}
                                   {invoice.due_date
                                     ? formatDate(
                                         invoice.due_date
@@ -375,7 +369,7 @@ export default function PortalProjects() {
 
                             <div className="mt-4 space-y-2 text-sm">
                               <Row
-                                label="الإجمالي"
+                                label={t("الإجمالي")}
                                 value={`${money(
                                   invoice.total_amount
                                 )} ${
@@ -385,7 +379,7 @@ export default function PortalProjects() {
                               />
 
                               <Row
-                                label="المدفوع"
+                                label={t("المدفوع")}
                                 value={`${money(
                                   invoice.amount_paid
                                 )} ${
@@ -395,7 +389,7 @@ export default function PortalProjects() {
                               />
 
                               <Row
-                                label="المتبقي"
+                                label={t("المتبقي")}
                                 value={`${money(
                                   invoice.balance_due
                                 )} ${
@@ -409,9 +403,7 @@ export default function PortalProjects() {
                             {invoicePayments.length >
                               0 && (
                               <div className="mt-4 border-t border-slate-200 pt-4">
-                                <p className="text-sm font-black text-[#071d49]">
-                                  الدفعات المسجلة
-                                </p>
+                                <p className="text-sm font-black text-[#071d49]">{t("الدفعات المسجلة")}</p>
 
                                 <div className="mt-3 space-y-2">
                                   {invoicePayments.map(
@@ -458,9 +450,7 @@ export default function PortalProjects() {
                     )}
 
                     {!projectInvoices.length && (
-                      <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-500 lg:col-span-2">
-                        لا توجد فواتير لهذا المشروع حتى الآن.
-                      </div>
+                      <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-500 lg:col-span-2">{t("لا توجد فواتير لهذا المشروع حتى الآن.")}</div>
                     )}
                   </div>
                 </div>
@@ -470,9 +460,7 @@ export default function PortalProjects() {
 
           {!rows.length &&
             !errorMessage && (
-              <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-slate-500">
-                لا توجد مشاريع مرتبطة بحسابك حتى الآن.
-              </div>
+              <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-slate-500">{t("لا توجد مشاريع مرتبطة بحسابك حتى الآن.")}</div>
             )}
         </div>
       </div>
@@ -484,10 +472,11 @@ function Metric({
   label,
   value,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
       <p className="text-sm font-bold text-slate-500">
-        {label}
+        {t(label)}
       </p>
 
       <p
@@ -504,14 +493,15 @@ function Info({
   label,
   value,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-2xl bg-slate-50 p-4">
       <p className="text-sm font-bold text-slate-500">
-        {label}
+        {t(label)}
       </p>
 
       <p className="mt-2 font-black text-[#071d49]">
-        {value}
+        {t(value)}
       </p>
     </div>
   );
@@ -522,10 +512,11 @@ function Row({
   value,
   strong = false,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <p className="flex items-center justify-between gap-3">
       <span className="text-slate-500">
-        {label}
+        {t(label)}
       </span>
 
       <strong
@@ -536,7 +527,7 @@ function Row({
             : "text-slate-800"
         }
       >
-        {value}
+        {t(value)}
       </strong>
     </p>
   );

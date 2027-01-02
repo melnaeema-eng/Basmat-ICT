@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -106,6 +107,7 @@ const initialForm = {
 };
 
 export default function Quote() {
+  const { t, direction } = useLanguage();
   const fileInputRef = useRef(null);
   const { profile } = useCustomerAuth();
 
@@ -422,7 +424,7 @@ export default function Quote() {
   }
 
   return (
-    <div dir="rtl">
+    <div dir={direction}>
       <section className="relative overflow-hidden bg-[#03152f] pb-36 pt-20 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.28),transparent_35%),radial-gradient(circle_at_80%_60%,rgba(14,165,233,0.18),transparent_38%)]" />
 
@@ -432,18 +434,12 @@ export default function Quote() {
 
         <div className="company-container relative text-center">
           <span className="font-bold tracking-[0.25em] text-cyan-300">
-            REQUEST FOR QUOTATION
+            {t("REQUEST FOR QUOTATION" )}
           </span>
 
-          <h1 className="mt-5 text-4xl font-black md:text-6xl">
-            اطلب عرض سعر
-          </h1>
+          <h1 className="mt-5 text-4xl font-black md:text-6xl">{t("اطلب عرض سعر")}</h1>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">
-            أرسل تفاصيل مشروعك والمرفقات الهندسية، وسيتولى
-            فريق بصمة النوابغ مراجعة المتطلبات وإعداد العرض
-            الفني والمالي المناسب.
-          </p>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-blue-100">{t("أرسل تفاصيل مشروعك والمرفقات الهندسية، وسيتولى فريق بصمة النوابغ مراجعة المتطلبات وإعداد العرض الفني والمالي المناسب.")}</p>
         </div>
 
         <SectionWaves
@@ -467,24 +463,18 @@ export default function Quote() {
                 onSubmit={handleSubmit}
                 className="rounded-3xl border border-slate-200 bg-slate-50 p-7 shadow-sm md:p-10"
               >
-                <h2 className="text-3xl font-black text-[#071d49]">
-                  معلومات طلب عرض السعر
-                </h2>
+                <h2 className="text-3xl font-black text-[#071d49]">{t("معلومات طلب عرض السعر")}</h2>
 
-                <p className="mt-3 leading-8 text-slate-600">
-                  الحقول التي تحمل علامة النجمة مطلوبة.
-                </p>
+                <p className="mt-3 leading-8 text-slate-600">{t("الحقول التي تحمل علامة النجمة مطلوبة.")}</p>
 
                 {errorMessage && (
                   <div className="mt-7 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
-                    {errorMessage}
+                    {t(errorMessage)}
                   </div>
                 )}
 
                 <div className="mt-8">
-                  <p className="mb-3 font-bold text-slate-700">
-                    نوع مقدم الطلب
-                    <span className="mr-1 text-red-500">*</span>
+                  <p className="mb-3 font-bold text-slate-700">{t("نوع مقدم الطلب")}<span className="mr-1 text-red-500">*</span>
                   </p>
 
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -499,12 +489,8 @@ export default function Quote() {
                           : "border-slate-200 bg-white hover:border-blue-300"
                       }`}
                     >
-                      <p className="text-lg font-black text-[#071d49]">
-                        فرد
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-slate-600">
-                        للأفراد وأصحاب المشاريع الشخصية.
-                      </p>
+                      <p className="text-lg font-black text-[#071d49]">{t("فرد")}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{t("للأفراد وأصحاب المشاريع الشخصية.")}</p>
                     </button>
 
                     <button
@@ -518,12 +504,8 @@ export default function Quote() {
                           : "border-slate-200 bg-white hover:border-orange-300"
                       }`}
                     >
-                      <p className="text-lg font-black text-[#071d49]">
-                        شركة أو جهة
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-slate-600">
-                        يتطلب اسم الجهة وبريدًا تجاريًا رسميًا.
-                      </p>
+                      <p className="text-lg font-black text-[#071d49]">{t("شركة أو جهة")}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{t("يتطلب اسم الجهة وبريدًا تجاريًا رسميًا.")}</p>
                     </button>
                   </div>
                 </div>
@@ -531,9 +513,9 @@ export default function Quote() {
                 <div className="mt-9 grid gap-6 md:grid-cols-2">
                   <FormField
                     label={
-                      form.customer_type === "company"
+                      t(form.customer_type === "company"
                         ? "اسم مسؤول التواصل"
-                        : "الاسم الكامل"
+                        : "الاسم الكامل")
                     }
                     required
                   >
@@ -552,7 +534,7 @@ export default function Quote() {
 
                   {form.customer_type === "company" && (
                     <FormField
-                      label="اسم الشركة أو الجهة"
+                      label={t("اسم الشركة أو الجهة")}
                       required
                     >
                       <input
@@ -564,13 +546,13 @@ export default function Quote() {
                             event.target.value
                           )
                         }
-                        placeholder="اسم الشركة أو الجهة"
+                        placeholder={t("اسم الشركة أو الجهة")}
                         className="form-input"
                       />
                     </FormField>
                   )}
 
-                  <FormField label="رقم الجوال" required>
+                  <FormField label={t("رقم الجوال")} required>
                     <input
                       type="tel"
                       value={form.phone}
@@ -585,9 +567,9 @@ export default function Quote() {
 
                   <FormField
                     label={
-                      form.customer_type === "company"
+                      t(form.customer_type === "company"
                         ? "البريد التجاري الرسمي"
-                        : "البريد الإلكتروني"
+                        : "البريد الإلكتروني")
                     }
                     required
                   >
@@ -607,15 +589,12 @@ export default function Quote() {
                     />
 
                     {form.customer_type === "company" && (
-                      <p className="mt-2 text-sm leading-6 text-slate-500">
-                        لا تُقبل عناوين Gmail أو Hotmail أو Yahoo أو Outlook
-                        لطلبات الشركات.
-                      </p>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">{t("لا تُقبل عناوين Gmail أو Hotmail أو Yahoo أو Outlook لطلبات الشركات.")}</p>
                     )}
                   </FormField>
 
                   <FormField
-                    label="المدينة"
+                    label={t("المدينة")}
                     required={form.customer_type === "company"}
                   >
                     <input
@@ -624,12 +603,12 @@ export default function Quote() {
                       onChange={(event) =>
                         updateField("city", event.target.value)
                       }
-                      placeholder="الرياض"
+                      placeholder={t("الرياض")}
                       className="form-input"
                     />
                   </FormField>
 
-                  <FormField label="نوع المشروع" required>
+                  <FormField label={t("نوع المشروع")} required>
                     <select
                       value={form.project_type}
                       onChange={(event) =>
@@ -640,20 +619,20 @@ export default function Quote() {
                       }
                       className="form-input"
                     >
-                      <option value="">اختر نوع المشروع</option>
+                      <option value="">{t("اختر نوع المشروع")}</option>
 
                       {projectTypes.map((item) => (
                         <option
                           key={item.value}
                           value={item.value}
                         >
-                          {item.label}
+                          {t(item.label)}
                         </option>
                       ))}
                     </select>
                   </FormField>
 
-                  <FormField label="القيمة التقديرية">
+                  <FormField label={t("القيمة التقديرية")}>
                     <select
                       value={form.project_value}
                       onChange={(event) =>
@@ -664,17 +643,17 @@ export default function Quote() {
                       }
                       className="form-input"
                     >
-                      <option value="">اختر القيمة</option>
+                      <option value="">{t("اختر القيمة")}</option>
 
                       {projectValues.map((value) => (
                         <option key={value} value={value}>
-                          {value}
+                          {t(value)}
                         </option>
                       ))}
                     </select>
                   </FormField>
 
-                  <FormField label="تاريخ البدء المتوقع">
+                  <FormField label={t("تاريخ البدء المتوقع")}>
                     <input
                       type="date"
                       value={form.expected_start_date}
@@ -689,7 +668,7 @@ export default function Quote() {
                   </FormField>
 
                   <div className="md:col-span-2">
-                    <FormField label="وصف المشروع" required>
+                    <FormField label={t("وصف المشروع")} required>
                       <textarea
                         rows={7}
                         value={form.project_description}
@@ -706,16 +685,12 @@ export default function Quote() {
                 </div>
 
                 <div className="mt-10 border-t border-slate-200 pt-10">
-                  <h3 className="text-2xl font-black text-[#071d49]">
-                    المرفقات الهندسية
-                  </h3>
+                  <h3 className="text-2xl font-black text-[#071d49]">{t("المرفقات الهندسية")}</h3>
 
-                  <p className="mt-3 text-slate-600">
-                    يمكنك رفع عدة ملفات داعمة للمشروع.
-                  </p>
+                  <p className="mt-3 text-slate-600">{t("يمكنك رفع عدة ملفات داعمة للمشروع.")}</p>
 
                   <div className="mt-6">
-                    <FormField label="نوع المستند">
+                    <FormField label={t("نوع المستند")}>
                       <select
                         value={form.document_type}
                         onChange={(event) =>
@@ -726,16 +701,14 @@ export default function Quote() {
                         }
                         className="form-input"
                       >
-                        <option value="">
-                          اختر نوع المستند
-                        </option>
+                        <option value="">{t("اختر نوع المستند")}</option>
 
                         {documentTypes.map((item) => (
                           <option
                             key={item.value}
                             value={item.value}
                           >
-                            {item.label}
+                            {t(item.label)}
                           </option>
                         ))}
                       </select>
@@ -758,15 +731,9 @@ export default function Quote() {
                   >
                     <FaFileArrowUp className="mx-auto text-5xl text-blue-700" />
 
-                    <p className="mt-5 text-xl font-black text-[#071d49]">
-                      اسحب الملفات هنا أو اضغط للاختيار
-                    </p>
+                    <p className="mt-5 text-xl font-black text-[#071d49]">{t("اسحب الملفات هنا أو اضغط للاختيار")}</p>
 
-                    <p className="mt-3 text-sm leading-7 text-slate-600">
-                      PDF، DWG، DOCX، XLSX، ZIP، RAR والصور
-                      <br />
-                      الحد الأقصى 50MB لكل ملف
-                    </p>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{t("PDF، DWG، DOCX، XLSX، ZIP، RAR والصور")}<br />{t("الحد الأقصى 50MB لكل ملف")}</p>
 
                     <input
                       ref={fileInputRef}
@@ -825,15 +792,12 @@ export default function Quote() {
                     className="mt-1 h-5 w-5"
                   />
 
-                  <span className="leading-7 text-orange-950">
-                    أحتاج إلى توقيع اتفاقية سرية المعلومات
-                    (NDA) قبل مراجعة المستندات.
-                  </span>
+                  <span className="leading-7 text-orange-950">{t("أحتاج إلى توقيع اتفاقية سرية المعلومات (NDA) قبل مراجعة المستندات.")}</span>
                 </label>
 
                 {uploadProgress && (
                   <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 font-bold text-blue-800">
-                    {uploadProgress}
+                    {t(uploadProgress)}
                   </div>
                 )}
 
@@ -842,9 +806,9 @@ export default function Quote() {
                   disabled={submitting}
                   className="mt-8 w-full rounded-2xl bg-[#ff7417] px-9 py-4 text-lg font-black text-white transition hover:bg-[#ff812d] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
                 >
-                  {submitting
+                  {t(submitting
                     ? "جارٍ رفع الملفات وإرسال الطلب..."
-                    : "إرسال طلب عرض السعر"}
+                    : "إرسال طلب عرض السعر")}
                 </button>
               </form>
             )}
@@ -859,24 +823,19 @@ function SuccessMessage({
   requestNumber,
   onNewRequest,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="rounded-3xl border border-green-200 bg-green-50 p-8 text-center shadow-sm md:p-12">
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-4xl">
         ✓
       </div>
 
-      <h2 className="mt-6 text-3xl font-black text-green-900">
-        تم استلام طلبك بنجاح
-      </h2>
+      <h2 className="mt-6 text-3xl font-black text-green-900">{t("تم استلام طلبك بنجاح")}</h2>
 
-      <p className="mt-4 text-lg leading-8 text-green-800">
-        تم حفظ بيانات الطلب والمرفقات الهندسية بنجاح.
-      </p>
+      <p className="mt-4 text-lg leading-8 text-green-800">{t("تم حفظ بيانات الطلب والمرفقات الهندسية بنجاح.")}</p>
 
       <div className="mx-auto mt-7 max-w-md rounded-2xl bg-white p-5 shadow-sm">
-        <p className="text-sm font-bold text-slate-500">
-          رقم الطلب
-        </p>
+        <p className="text-sm font-bold text-slate-500">{t("رقم الطلب")}</p>
 
         <p
           dir="ltr"
@@ -890,17 +849,13 @@ function SuccessMessage({
         <Link
           to="/portal/requests"
           className="rounded-2xl bg-[#ff7417] px-8 py-4 font-black text-white"
-        >
-          متابعة طلبي
-        </Link>
+        >{t("متابعة طلبي")}</Link>
 
         <button
           type="button"
           onClick={onNewRequest}
           className="rounded-2xl bg-[#071d49] px-8 py-4 font-black text-white"
-        >
-          إرسال طلب جديد
-        </button>
+        >{t("إرسال طلب جديد")}</button>
       </div>
     </div>
   );
@@ -911,10 +866,11 @@ function FormField({
   required = false,
   children,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div>
       <label className="mb-2 block font-bold text-slate-700">
-        {label}
+        {t(label)}
 
         {required && (
           <span className="mr-1 text-red-500">*</span>

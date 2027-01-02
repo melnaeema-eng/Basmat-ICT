@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaClockRotateLeft,
@@ -16,6 +17,7 @@ const CLOSED_QUOTATION = new Set(["accepted","rejected","expired","cancelled","c
 const CLOSED_REQUEST = new Set(["completed","closed","cancelled","canceled","finished"]);
 
 export default function PortalHistory() {
+  const { t, direction } = useLanguage();
   const [tab, setTab] = useState("projects");
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -114,21 +116,19 @@ export default function PortalHistory() {
   ], [data]);
 
   return (
-    <div dir="rtl" className="px-4 py-10">
+    <div dir={direction} className="px-4 py-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-3">
           <FaClockRotateLeft className="text-3xl text-[#ff7417]" />
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">السجل</h1>
-            <p className="mt-2 text-slate-600">
-              المعاملات المنتهية محفوظة هنا ولا تظهر في الصفحات التشغيلية.
-            </p>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("السجل")}</h1>
+            <p className="mt-2 text-slate-600">{t("المعاملات المنتهية محفوظة هنا ولا تظهر في الصفحات التشغيلية.")}</p>
           </div>
         </div>
 
         {errorMessage && (
           <div className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">
-            {errorMessage}
+            {t(errorMessage)}
           </div>
         )}
 
@@ -143,7 +143,7 @@ export default function PortalHistory() {
                 tab === key ? "bg-[#071d49] text-white" : "border bg-white text-slate-700",
               ].join(" ")}
             >
-              <Icon /> {label}
+              <Icon /> {t(label)}
               <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">{count}</span>
             </button>
           ))}
@@ -151,9 +151,7 @@ export default function PortalHistory() {
 
         <div className="mt-6">
           {loading ? (
-            <div className="rounded-3xl bg-white p-10 text-center text-slate-500">
-              جارٍ تحميل السجل...
-            </div>
+            <div className="rounded-3xl bg-white p-10 text-center text-slate-500">{t("جارٍ تحميل السجل...")}</div>
           ) : (
             <HistoryRows type={tab} rows={data[tab]} />
           )}
@@ -164,11 +162,10 @@ export default function PortalHistory() {
 }
 
 function HistoryRows({ type, rows }) {
+  const { t, direction } = useLanguage();
   if (!rows.length) {
     return (
-      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
-        لا توجد معاملات منتهية في هذا القسم.
-      </div>
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">{t("لا توجد معاملات منتهية في هذا القسم.")}</div>
     );
   }
 
@@ -201,7 +198,7 @@ function HistoryRows({ type, rows }) {
                 </h2>
                 {type === "requests" && (
                   <p className="mt-2 text-sm text-slate-500">
-                    {row.type === "rfq" ? "طلب عرض سعر" : "استشارة"}
+                    {t(row.type === "rfq" ? "طلب عرض سعر" : "استشارة")}
                   </p>
                 )}
               </div>
@@ -211,8 +208,8 @@ function HistoryRows({ type, rows }) {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-500">
-              {type === "projects" && <span>الإنجاز: {Number(row.progress || 0)}%</span>}
-              {type === "tickets" && row.priority && <span>الأولوية: {row.priority}</span>}
+              {type === "projects" && <span>{t("الإنجاز:")} {Number(row.progress || 0)}%</span>}
+              {type === "tickets" && row.priority && <span>{t("الأولوية:")} {row.priority}</span>}
               {type === "invoices" && (
                 <span dir="ltr">
                   {Number(row.total_amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} {row.currency || "SAR"}

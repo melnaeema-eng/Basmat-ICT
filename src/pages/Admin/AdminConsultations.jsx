@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -30,6 +31,7 @@ const statusStyles = {
 };
 
 export default function AdminConsultations() {
+  const { t, direction } = useLanguage();
   const [requests, setRequests] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -166,9 +168,7 @@ export default function AdminConsultations() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-black text-[#071d49]">
-              طلبات الاستشارات
-            </h1>
+            <h1 className="text-4xl font-black text-[#071d49]">{t("طلبات الاستشارات")}</h1>
 
             <p className="mt-3 text-slate-600">
               متابعة الاستشارات المجانية والمرفقات وطلبات NDA.
@@ -182,7 +182,7 @@ export default function AdminConsultations() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white transition hover:bg-[#0d2d69] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <FaRotate />
-            {loading ? "جارٍ التحديث..." : "تحديث"}
+            {t(loading ? "جارٍ التحديث..." : "تحديث")}
           </button>
         </div>
 
@@ -208,7 +208,7 @@ export default function AdminConsultations() {
             }
             className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 outline-none focus:border-blue-500"
           >
-            <option value="all">كل الحالات</option>
+            <option value="all">{t("كل الحالات")}</option>
 
             {statusOptions.map((option) => (
               <option
@@ -231,7 +231,7 @@ export default function AdminConsultations() {
           {loading ? (
             <EmptyState text="جارٍ تحميل طلبات الاستشارات..." />
           ) : filteredRequests.length === 0 ? (
-            <EmptyState text="لا توجد طلبات مطابقة." />
+            <EmptyState text={t("لا توجد طلبات مطابقة.")} />
           ) : (
             filteredRequests.map((request) => (
               <ConsultationCard
@@ -259,6 +259,7 @@ function ConsultationCard({
   onStatusChange,
   onUpdated,
 }) {
+  const { t, direction } = useLanguage();
   const attachments = Array.isArray(
     request.attachments
   )
@@ -294,9 +295,7 @@ function ConsultationCard({
             )}
 
             {request.nda_required && (
-              <span className="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-800">
-                NDA مطلوب
-              </span>
+              <span className="rounded-full bg-orange-100 px-4 py-2 text-sm font-black text-orange-800">{t("NDA مطلوب")}</span>
             )}
           </div>
 
@@ -332,44 +331,42 @@ function ConsultationCard({
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <InfoItem
-          label="الاسم"
+          label={t("الاسم")}
           value={request.full_name}
         />
 
         <InfoItem
-          label="الشركة أو الجهة"
+          label={t("الشركة أو الجهة")}
           value={request.company}
         />
 
         <InfoItem
           icon={<FaPhone />}
-          label="الجوال"
+          label={t("الجوال")}
           value={request.phone}
           href={`tel:${request.phone}`}
         />
 
         <InfoItem
           icon={<FaEnvelope />}
-          label="البريد"
+          label={t("البريد")}
           value={request.email}
           href={`mailto:${request.email}`}
         />
 
         <InfoItem
-          label="نوع الاستشارة"
+          label={t("نوع الاستشارة")}
           value={request.consultation_type}
         />
 
         <InfoItem
-          label="نوع المستند"
+          label={t("نوع المستند")}
           value={request.document_type}
         />
       </div>
 
       <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-        <p className="text-sm font-bold text-slate-500">
-          موضوع الاستشارة
-        </p>
+        <p className="text-sm font-bold text-slate-500">{t("موضوع الاستشارة")}</p>
 
         <p className="mt-3 text-lg font-black text-[#071d49]">
           {request.subject || "—"}
@@ -377,9 +374,7 @@ function ConsultationCard({
       </div>
 
       <div className="mt-4 rounded-2xl bg-slate-50 p-5">
-        <p className="text-sm font-bold text-slate-500">
-          التفاصيل
-        </p>
+        <p className="text-sm font-bold text-slate-500">{t("التفاصيل")}</p>
 
         <p className="mt-3 whitespace-pre-wrap leading-8 text-slate-700">
           {request.details || "—"}
@@ -433,6 +428,7 @@ function AttachmentsList({ attachments }) {
 }
 
 function AttachmentItem({ attachment }) {
+  const { t, direction } = useLanguage();
   async function downloadFile() {
     try {
       const { data, error } =
@@ -475,13 +471,13 @@ function AttachmentItem({ attachment }) {
 
         <div className="min-w-0">
           <p className="truncate font-bold text-[#071d49]">
-            {attachment.original_name ||
-              "مرفق"}
+            {t(attachment.original_name ||
+              "مرفق")}
           </p>
 
           <p className="mt-1 text-xs text-slate-500">
-            {attachment.document_type ||
-              "عام"}{" "}
+            {t(attachment.document_type ||
+              "عام")}{" "}
             • {formatFileSize(attachment.size)}
           </p>
         </div>
@@ -491,7 +487,7 @@ function AttachmentItem({ attachment }) {
         type="button"
         onClick={downloadFile}
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 transition hover:bg-blue-200"
-        aria-label="تنزيل المرفق"
+        aria-label={t("تنزيل المرفق")}
       >
         <FaDownload />
       </button>

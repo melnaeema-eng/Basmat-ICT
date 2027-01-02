@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaFloppyDisk,
@@ -23,6 +24,7 @@ const initialForm = {
 };
 
 export default function AdminProjects() {
+  const { t, direction } = useLanguage();
   const [projects, setProjects] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [searchTerm, setSearchTerm] = useState("");
@@ -197,7 +199,7 @@ export default function AdminProjects() {
 
   return (
     <AdminContentPage
-      title="إدارة المشاريع"
+      title={t("إدارة المشاريع")}
       description="إضافة المشاريع وتعديلها وترتيب ظهورها في الموقع."
       loading={loading}
       onRefresh={loadProjects}
@@ -208,7 +210,7 @@ export default function AdminProjects() {
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-2xl font-black text-[#071d49]">
-            {form.id ? "تعديل المشروع" : "إضافة مشروع"}
+            {t(form.id ? "تعديل المشروع" : "إضافة مشروع")}
           </h2>
 
           {form.id && (
@@ -216,15 +218,13 @@ export default function AdminProjects() {
               type="button"
               onClick={resetForm}
               className="rounded-xl border border-slate-300 px-4 py-2 font-bold text-slate-700"
-            >
-              إلغاء التعديل
-            </button>
+            >{t("إلغاء التعديل")}</button>
           )}
         </div>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <Input
-            label="اسم المشروع"
+            label={t("اسم المشروع")}
             required
             value={form.title}
             onChange={(value) =>
@@ -233,7 +233,7 @@ export default function AdminProjects() {
           />
 
           <Input
-            label="التصنيف"
+            label={t("التصنيف")}
             value={form.category}
             placeholder="Data Center / ICT / ELV"
             onChange={(value) =>
@@ -242,7 +242,7 @@ export default function AdminProjects() {
           />
 
           <Input
-            label="المدينة"
+            label={t("المدينة")}
             value={form.city}
             onChange={(value) =>
               updateField("city", value)
@@ -250,7 +250,7 @@ export default function AdminProjects() {
           />
 
           <Input
-            label="العميل"
+            label={t("العميل")}
             value={form.client_name}
             onChange={(value) =>
               updateField("client_name", value)
@@ -258,7 +258,7 @@ export default function AdminProjects() {
           />
 
           <Input
-            label="رابط الصورة"
+            label={t("رابط الصورة")}
             value={form.image_url}
             dir="ltr"
             onChange={(value) =>
@@ -267,7 +267,7 @@ export default function AdminProjects() {
           />
 
           <Input
-            label="ترتيب الظهور"
+            label={t("ترتيب الظهور")}
             type="number"
             value={form.sort_order}
             onChange={(value) =>
@@ -276,7 +276,7 @@ export default function AdminProjects() {
           />
 
           <Select
-            label="الحالة"
+            label={t("الحالة")}
             value={form.status}
             options={[
               { value: "active", label: "ظاهر" },
@@ -291,7 +291,7 @@ export default function AdminProjects() {
 
           <div className="md:col-span-2">
             <Textarea
-              label="وصف المشروع"
+              label={t("وصف المشروع")}
               value={form.description}
               onChange={(value) =>
                 updateField("description", value)
@@ -306,11 +306,11 @@ export default function AdminProjects() {
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ff7417] px-6 py-3 font-black text-white disabled:opacity-60"
         >
           {form.id ? <FaFloppyDisk /> : <FaPlus />}
-          {saving
+          {t(saving
             ? "جارٍ الحفظ..."
             : form.id
               ? "حفظ التعديلات"
-              : "إضافة المشروع"}
+              : "إضافة المشروع")}
         </button>
       </form>
 
@@ -347,7 +347,7 @@ export default function AdminProjects() {
                   </h3>
 
                   <p className="mt-2 text-slate-500">
-                    {project.category || "بدون تصنيف"}
+                    {t(project.category || "بدون تصنيف")}
                   </p>
                 </div>
 
@@ -357,7 +357,7 @@ export default function AdminProjects() {
               </div>
 
               <p className="mt-4 leading-7 text-slate-600">
-                {project.description || "لا يوجد وصف."}
+                {t(project.description || "لا يوجد وصف.")}
               </p>
 
               <div className="mt-5 flex gap-3">
@@ -366,18 +366,14 @@ export default function AdminProjects() {
                   onClick={() => editProject(project)}
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-100 px-4 py-2 font-bold text-blue-800"
                 >
-                  <FaPen />
-                  تعديل
-                </button>
+                  <FaPen />{t("تعديل")}</button>
 
                 <button
                   type="button"
                   onClick={() => deleteProject(project)}
                   className="inline-flex items-center gap-2 rounded-xl bg-red-100 px-4 py-2 font-bold text-red-700"
                 >
-                  <FaTrash />
-                  حذف
-                </button>
+                  <FaTrash />{t("حذف")}</button>
               </div>
             </div>
           </article>
@@ -394,6 +390,7 @@ function AdminContentPage({
   onRefresh,
   children,
 }) {
+  const { t, direction } = useLanguage();
   return (
     <div className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-7xl">
@@ -414,7 +411,7 @@ function AdminContentPage({
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white disabled:opacity-60"
           >
             <FaRotate />
-            {loading ? "جارٍ التحميل..." : "تحديث"}
+            {t(loading ? "جارٍ التحميل..." : "تحديث")}
           </button>
         </div>
 

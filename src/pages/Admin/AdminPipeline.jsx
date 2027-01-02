@@ -1,3 +1,4 @@
+import { useLanguage } from "../../contexts/LanguageContext.jsx";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaCircleDollarToSlot,
@@ -33,6 +34,7 @@ function makeOpportunityNo() {
 }
 
 export default function AdminPipeline() {
+  const { t, direction } = useLanguage();
   const [searchParams] = useSearchParams();
 
   const [opportunities, setOpportunities] = useState([]);
@@ -227,7 +229,7 @@ export default function AdminPipeline() {
   );
 
   return (
-    <div dir="rtl" className="px-4 py-10 md:px-8">
+    <div dir={direction} className="px-4 py-10 md:px-8">
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -245,9 +247,7 @@ export default function AdminPipeline() {
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[#123878] px-6 py-3 font-black text-white"
           >
-            <FaRotate />
-            تحديث
-          </button>
+            <FaRotate />{t("تحديث")}</button>
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -271,7 +271,7 @@ export default function AdminPipeline() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <Select
-              label="العميل"
+              label={t("العميل")}
               value={form.customer_id}
               onChange={(v) => setField("customer_id", v)}
               options={[
@@ -337,7 +337,7 @@ export default function AdminPipeline() {
             />
 
             <Select
-              label="المسؤول"
+              label={t("المسؤول")}
               value={form.assigned_to}
               onChange={(v) => setField("assigned_to", v)}
               options={[
@@ -350,9 +350,7 @@ export default function AdminPipeline() {
             />
 
             <label className="md:col-span-2">
-              <span className="mb-2 block font-bold text-slate-700">
-                الوصف
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("الوصف")}</span>
               <textarea
                 rows={3}
                 value={form.description}
@@ -364,9 +362,7 @@ export default function AdminPipeline() {
             </label>
 
             <label className="md:col-span-2">
-              <span className="mb-2 block font-bold text-slate-700">
-                ملاحظات
-              </span>
+              <span className="mb-2 block font-bold text-slate-700">{t("ملاحظات")}</span>
               <textarea
                 rows={3}
                 value={form.notes}
@@ -445,6 +441,7 @@ export default function AdminPipeline() {
 }
 
 function OpportunityCard({ opportunity, onMove }) {
+  const { t, direction } = useLanguage();
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start gap-3">
@@ -454,9 +451,9 @@ function OpportunityCard({ opportunity, onMove }) {
             {opportunity.title}
           </h3>
           <p className="mt-1 text-sm text-slate-500">
-            {opportunity.customer?.company_name ||
+            {t(opportunity.customer?.company_name ||
               opportunity.customer?.name ||
-              "بدون عميل"}
+              "بدون عميل")}
           </p>
         </div>
       </div>
@@ -471,7 +468,7 @@ function OpportunityCard({ opportunity, onMove }) {
       <div className="mt-3 flex justify-between text-xs text-slate-500">
         <span>{opportunity.probability}%</span>
         <span>
-          {opportunity.owner?.full_name || "غير معين"}
+          {t(opportunity.owner?.full_name || "غير معين")}
         </span>
       </div>
 
